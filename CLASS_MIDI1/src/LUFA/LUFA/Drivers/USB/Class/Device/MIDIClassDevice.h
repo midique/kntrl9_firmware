@@ -53,6 +53,8 @@
 #ifndef _MIDI_CLASS_DEVICE_H_
 #define _MIDI_CLASS_DEVICE_H_
 
+#define SYSEX_BUFFER_SIZE 32
+
 	/* Includes: */
 		#include "../../USB.h"
 		#include "../Common/MIDIClassCommon.h"
@@ -149,8 +151,11 @@
 			 *
 			 *  \return Boolean \c true if a MIDI event packet was received, \c false otherwise.
 			 */
-			bool MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo,
-			                                    MIDI_EventPacket_t* const Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
+			bool MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, MIDI_EventPacket_t* const Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
+
+			bool Koens_MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t* Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
+
+
 
 		/* Inline Functions: */
 			/** Processes incoming control requests from the host, that are directed to the given MIDI class interface. This should be

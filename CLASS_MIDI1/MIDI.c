@@ -86,18 +86,39 @@ int main(void)
 	{
 		CheckFaderMovement();
 
-		/*MIDI_EventPacket_t ReceivedMIDIEvent;
-		while (MIDI_Device_ReceiveEventPacket(&KNTRL9_MIDI_Interface, &ReceivedMIDIEvent))
+		uint8_t ReceivedMIDIEvent[SYSEX_BUFFER_SIZE];
+		if (Koens_MIDI_Device_ReceiveEventPacket(&KNTRL9_MIDI_Interface, ReceivedMIDIEvent))
 		{
-			if ((ReceivedMIDIEvent.Event == MIDI_EVENT(0, MIDI_COMMAND_NOTE_ON)) && (ReceivedMIDIEvent.Data3 > 0))
-			LEDs_SetAllLEDs(ReceivedMIDIEvent.Data2 > 64 ? LEDS_LED1 : LEDS_LED2);
-			else
-			LEDs_SetAllLEDs(LEDS_NO_LEDS);
-		}*/
+			// TODO WHY is ReceivedMIDIEvent[0] B4??
+			if (ReceivedMIDIEvent[1] == 0xF0)
+			{
+				HandleSysex(ReceivedMIDIEvent, sizeof(ReceivedMIDIEvent));
+			}
+		}
 
 		MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
 		USB_USBTask();
 	}
+}
+
+void HandleSysex(uint8_t *sysexEvent, uint8_t size)
+{
+	// Third byte is command
+	switch(sysexEvent[2])
+	{
+		case 1:
+			// Send best test confirmation
+			SendCC(128, sysexEvent[3], sysexEvent[4]);
+			// Update knob address
+			// 0x01 <row> <column> <channel> <address>
+			setKnobAddress(&channels[sysexEvent[3]-1].knobs[sysexEvent[2]-1], sysexEvent[4], sysexEvent[5]);
+	}
+}
+
+void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number)
+{
+	knob->midi_channel_number = channel_number;
+	knob->midi_control_number = control_number;
 }
 
 /** Configures the board hardware and chip peripherals for the demo's functionality. */
@@ -128,30 +149,30 @@ void CheckFaderMovement(void)
 {
 	for (uint8_t i = 0; i < NUM_CHANNELS; i++)
 	{
-		HandleKnob(&channels[i].fader, i);
-		HandleKnob(&channels[i].top, i);
-		HandleKnob(&channels[i].bottom, i);
+		HandleKnob(&channels[i].knobs[0], i);
+		HandleKnob(&channels[i].knobs[1], i);
+		HandleKnob(&channels[i].knobs[2], i);
 	}
 }
 
 void HandleKnob(knob_t *ptrKnob, uint8_t index)
 {
 	// Read the value at the analog input
-	uint16_t val = GetValue(ptrKnob, 127.0);
+	uint16_t val = GetValue(ptrKnob, 128);
 		
-	if(channels[index].fader.has_changed)
+	if(ptrKnob->has_changed)
 	{
-		SendCC(val, index);
-		channels[index].fader.has_changed = false;
+		SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val);
+		ptrKnob->has_changed = false;
 	}
 }
 
-void SendCC(uint16_t val, uint8_t channel)
+void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
 {
 	MIDI_EventPacket_t MIDIEvent =  {
 		MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE),
-		MIDI_COMMAND_CONTROL_CHANGE,
-		channel,
+		MIDI_COMMAND_CONTROL_CHANGE | (channel & 0x0F),
+		control_number,
 		val > 127 ? 127 : val,
 	};
 
@@ -159,19 +180,6 @@ void SendCC(uint16_t val, uint8_t channel)
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
 }
-
-uint8_t GetAverageValue(uint8_t measurements)
-{
-	uint16_t result = 0;
-	
-	for(uint8_t i = 0; i < measurements; i++)
-	{
-		result += knob_read() * 128.0 / 1024.0;
-	}
-	
-	return result / (double) measurements;
-}
-
 
 /** Event handler for the library USB Connection event. */
 void EVENT_USB_Device_Connect(void)

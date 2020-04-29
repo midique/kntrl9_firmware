@@ -97,7 +97,7 @@ src/LUFA/LUFA/Drivers/USB/Class/Device/CDCClassDevice.d \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/HIDClassDevice.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDParser.h \
- c:\users\koen\documents\atmel\ studio\7.0\class_midi1\class_midi1\src\lufa\lufa\common\common.h \
+ ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/../../../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDReportData.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/MassStorageClass.h \
@@ -311,7 +311,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDParser.h:
 
-c:\users\koen\documents\atmel\ studio\7.0\class_midi1\class_midi1\src\lufa\lufa\common\common.h:
+../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/../../../../Common/Common.h:
 
 ../src/LUFA/LUFA/Drivers/USB/Class/Device/../../Class/Device/../Common/HIDReportData.h:
 

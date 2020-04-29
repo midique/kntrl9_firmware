@@ -10,7 +10,7 @@
 #define CHANNEL_H_
 
 #define HISTORY_SIZE 10
-#define NUM_CHANNELS 6
+#define NUM_CHANNELS 8
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -26,7 +26,20 @@ typedef struct
 	uint8_t mux_address;
 	uint8_t adc_address;
 	uint16_t value_history[HISTORY_SIZE];
+	uint16_t value_history_total;
+	uint16_t value_average;
+	uint16_t previous_value_average;
+	
+	
+	uint8_t history_index;
+	
 	bool has_changed;
+	
+	// The MIDI channel number (0-15 = 1-16)
+	uint8_t midi_channel_number;
+	
+	// The MIDI control number for CC (0-127)
+	uint8_t midi_control_number;
 	
 } knob_t;
 
@@ -34,16 +47,8 @@ typedef struct
 		{
 			// The number of the channel (0-7)
 			uint8_t  number;
+			knob_t knobs[3];
 			
-			// Knobs
-			knob_t top;
-			knob_t bottom;
-			knob_t fader;
-			
-			// Value history to calculate moving average
-			
-			uint16_t top_knob_value_history[HISTORY_SIZE];
-			uint16_t bottom_knob_value_history[HISTORY_SIZE];
 		} channel_t;
 		
 void SetupChannels(channel_t* ptrChannels);
@@ -51,6 +56,6 @@ uint8_t GetAddress(uint8_t channel_number);
 uint8_t GetMasterAddress(uint8_t channel_number);
 void SelectChannel(channel_t *channel);
 
-uint16_t GetValue(knob_t *knob, double max);
+uint16_t GetValue(knob_t *knob, uint8_t max);
 
 #endif /* CHANNEL_H_ */

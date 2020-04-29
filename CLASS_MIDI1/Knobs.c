@@ -13,11 +13,11 @@ void Knobs_Init(void)
 	// Configure PORT D bit 0-5 to an output
 	DDRD = 0b00111111;
 
-	// Enable the ADC and set the prescaler (last 3 bits) to 0
-	ADCSRA = 1 << ADEN;
+	// Enable the ADC and set the prescaler (last 3 bits) to 16
+	ADCSRA = (1 << ADEN) | 0b100;
 	
 	// High speed on
-	//ADCSRB |= 1 << ADHSM;
+	ADCSRB |= 1 << ADHSM;
 	
 	// Enable Analog Comparator Control Interrupts
 	ACSR |= 1 << ACIE;

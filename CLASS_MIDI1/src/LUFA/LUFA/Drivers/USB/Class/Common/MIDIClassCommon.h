@@ -351,6 +351,11 @@
 			uint8_t  Data2; /**< Second byte of data in the MIDI event. */
 			uint8_t  Data3; /**< Third byte of data in the MIDI event. */
 		} ATTR_PACKED MIDI_EventPacket_t;
+		
+		typedef struct
+		{
+			
+		} ATTR_PACKED MIDI_LinkedList_t;
 
 	/* Disable C linkage for C++ Compilers: */
 		#if defined(__cplusplus)

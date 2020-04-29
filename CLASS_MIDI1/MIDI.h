@@ -60,12 +60,15 @@
 		void CheckFaderMovement(void);
 		uint8_t GetAverageValue(uint8_t measurements);
 		void HandleKnob(knob_t *knob, uint8_t index);
-		void SendCC(uint16_t val, uint8_t channel);
+		void SendCC(uint8_t channel, uint8_t control_number, uint16_t val);
 
 		void EVENT_USB_Device_Connect(void);
 		void EVENT_USB_Device_Disconnect(void);
 		void EVENT_USB_Device_ConfigurationChanged(void);
 		void EVENT_USB_Device_ControlRequest(void);
+		
+		void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number);
+		void HandleSysex(uint8_t *sysexEvent, uint8_t size);
 
 #endif
 
