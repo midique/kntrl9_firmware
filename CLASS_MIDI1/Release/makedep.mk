@@ -6,7 +6,11 @@ Channel.c
 
 Descriptors.c
 
+functions.c
+
 Knobs.c
+
+src\Light_WS2812\light_ws2812.c
 
 src\LUFA\LUFA\Drivers\USB\Class\Common\HIDParser.c
 

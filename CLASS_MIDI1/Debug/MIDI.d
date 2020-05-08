@@ -122,7 +122,8 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
  ../src/LUFA/LUFA/Drivers/Board/Buttons.h \
  ../src/LUFA/LUFA/Platform/Platform.h \
- ../src/LUFA/LUFA/Platform/../Common/Common.h
+ ../src/LUFA/LUFA/Platform/../Common/Common.h \
+ ../src/Light_WS2812/light_ws2812.h .././functions.h
 
 .././MIDI.h:
 
@@ -379,3 +380,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 ../src/LUFA/LUFA/Platform/Platform.h:
 
 ../src/LUFA/LUFA/Platform/../Common/Common.h:
+
+../src/Light_WS2812/light_ws2812.h:
+
+.././functions.h:

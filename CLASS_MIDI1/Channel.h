@@ -11,6 +11,7 @@
 
 #define HISTORY_SIZE 10
 #define NUM_CHANNELS 8
+#define LIVE_CHANNEL 8
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -35,13 +35,13 @@ void SetupChannels(channel_t* ptrChannels)
 		}
 		
 		c.knobs[0].midi_control_number = (i * 3);
-		c.knobs[0].midi_channel_number = 0;
+		c.knobs[0].midi_channel_number = LIVE_CHANNEL;
 
 		c.knobs[1].midi_control_number = (i * 3) + 1;
-		c.knobs[1].midi_channel_number = 0;
+		c.knobs[1].midi_channel_number = LIVE_CHANNEL;
 
 		c.knobs[2].midi_control_number = (i * 3) + 2;
-		c.knobs[2].midi_channel_number= 0;
+		c.knobs[2].midi_channel_number= LIVE_CHANNEL;
 
 		for(int j = 0; j < HISTORY_SIZE; j++)
 		{

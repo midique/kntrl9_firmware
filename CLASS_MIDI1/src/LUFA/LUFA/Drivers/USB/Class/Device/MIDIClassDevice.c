@@ -66,8 +66,7 @@ void MIDI_Device_USBTask(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo)
 	#endif
 }
 
-uint8_t MIDI_Device_SendEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo,
-const MIDI_EventPacket_t* const Event)
+uint8_t MIDI_Device_SendEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, const MIDI_EventPacket_t* const Event)
 {
 	if (USB_DeviceState != DEVICE_STATE_Configured)
 	return ENDPOINT_RWSTREAM_DeviceDisconnected;
@@ -81,6 +80,80 @@ const MIDI_EventPacket_t* const Event)
 
 	if (!(Endpoint_IsReadWriteAllowed()))
 	Endpoint_ClearIN();
+
+	return ENDPOINT_RWSTREAM_NoError;
+}
+
+uint8_t MIDI_Device_SendSysex(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, const uint8_t* Sysex, uint16_t size, uint16_t *pBytesWritten)
+{
+	if (USB_DeviceState != DEVICE_STATE_Configured)
+	{
+		return ENDPOINT_RWSTREAM_DeviceDisconnected;
+	}
+
+	uint8_t ErrorCode;
+
+	Endpoint_SelectEndpoint(MIDIInterfaceInfo->Config.DataINEndpoint.Address);
+
+	if(size > 4)
+	{
+		// Cut into chunks of 3 bytes each
+		for(uint16_t i = 0; i < size; i+=3)
+		{
+			uint8_t bytesLeft = size - i;
+			
+			uint8_t midi_event = 0;
+			
+			if(bytesLeft > 4)
+			{
+				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE);
+			}
+			else if(bytesLeft == 3)
+			{
+				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_3BYTE);
+			}
+			else if(bytesLeft == 2)
+			{
+				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
+			}
+			else if(bytesLeft == 1)
+			{
+				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_1BYTE);
+			}
+			else
+			{
+				if (!(Endpoint_IsReadWriteAllowed()))
+				{
+					Endpoint_ClearIN();
+				}
+
+				return ENDPOINT_RWSTREAM_NoError;
+			}
+			
+			MIDI_EventPacket_t midiPacket = {
+				midi_event,
+				*(Sysex + i),
+				size > i + 1 ? *(Sysex + i + 1) : 0,
+				size > i + 2 ? *(Sysex + i + 2) : 0,
+			};
+			
+			if ((ErrorCode = Endpoint_Write_Stream_LE(&midiPacket, sizeof(MIDI_EventPacket_t), pBytesWritten)) != ENDPOINT_RWSTREAM_NoError)
+			{
+				return ErrorCode;
+			}
+		}
+	}
+	else
+	{
+		if ((ErrorCode = Endpoint_Write_Stream_LE(Sysex, size, pBytesWritten)) != ENDPOINT_RWSTREAM_NoError)
+		{
+			return ErrorCode;
+		}
+	}
+	if (!(Endpoint_IsReadWriteAllowed()))
+	{
+		Endpoint_ClearIN();
+	}
 
 	return ENDPOINT_RWSTREAM_NoError;
 }
@@ -105,8 +178,11 @@ uint8_t MIDI_Device_Flush(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo)
 	return ENDPOINT_READYWAIT_NoError;
 }
 
-bool Koens_MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t* Event)
+// TODO refactor bytes to uint8_t. It's now uint16_t because of some library somewhere but I can't see why
+bool MIDI_ReceiveMIDIBytes(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed)
 {
+	*errorCode = 0;
+	
 	if (USB_DeviceState != DEVICE_STATE_Configured)
 	{
 		return false;
@@ -114,45 +190,90 @@ bool Koens_MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MID
 
 	Endpoint_SelectEndpoint(MIDIInterfaceInfo->Config.DataOUTEndpoint.Address);
 
-	if (!(Endpoint_IsOUTReceived()))
-	{
-		return false;
-	}
-
-	if (!(Endpoint_IsReadWriteAllowed()))
-	{
-		return false;
-	}
-
-	uint8_t ErrorCode;
-	uint16_t BytesProcessed;
-	BytesProcessed = 0;
+	uint8_t b;
+	uint16_t counter = 0;
 	
-	while ((ErrorCode = Endpoint_Read_Stream_LE(Event, SYSEX_BUFFER_SIZE, &BytesProcessed)) == ENDPOINT_RWSTREAM_IncompleteTransfer)
-	{	
-		// Stream not yet complete - do other actions here, abort if required
-		// If this is a 
-		if(Event[0] == 0xF0)
+	if(!Endpoint_IsOUTReceived())
+	{
+		return false;
+	}
+	
+	if (!Endpoint_IsReadWriteAllowed())
+	{
+		return false;
+	}
+	
+	if (Endpoint_BytesInEndpoint())
+	{
+		b = Endpoint_Read_8();
+		
+		// Set first byte
+		*(Bytes) = b;
+
+		counter = 0;
+		
+		switch(b & 0xF0)
 		{
-			if(Event[BytesProcessed - 1] == 0xF7)
-			{
+			//case 0xB0:
+			//// CC
+			//break;
+			case 0xF0:
+				for(uint8_t i = 1; b != 0xF7; i++)
+				{
+					if(Endpoint_BytesInEndpoint())
+					{
+						b = Endpoint_Read_8();
+					
+						if(i % 4 == 3)
+						{
+							// TODO : This is the chunk size byte. Do some chunky stuff.
+						}
+						else
+						{
+							counter++;
+							*(Bytes+counter) = b;
+							*bBytesProcessed = counter;
+						}
+						
+					}
+					
+					if(i > SYSEX_BUFFER_SIZE)
+					{
+						*errorCode = MIDI_CLASS_DEVICE_BufferOverrun;
+						return false;
+					}
+				}
+
+				// Add last byte (247)
+				counter++;
+				*(Bytes+counter) = b;
+				*bBytesProcessed = counter;
+				
+				// Clear out the endpoint. Otherwise there probably are bytes for the next midi command so leave them there.
+				if (!(Endpoint_BytesInEndpoint()))
+				{
+					Endpoint_ClearOUT();
+				}
+						
+				*errorCode = MIDI_CLASS_DEVICE_NoError;
+				
 				return true;
-			}
+
+				break;
+			default:
+			*errorCode = MIDI_CLASS_DEVICE_NoError;
+			return false;
+		}
+		
+
+		if (!(Endpoint_BytesInEndpoint()))
+		{
+			Endpoint_ClearOUT();
 		}
 	}
-	if (ErrorCode != ENDPOINT_RWSTREAM_NoError)
-	{
-		// Stream failed to complete - check ErrorCode here
-	}
-	
-	if (!(Endpoint_IsReadWriteAllowed()))
-	{
-		Endpoint_ClearOUT();
-	}
 
-	return true;
+	return false;
 }
-
 
 bool MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, MIDI_EventPacket_t* const Event)
 {

@@ -68,6 +68,13 @@
 		#if !defined(__INCLUDE_FROM_MIDI_DRIVER)
 			#error Do not include this file directly. Include LUFA/Drivers/USB.h instead.
 		#endif
+		
+		enum MidiClassDevice_Error_t
+			{
+				MIDI_CLASS_DEVICE_NoError            = 0, /**< Command completed successfully, no error. */
+				MIDI_CLASS_DEVICE_NotSysex		     = 1, 
+				MIDI_CLASS_DEVICE_BufferOverrun		 = 2, 
+			};
 
 	/* Public Interface - May be used in end-application: */
 		/* Type Define: */
@@ -130,6 +137,8 @@
 			uint8_t MIDI_Device_SendEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo,
 			                                    const MIDI_EventPacket_t* const Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
 
+			uint8_t MIDI_Device_SendSysex(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, const uint8_t* Sysex, uint16_t size, uint16_t *pBytesWritten) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
+
 
 			/** Flushes the MIDI send buffer, sending any queued MIDI events to the host. This should be called to override the
 			 *  \ref MIDI_Device_SendEventPacket() function's packing behavior, to flush queued events.
@@ -153,7 +162,8 @@
 			 */
 			bool MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, MIDI_EventPacket_t* const Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
 
-			bool Koens_MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t* Event) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2);
+			//bool Koens_MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint16_t* Event, uint16_t* const BytesProcessed, uint8_t *errorCode) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2) ATTR_NON_NULL_PTR_ARG(3);
+			bool MIDI_ReceiveMIDIBytes(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed) ATTR_NON_NULL_PTR_ARG(1) ATTR_NON_NULL_PTR_ARG(2) ATTR_NON_NULL_PTR_ARG(5);
 
 
 
