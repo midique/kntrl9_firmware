@@ -67,16 +67,15 @@
 		};
 
 	/* Constants: */
-	//Got 0x7f 0x0 0x20 0x4 0x29 0x2 0x11 0x7 0x77
-	//Want 0x7f 0x0 0x20 0x29 0x2 0x11 0x77 0x8 0x7f 0x0 0x7f
 		// TODO make const
-		//								   (240, 0, 32, 41, 2, 17, 119, 8,            247)
-		uint8_t prefix_template_sysex[9] = {240, 0, 32, 41, 2, 17, 119, LIVE_CHANNEL, 0xF7};
+		//uint8_t prefix_template_sysex[9] = {240, 0x04, 0xD8, 0xEB, 0xD4, LIVE_CHANNEL, 0xF7};
+		uint8_t prefix_template_sysex[9] = {240, 0, 45, 88, 1, 89, 0xF7};
 		uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
-		uint8_t SYSEX_IDENTITY_RESPONSE[6] = {240, 126, 0, 6, 2, 247};
-		
-
-	/* Function Prototypes: */
+			
+		//uint8_t SYSEX_IDENTITY_RESPONSE[10] = {0xF0, 0x0E, 0x0B, 0x0B, 0x04, 0x11, 0x77, LIVE_CHANNEL, 247};
+		uint8_t SYSEX_IDENTITY_RESPONSE[10] = {240, 126, 0, 6, 2, 0xE, 0xB, 0xB, 0x4, 247};
+	
+		/* Function Prototypes: */
 		void SetupHardware(void);
 		void CheckFaderMovement(void);
 		uint8_t GetAverageValue(uint8_t measurements);
@@ -95,6 +94,8 @@
 		
 		void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte);
 		void LogMessage(char string[]);
+		
+		bool SendIdentityResponse();
 
 #endif
 

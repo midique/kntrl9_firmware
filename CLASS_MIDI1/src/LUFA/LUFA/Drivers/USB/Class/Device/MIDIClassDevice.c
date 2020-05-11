@@ -95,61 +95,52 @@ uint8_t MIDI_Device_SendSysex(USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceIn
 
 	Endpoint_SelectEndpoint(MIDIInterfaceInfo->Config.DataINEndpoint.Address);
 
-	if(size > 4)
+	// Cut into chunks of 3 bytes each
+	for(uint16_t i = 0; i < size; i+=3)
 	{
-		// Cut into chunks of 3 bytes each
-		for(uint16_t i = 0; i < size; i+=3)
+		uint8_t bytesLeft = size - i;
+			
+		uint8_t midi_event = 0;
+			
+		if(bytesLeft >= 4)
 		{
-			uint8_t bytesLeft = size - i;
-			
-			uint8_t midi_event = 0;
-			
-			if(bytesLeft > 4)
-			{
-				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE);
-			}
-			else if(bytesLeft == 3)
-			{
-				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_3BYTE);
-			}
-			else if(bytesLeft == 2)
-			{
-				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
-			}
-			else if(bytesLeft == 1)
-			{
-				midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_1BYTE);
-			}
-			else
-			{
-				if (!(Endpoint_IsReadWriteAllowed()))
-				{
-					Endpoint_ClearIN();
-				}
-
-				return ENDPOINT_RWSTREAM_NoError;
-			}
-			
-			MIDI_EventPacket_t midiPacket = {
-				midi_event,
-				*(Sysex + i),
-				size > i + 1 ? *(Sysex + i + 1) : 0,
-				size > i + 2 ? *(Sysex + i + 2) : 0,
-			};
-			
-			if ((ErrorCode = Endpoint_Write_Stream_LE(&midiPacket, sizeof(MIDI_EventPacket_t), pBytesWritten)) != ENDPOINT_RWSTREAM_NoError)
-			{
-				return ErrorCode;
-			}
+			midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE);
 		}
-	}
-	else
-	{
-		if ((ErrorCode = Endpoint_Write_Stream_LE(Sysex, size, pBytesWritten)) != ENDPOINT_RWSTREAM_NoError)
+		else if(bytesLeft == 3)
+		{
+			midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_3BYTE);
+		}
+		else if(bytesLeft == 2)
+		{
+			midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
+		}
+		else if(bytesLeft == 1)
+		{
+			midi_event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_1BYTE);
+		}
+		else
+		{
+			if (!(Endpoint_IsReadWriteAllowed()))
+			{
+				Endpoint_ClearIN();
+			}
+
+			return ENDPOINT_RWSTREAM_NoError;
+		}
+			
+		MIDI_EventPacket_t midiPacket = {
+			midi_event,
+			*(Sysex + i),
+			size > i + 1 ? *(Sysex + i + 1) : 0,
+			size > i + 2 ? *(Sysex + i + 2) : 0,
+		};
+			
+		if ((ErrorCode = Endpoint_Write_Stream_LE(&midiPacket, sizeof(MIDI_EventPacket_t), pBytesWritten)) != ENDPOINT_RWSTREAM_NoError)
 		{
 			return ErrorCode;
 		}
 	}
+	
 	if (!(Endpoint_IsReadWriteAllowed()))
 	{
 		Endpoint_ClearIN();
