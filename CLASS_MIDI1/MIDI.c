@@ -88,16 +88,9 @@ int main(void)
 	
 	GlobalInterruptEnable();
 
-	for(uint8_t i = 0; i < 9; i++)
-	{
-		led[i].r = 0;
-		led[i].g = 0;
-		led[i].b = 0;
-	}
-	
 	ws2812_setleds(led, 9);
 
-	setChannelColor(0, 0, 0, 255, 0);
+	PlayIntro();
 
 	for (;;)
 	{
@@ -111,54 +104,58 @@ int main(void)
 		// USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed
 		if (MIDI_ReceiveMIDIBytes(&KNTRL9_MIDI_Interface, Bytes, 3, &errorCode, &BytesProcessed))
 		{
-			LogMessage("Midi received");
-			setChannelColor(0, 0, 0, 255, 0);
-			
-			if ((Bytes[0] & 0xF0) == 0xF0)
+			// Extract only first nibble
+			switch(Bytes[0] & 0xF0)
 			{
-				setChannelColor(0, 1, 0, 255, 0);
-				LogMessage("Bytes processed:");
-				SendCC(1, 1, BytesProcessed);
-				
-				for (int i = 0; i < BytesProcessed; i++)
-				{
-					SendFullByteInTwoCCMessages(CC_LOG_SYSEX, i, Bytes[i]);
-				}
-				
-				HandleSysex(Bytes, BytesProcessed);
+				case 0xF0:
+					// SYSEX received
+					HandleSysex(Bytes, BytesProcessed);
 			}
-			else
-			{
-				setChannelColor(0, 1, 255, 0, 0);
-				/*LogMessage("Here all bytes:");
 
-				for (int i = 0; i < SYSEX_BUFFER_SIZE; i++)
-				{
-				SendFullByteInTwoCCMessages(0x00, Bytes[i]);
-				}*/
-			}
 		}
 		else if(errorCode > 0)
 		{
-			LogMessage("Received error Code");
-			SendFullByteInTwoCCMessages(CC_LOG_OTHER, 0xEE, errorCode);
-			
-			LogMessage("Bytes processed:");
-			SendCC(1, 1, BytesProcessed);
-			for (int i = 0; i < BytesProcessed; i++)
-			{
-				SendFullByteInTwoCCMessages(CC_LOG_SYSEX, i, Bytes[i]);
-			}
-			
-			for(int i = 0; i < errorCode; i++)
-			{
-				setChannelColor(0, i, 255, 0, 0);
-			}
+			setChannelColor(0, DEBUG_LED_PACKAGE_RECEIVED, 255, 0, 0);
 		}
 
 		MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
 		USB_USBTask();
 	}
+}
+
+void PlayIntro()
+{
+	// all off
+	for(uint8_t i = 0; i < 9; i++)
+	{
+		led[i].r = 0;
+		led[i].g = 0;
+		led[i].b = 0;
+	}
+
+	ws2812_setleds(led, 9);
+
+	for(uint8_t i = 0; i < 9; i++)
+	{
+		for(uint8_t l = 0; l < 9; l++)	
+		{
+			led[8-l].r = 128 - (l * 128 / 4);
+			led[8-i].g = 128 - (l * 128 / 4);
+			led[8-i].b = 128 - (l * 128 / 4);
+			ws2812_setleds(led, 9);
+			Delay_MS(10);
+		}
+	}
+	
+	// all off
+	for(uint8_t i = 0; i < 9; i++)
+	{
+		led[8-i].r = 0;
+		led[8-i].g = 0;
+		led[8-i].b = 0;
+		ws2812_setleds(led, 9);
+		Delay_MS(10);
+	}	
 }
 
 void LogMessage(char string[])
@@ -182,68 +179,45 @@ void HandleSysex(uint8_t *sysexEvent, uint8_t size)
 	switch(sysexEvent[1])
 	{
 		case 1:
-			LogMessage("Update knob");
-		
-			// Send best test confirmation
-			SendCC(128, sysexEvent[3], sysexEvent[4]);
 			// Update knob address
 			// <0xF0 | channel> <0x20 | column> <row> <address>
 			setKnobAddress(&channels[sysexEvent[3]-1].knobs[sysexEvent[2]-1], sysexEvent[4], sysexEvent[5]);
 			break;
 		case 2:
-			LogMessage("set Channel color");
-		
+			// Set channel color
 			// <0xF0 | channel> <0x20 | column> <| column> <red> <green> <blue>
 			// The channel will later be used to set the color of a certain bank only. It is ignored for now.
 			setChannelColor((sysexEvent[2] & 0xF0) >> 4, sysexEvent[2] & 0x0F, sysexEvent[3], sysexEvent[4], sysexEvent[5]);
 			break;
 		case 3:
-			LogMessage("reset!");
+			// Reset LEDs
 			for(int i=0; i < NUM_LEDS; i++)
 			{
 				setChannelColor(0, i, 0, 0, 0);
 			}
 			break;
 		default:
-			setChannelColor(0, size-1, 0, 0, 255);
-			
-			if(memcmp(sysexEvent, prefix_template_sysex, size - 1) == 0)
+			if(memcmp(sysexEvent, PREFIX_TEMPLATE_SYSEX, size - 1) == 0)
 			{
-				setChannelColor(0, DEBUG_LED_ABLETON_TEMPLATE_RECEIVED, 0, 255, 0);
-				uint8_t error = SendSysex(LIVE_CHANNEL, prefix_template_sysex, 9);
+				// KNTRL 9 Ableton MIDI remote script template request
+				uint8_t error = SendSysex(LIVE_CHANNEL, PREFIX_TEMPLATE_SYSEX, 9);
 				
-				if(error == ENDPOINT_RWSTREAM_NoError)
-				{
-					setChannelColor(0, DEBUG_LED_ABLETON_TEMPLATE_SENT, 0, 255, 0);
-					LogMessage("No error sending Ableton template sysex");
-				}
-				else
+				if(error != ENDPOINT_RWSTREAM_NoError)
 				{
 					setChannelColor(0, DEBUG_LED_ABLETON_TEMPLATE_SENT, 255, 0, 0);
-					LogMessage("ERROR sending Ableton template sysex");
-					SendFullByteInTwoCCMessages(CC_LOG_OTHER, 0xee, error);
 				}
 			}
 			else if(memcmp(sysexEvent, SYSEX_IDENTITY_REQUEST, size - 1) == 0)
 			{
-				setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED, 0, 255, 0);
-				
-				if(SendIdentityResponse())
-				{
-					setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_SENT, 0, 255, 0);
-					LogMessage("No error sending Ableton identity response sysex");
-				}
-				else
+				if(!SendIdentityResponse())
 				{
 					setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_SENT, 255, 0, 0);
-					LogMessage("ERROR sending Ableton identity response sysex");
 				}
 			}
 			else
 			{
+				// Received unknown SYSEX
 				setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED, 255, 0, 0);
-
-				LogMessage("Unrecognized SYSEX");
 			}
 	}
 }

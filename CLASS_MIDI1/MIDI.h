@@ -69,7 +69,8 @@
 	/* Constants: */
 		// TODO make const
 		//uint8_t prefix_template_sysex[9] = {240, 0x04, 0xD8, 0xEB, 0xD4, LIVE_CHANNEL, 0xF7};
-		uint8_t prefix_template_sysex[9] = {240, 0, 45, 88, 1, 89, 0xF7};
+		//uint8_t prefix_template_sysex[9] = {240, 0, 45, 88, 1, 89, 0xF7};
+		uint8_t PREFIX_TEMPLATE_SYSEX[9] = {240, 14, 11, 11, 4, 17, 119, 8, 0xF7};
 		uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
 			
 		//uint8_t SYSEX_IDENTITY_RESPONSE[10] = {0xF0, 0x0E, 0x0B, 0x0B, 0x04, 0x11, 0x77, LIVE_CHANNEL, 247};
