@@ -102,14 +102,18 @@ int main(void)
 		uint8_t errorCode = 0;
 		
 		// USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed
-		if (MIDI_ReceiveMIDIBytes(&KNTRL9_MIDI_Interface, Bytes, 3, &errorCode, &BytesProcessed))
+		if (MIDI_ReceiveMIDIBytes(&KNTRL9_MIDI_Interface, Bytes, SYSEX_BUFFER_SIZE, &errorCode, &BytesProcessed))
 		{
 			// Extract only first nibble
 			switch(Bytes[0] & 0xF0)
 			{
 				case 0xF0:
 					// SYSEX received
+					setChannelColor(0, 7, 255, 255, 255);					
 					HandleSysex(Bytes, BytesProcessed);
+				default:
+					// Did receive something unexpected
+					setChannelColor(0, 8, 0, 255, 255);
 			}
 
 		}

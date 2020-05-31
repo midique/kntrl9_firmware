@@ -9,7 +9,7 @@
 #ifndef CHANNEL_H_
 #define CHANNEL_H_
 
-#define HISTORY_SIZE 10
+#define HISTORY_SIZE 30
 #define NUM_CHANNELS 8
 #define LIVE_CHANNEL 8
 

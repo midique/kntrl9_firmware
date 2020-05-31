@@ -59,17 +59,17 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	// Select ADC pin
 	PORTD = knob->adc_address;
 
-	_delay_ms(0.01);
+	_delay_ms(0.2);
 	
 	// Select multiplexer
 	ADMUX = knob->mux_address;// | (1 << REFS0);
 
-	//TODO figure out waiting time > asm volatile ("nop");	
-	_delay_ms(0.01);
-	
 	// Read value
 	// Start conversion
 	ADCSRA |= 1 << ADSC;
+
+	//TODO figure out waiting time > asm volatile ("nop");
+	_delay_ms(0.2);
 		
 	// Wait for conversion to complete
 	while ((ADCSRA & (1 << ADSC)) == 1);
@@ -79,9 +79,9 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	
 	uint16_t result = ADC * (max / 1024.0);
 	
-	// read from the sensor:
+	// read from the potentiometer:
 	knob->value_history[knob->history_index] = result;
-	
+		
 	// add the reading to the total:
 	knob->value_history_total += knob->value_history[knob->history_index];
 	
@@ -110,7 +110,8 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	}
 	
 	// return value	
-	return knob->value_average;
+	return result;
+	//return knob->value_average;
 }
 
 uint8_t GetMasterAddress(uint8_t channel_number)
