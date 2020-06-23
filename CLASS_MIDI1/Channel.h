@@ -9,9 +9,11 @@
 #ifndef CHANNEL_H_
 #define CHANNEL_H_
 
-#define HISTORY_SIZE 30
+#define HISTORY_SIZE 20
 #define NUM_CHANNELS 8
 #define LIVE_CHANNEL 8
+// The diff that triggers a knob change (+/-)
+#define DIFF_THRESHOLD 2
 
 #include <stdint.h>
 #include <stdbool.h>

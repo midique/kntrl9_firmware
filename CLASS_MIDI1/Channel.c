@@ -59,7 +59,7 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	// Select ADC pin
 	PORTD = knob->adc_address;
 
-	_delay_ms(0.2);
+	_delay_ms(0.3);
 	
 	// Select multiplexer
 	ADMUX = knob->mux_address;// | (1 << REFS0);
@@ -69,7 +69,7 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	ADCSRA |= 1 << ADSC;
 
 	//TODO figure out waiting time > asm volatile ("nop");
-	_delay_ms(0.2);
+	_delay_ms(0.3);
 		
 	// Wait for conversion to complete
 	while ((ADCSRA & (1 << ADSC)) == 1);
@@ -77,7 +77,7 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	// subtract the last reading:
 	knob->value_history_total -= knob->value_history[knob->history_index];
 	
-	uint16_t result = ADC * (max / 1024.0);
+	uint16_t result = ADC; // * (max / 1024.0);
 	
 	// read from the potentiometer:
 	knob->value_history[knob->history_index] = result;
@@ -98,7 +98,9 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	// calculate the average:
 	knob->value_average = knob->value_history_total / HISTORY_SIZE;
 	
-	if(knob->value_average != knob->previous_value_average)
+	int16_t diff = knob->value_average - knob->previous_value_average;
+	
+	if(diff > DIFF_THRESHOLD || diff < -DIFF_THRESHOLD)
 	{
 		knob->has_changed = true;
 		// Update the previous average to compare with the next round
@@ -110,7 +112,7 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	}
 	
 	// return value	
-	return result;
+	return result * (max / 1024.0);
 	//return knob->value_average;
 }
 
