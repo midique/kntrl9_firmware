@@ -59,8 +59,6 @@ uint16_t GetValue(knob_t *knob, uint8_t max)
 	// Select ADC pin
 	PORTD = knob->adc_address;
 
-	_delay_ms(0.3);
-	
 	// Select multiplexer
 	ADMUX = knob->mux_address;// | (1 << REFS0);
 

@@ -53,7 +53,7 @@
 #ifndef _MIDI_CLASS_DEVICE_H_
 #define _MIDI_CLASS_DEVICE_H_
 
-#define SYSEX_BUFFER_SIZE 32
+#define SYSEX_BUFFER_SIZE 8
 
 	/* Includes: */
 		#include "../../USB.h"

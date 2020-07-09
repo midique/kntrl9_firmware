@@ -295,5 +295,6 @@ bool MIDI_Device_ReceiveEventPacket(USB_ClassInfo_MIDI_Device_t* const MIDIInter
 	return true;
 }
 
+
 #endif
 

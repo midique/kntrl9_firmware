@@ -13,7 +13,7 @@
 #define NUM_CHANNELS 8
 #define LIVE_CHANNEL 8
 // The diff that triggers a knob change (+/-)
-#define DIFF_THRESHOLD 2
+#define DIFF_THRESHOLD 3
 
 #include <stdint.h>
 #include <stdbool.h>

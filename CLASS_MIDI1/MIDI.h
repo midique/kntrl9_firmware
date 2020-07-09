@@ -90,11 +90,13 @@
 		void EVENT_USB_Device_ControlRequest(void);
 		
 		void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number);
-		void HandleSysex(uint8_t *sysexEvent, uint8_t size);
+		void HandleSysex();
 		void setChannelColor(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b);
+		void PlayIntro();
 		
 		void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte);
 		void LogMessage(char string[]);
+		void Blink();
 		
 		bool SendIdentityResponse();
 

@@ -41,11 +41,24 @@ this software.
 struct cRGB led[NUM_LEDS];
 
 bool sent = false;
+bool blink = true;
+
+// RGB ratio
+float led_color_ratio_red = 4.1;
+float led_color_ratio_green = 10.6;
+float led_color_ratio_blue = 1;
+float led_color_ratio_total = led_color_ratio_blue + led_color_ratio_green + led_color_ratio_red;
+
+uint8_t secondCounter = 0;
+
 uint8_t lastCommand = 0;
 
 #define PRINTDEBUGSHIZZLE false
 
 channel_t channels[NUM_CHANNELS];
+
+uint8_t sysex_buffer[SYSEX_BUFFER_SIZE];
+uint8_t sysex_message_length = 0;
 
 /** LUFA MIDI Class driver interface configuration and state information. This structure is
 *  passed to all MIDI Class driver functions, so that multiple instances of the same class
@@ -72,10 +85,23 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =
 	},
 };
 
-
+// Timer0 will go off every 16ms
 ISR(TIMER0_OVF_vect)
 {
 	sent = false;
+	
+	secondCounter++;
+	
+	// Call these every 16ms
+	MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
+	USB_USBTask();
+			
+	if(secondCounter >= 62)
+	{
+		// After 16*62, 992ms have passed
+		blink = !blink;
+		secondCounter = 0;
+	}
 }
 
 /** Main program entry point. This routine contains the overall program flow, including initial
@@ -94,36 +120,59 @@ int main(void)
 
 	for (;;)
 	{
-		CheckFaderMovement();
-
-		uint8_t Bytes[SYSEX_BUFFER_SIZE];
+		// Keep-alive blink
+		Blink();
 		
-		uint16_t BytesProcessed = 0;
+		CheckFaderMovement();
+		
 		uint8_t errorCode = 0;
+		MIDI_EventPacket_t Event;
 		
 		// USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed
-		if (MIDI_ReceiveMIDIBytes(&KNTRL9_MIDI_Interface, Bytes, SYSEX_BUFFER_SIZE, &errorCode, &BytesProcessed))
+		if (MIDI_Device_ReceiveEventPacket(&KNTRL9_MIDI_Interface, &Event))
 		{
-			// Extract only first nibble
-			switch(Bytes[0] & 0xF0)
+			// The first nibble is the cable number, second is Code Index Number. We'll ignore the cable number for now (assuming always 0). We'll also shift it 4 bits to the right because it then matches the macros.
+			
+			switch ((Event.Event & 0x0F) << 4)
 			{
-				case 0xF0:
-					// SYSEX received
-					setChannelColor(0, 7, 255, 255, 255);					
-					HandleSysex(Bytes, BytesProcessed);
-				default:
-					// Did receive something unexpected
-					setChannelColor(0, 8, 0, 255, 255);
+				case MIDI_COMMAND_SYSEX_START_3BYTE:
+					sysex_buffer[sysex_message_length] = Event.Data1;
+					sysex_buffer[sysex_message_length + 1] = Event.Data2;
+					sysex_buffer[sysex_message_length + 2] = Event.Data3;
+					
+					sysex_message_length += 3;
+
+					break;
+			
+				case MIDI_COMMAND_SYSEX_END_1BYTE:
+					sysex_buffer[sysex_message_length] = Event.Data1;
+					
+					sysex_message_length += 1;
+					
+					HandleSysex();
+					break;
+			
+				case MIDI_COMMAND_SYSEX_END_2BYTE:
+					sysex_buffer[sysex_message_length] = Event.Data1;
+					sysex_buffer[sysex_message_length + 1] = Event.Data2;
+					
+					sysex_message_length += 2;
+					
+					HandleSysex();
+					break;
+			
+				case MIDI_COMMAND_SYSEX_3BYTE:
+				case MIDI_COMMAND_SYSEX_END_3BYTE:
+					sysex_buffer[sysex_message_length] = Event.Data1;
+					sysex_buffer[sysex_message_length + 1] = Event.Data2;
+					sysex_buffer[sysex_message_length + 2] = Event.Data3;
+					
+					sysex_message_length += 3;
+
+					HandleSysex();
+					break;
 			}
-
 		}
-		else if(errorCode > 0)
-		{
-			setChannelColor(0, DEBUG_LED_PACKAGE_RECEIVED, 255, 0, 0);
-		}
-
-		MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
-		USB_USBTask();
 	}
 }
 
@@ -141,15 +190,47 @@ void PlayIntro()
 
 	for(uint8_t i = 0; i < 9; i++)
 	{
-		for(uint8_t l = 0; l < 9; l++)	
+		// all off except i
+		for(uint8_t l = 0; l < 9; l++)
 		{
-			led[8-l].r = 128 - (l * 128 / 4);
-			led[8-i].g = 128 - (l * 128 / 4);
-			led[8-i].b = 128 - (l * 128 / 4);
-			ws2812_setleds(led, 9);
-			Delay_MS(10);
+			if(l == i)
+			{
+				led[8-l].r = 128;
+				led[8-l].g = 128;
+				led[8-l].b = 128;
+			}
+			else
+			{
+				led[8-l].r = 0;
+				led[8-l].g = 0;
+				led[8-l].b = 0;
+			}
 		}
+		ws2812_setleds(led, 9);
+		Delay_MS(50);
 	}
+	
+	for(uint8_t i = 0; i < 9; i++)
+	{
+		// all off except i
+		for(uint8_t l = 0; l < 9; l++)
+		{
+			if(l == i)
+			{
+				led[l].r = 128;
+				led[l].g = 128;
+				led[l].b = 128;
+			}
+			else
+			{
+				led[l].r = 0;
+				led[l].g = 0;
+				led[l].b = 0;
+			}
+		}
+		ws2812_setleds(led, 9);
+		Delay_MS(50);
+	}	
 	
 	// all off
 	for(uint8_t i = 0; i < 9; i++)
@@ -158,8 +239,20 @@ void PlayIntro()
 		led[8-i].g = 0;
 		led[8-i].b = 0;
 		ws2812_setleds(led, 9);
-		Delay_MS(10);
+		Delay_MS(5);
 	}	
+}
+
+void Blink()
+{
+	if(blink)
+	{
+		setChannelColor(0, 7, 255, 255, 255);
+	}
+	else
+	{
+		setChannelColor(0, 7, 0, 0, 0);
+	}
 }
 
 void LogMessage(char string[])
@@ -175,25 +268,27 @@ void LogMessage(char string[])
 	}
 }
 
-void HandleSysex(uint8_t *sysexEvent, uint8_t size)
+void HandleSysex()
 {
-	LogMessage("Handling sysex:");
-
-	// Second byte is command
-	switch(sysexEvent[1])
+	//setChannelColor(0, (sysex_buffer[1] & 0xF0) >> 4, 128, 0, 128);
+		
+	// Second byte is SYSEX command
+	switch(sysex_buffer[1] & 0xF0)
 	{
-		case 1:
+		case 0x10:
 			// Update knob address
-			// <0xF0 | channel> <0x20 | column> <row> <address>
-			setKnobAddress(&channels[sysexEvent[3]-1].knobs[sysexEvent[2]-1], sysexEvent[4], sysexEvent[5]);
+			//  SYSEX  CHANNEL COMMAND  COLUMN   ROW   ADDRESS
+			// <0xF0 | channel> <0x10 | column> <row> <address>
+			setKnobAddress(&channels[sysex_buffer[2]-1].knobs[sysex_buffer[1]-1], sysex_buffer[3], sysex_buffer[4]);
 			break;
-		case 2:
+		case 0x20:
 			// Set channel color
-			// <0xF0 | channel> <0x20 | column> <| column> <red> <green> <blue>
+			// <0xF0 | channel> <0x20 | column> <red> <green> <blue>
 			// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-			setChannelColor((sysexEvent[2] & 0xF0) >> 4, sysexEvent[2] & 0x0F, sysexEvent[3], sysexEvent[4], sysexEvent[5]);
+			setChannelColor((sysex_buffer[0] & 0xF0) >> 4, sysex_buffer[1] & 0x0F, sysex_buffer[2], sysex_buffer[3], sysex_buffer[4]);
+			//setChannelColor(0, sysex_buffer[2] & 0x0F, sysex_buffer[3], sysex_buffer[4], sysex_buffer[5]);
 			break;
-		case 3:
+		case 0x30:
 			// Reset LEDs
 			for(int i=0; i < NUM_LEDS; i++)
 			{
@@ -201,29 +296,31 @@ void HandleSysex(uint8_t *sysexEvent, uint8_t size)
 			}
 			break;
 		default:
-			if(memcmp(sysexEvent, PREFIX_TEMPLATE_SYSEX, size - 1) == 0)
+			if(memcmp(sysex_buffer, PREFIX_TEMPLATE_SYSEX, sysex_message_length - 1) == 0)
 			{
 				// KNTRL 9 Ableton MIDI remote script template request
 				uint8_t error = SendSysex(LIVE_CHANNEL, PREFIX_TEMPLATE_SYSEX, 9);
 				
 				if(error != ENDPOINT_RWSTREAM_NoError)
 				{
-					setChannelColor(0, DEBUG_LED_ABLETON_TEMPLATE_SENT, 255, 0, 0);
+					setChannelColor(0, 0, 255, 0, 0);
 				}
 			}
-			else if(memcmp(sysexEvent, SYSEX_IDENTITY_REQUEST, size - 1) == 0)
+			else if(memcmp(sysex_buffer, SYSEX_IDENTITY_REQUEST, sysex_message_length - 1) == 0)
 			{
 				if(!SendIdentityResponse())
 				{
-					setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_SENT, 255, 0, 0);
+					setChannelColor(0, 1, 255, 0, 0);
 				}
 			}
 			else
 			{
 				// Received unknown SYSEX
-				setChannelColor(0, DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED, 255, 0, 0);
+				setChannelColor(0, 2, 255, 0, 0);
 			}
 	}
+	
+	sysex_message_length = 0;
 }
 
 bool SendIdentityResponse()
@@ -237,10 +334,14 @@ void setChannelColor(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b)
 	// It's recommended to make this into something smarter but in this phase this will suffice.
 	uint8_t factor = 2;
 	
+	// Next thing to take into account is color ratio
+	
+	
+	
 	ch = 8 - ch;
-	led[ch].r = r / factor;
-	led[ch].g = g / factor;
-	led[ch].b = b / factor;
+	led[ch].r = r / factor * (led_color_ratio_red;
+	led[ch].g = g / factor * led_color_ratio_green;
+	led[ch].b = b / factor * led_color_ratio_blue;
 	
 	ws2812_setleds(led, 9);
 }
@@ -261,7 +362,7 @@ void SetupHardware(void)
 	/* Disable clock division */
 	clock_prescale_set(clock_div_1);
 	
-	/* Timer clock = I/O clock / 1024 */
+	/* Timer 0 clock = I/O clock / 1024 = 0,064 milliseconds */
 	TCCR0B = (1<<CS02)|(1<<CS00);
 	
 	/* Clear overflow flag */
