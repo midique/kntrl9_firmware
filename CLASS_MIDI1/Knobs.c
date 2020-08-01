@@ -11,7 +11,7 @@
 void Knobs_Init(void)
 {
 	// Configure PORT D bit 0-5 to an output
-	DDRD = 0b00111111;
+	DDRD = 0b00101111;
 
 	// Enable the ADC and set the prescaler (last 3 bits) to 16
 	ADCSRA = (1 << ADEN) | 0b100;
@@ -74,4 +74,70 @@ void knob_set(uint8_t channel, uint8_t address)
 		PORTD = 0b00100100;
 		break;
 	}
+}
+
+void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number)
+{
+	knob->midi_channel_number = channel_number;
+	knob->midi_control_number = control_number;
+}
+
+uint16_t GetKnobValue(knob_t *knob, uint16_t max)
+{
+	// Select ADC pin
+	PORTD = knob->adc_address;
+
+	// Select multiplexer
+	ADMUX = knob->mux_address;// | (1 << REFS0);
+
+	// Read value
+	// Start conversion
+	ADCSRA |= 1 << ADSC;
+
+	//TODO figure out waiting time > asm volatile ("nop");
+	_delay_ms(0.3);
+	
+	// Wait for conversion to complete
+	while ((ADCSRA & (1 << ADSC)) == 1);
+	
+	// subtract the last reading:
+	knob->value_history_total -= knob->value_history[knob->history_index];
+	
+	uint16_t result = ADC; // * (max / 1024.0);
+	
+	// read from the potentiometer:
+	knob->value_history[knob->history_index] = result;
+	
+	// add the reading to the total:
+	knob->value_history_total += knob->value_history[knob->history_index];
+	
+	// advance to the next position in the array:
+	knob->history_index++;
+
+	// if we're at the end of the array...
+	if (knob->history_index >= HISTORY_SIZE)
+	{
+		// ...wrap around to the beginning:
+		knob->history_index = 0;
+	}
+
+	// calculate the average:
+	knob->value_average = knob->value_history_total / HISTORY_SIZE;
+	
+	int16_t diff = knob->value_average - knob->previous_value_average;
+	
+	if(diff > DIFF_THRESHOLD || diff < -DIFF_THRESHOLD)
+	{
+		knob->has_changed = true;
+		// Update the previous average to compare with the next round
+		knob->previous_value_average = knob->value_average;
+	}
+	else
+	{
+		knob->has_changed = false;
+	}
+	
+	// return value
+	return (uint16_t)(result * (max / 1024.0));
+	//return knob->value_average;
 }

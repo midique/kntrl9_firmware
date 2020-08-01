@@ -22,7 +22,7 @@
     <ProgFlashFromRam>true</ProgFlashFromRam>
     <RamSnippetAddress>0x20000000</RamSnippetAddress>
     <UncachedRange />
-    <preserveEEPROM>true</preserveEEPROM>
+    <preserveEEPROM>false</preserveEEPROM>
     <OverrideVtorValue>exception_table</OverrideVtorValue>
     <BootSegment>2</BootSegment>
     <ResetRule>0</ResetRule>
@@ -257,7 +257,7 @@
         </avrgcc.assembler.general.IncludePaths>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM6 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
+    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM8 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
@@ -317,6 +317,7 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="Modes" />
     <Folder Include="src\" />
     <Folder Include="src\config\" />
     <Folder Include="src\Light_WS2812\" />
@@ -338,6 +339,18 @@
     <Folder Include="src\LUFA\LUFA\Platform\" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Button.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Button.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Calibration.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Calibration.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Channel.c">
       <SubType>compile</SubType>
     </Compile>
@@ -357,6 +370,48 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Knobs.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="KNTRL9.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="KNTRL9.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Leds.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Leds.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="MIDI.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="MIDI.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Modes.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Modes.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Mode_Ableton.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Mode_Ableton.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Mode_Manual.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Modes\Mode_Manual.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Settings.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Settings.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="src\Light_WS2812\light_ws2812.c">
@@ -698,6 +753,15 @@
     <Compile Include="src\ws2812_config.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="State.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="State.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <None Include="Readme.md">
+      <SubType>compile</SubType>
+    </None>
     <None Include="src\asf.h">
       <SubType>compile</SubType>
     </None>
@@ -710,13 +774,7 @@
     <None Include="Descriptors.h">
       <SubType>compile</SubType>
     </None>
-    <Compile Include="MIDI.c">
-      <SubType>compile</SubType>
-    </Compile>
     <None Include="src\config\LUFAConfig.h">
-      <SubType>compile</SubType>
-    </None>
-    <None Include="MIDI.h">
       <SubType>compile</SubType>
     </None>
   </ItemGroup>
