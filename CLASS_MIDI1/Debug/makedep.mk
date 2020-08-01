@@ -2,6 +2,10 @@
 # Automatically-generated file. Do not edit or delete the file
 ################################################################################
 
+Button.c
+
+Calibration.c
+
 Channel.c
 
 Descriptors.c
@@ -9,6 +13,20 @@ Descriptors.c
 functions.c
 
 Knobs.c
+
+KNTRL9.c
+
+Leds.c
+
+MIDI.c
+
+Modes\Modes.c
+
+Modes\Mode_Ableton.c
+
+Modes\Mode_Manual.c
+
+Settings.c
 
 src\Light_WS2812\light_ws2812.c
 
@@ -80,5 +98,5 @@ src\LUFA\LUFA\Drivers\USB\Core\HostStandardReq.c
 
 src\LUFA\LUFA\Drivers\USB\Core\USBTask.c
 
-MIDI.c
+State.c
 
