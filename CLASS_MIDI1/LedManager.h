@@ -1,0 +1,67 @@
+/*
+ * Leds.h
+ *
+ * Created: 7/18/2020 20:11:02
+ *  Author: Koen
+ */ 
+
+
+#ifndef LEDS_KOEN_H_
+#define LEDS_KOEN_H_
+
+#include "light_ws2812.h"
+#include "Settings.h"
+#include <LUFA/Platform/Platform.h>
+
+#define LED_TASK_PROGRESS 0
+
+#define LED_PRIORITY_HIGH 10
+#define LED_PRIORITY_MEDIUM 5
+#define LED_PRIORITY_LOW 1
+
+// All LEDs on in full brightness is 9 x 52.5mA = 472,5?mA. We want to keep it under 300mA. So, for now, we'll just half it.
+// It's recommended to make this into something smarter but in this phase this will suffice.
+// EDIT: After testing, a value of 6 seems to create the most realistic colors that are still bright enough
+#define LED_FRACTION 6
+
+struct cRGB led[NUM_LEDS];
+struct cRGB led_raw[NUM_LEDS];
+
+extern color_ratio_t color_ratio;
+extern color_ratio_t default_color_ratio;
+extern color_ratio_t color_ratio_eeprom;
+
+//typedef struct {
+	//led_task_t *next_task;
+	//uint8_t led_task_type;
+	//uint8_t priority;
+	//uint8_t duration;
+	//cRGB colors[NUM_LEDS];
+	//} led_task_t;
+	//
+//extern led_task main_led_task;
+
+extern bool blink_enabled;
+uint16_t blink_delay;
+uint16_t blink_timer_counter;
+uint8_t blink_counter;
+bool blink_last_value;
+struct cRGB blink_color;
+uint8_t blink_limit;
+struct cRGB blink_led[NUM_LEDS];
+
+uint8_t progress;
+extern bool progress_enabled; 
+
+void Leds_Init(void);
+void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool disable_rest);
+void Leds_PlayIntro();
+void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
+void LedResetAll(uint8_t channel);
+void UpdateColorRatio(color_ratio_t color_ratio);
+
+void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
+void Leds_Blink_Stop();
+void Leds_Handle(uint8_t frequency);
+
+#endif /* LEDS_KOEN_H_ */
