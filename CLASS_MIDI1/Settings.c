@@ -6,7 +6,8 @@
 */
 
 #include "Settings.h"
-#include "Leds.h"
+#include "LedManager.h"
+#include "Modes/Modes.h"
 
 eevars_t EEMEM eevars;
 
@@ -28,15 +29,46 @@ void Settings_Update(mode_settings_t *_mode_settings, global_settings_t *_global
 	eeprom_read_block((void*)_global_settings, (const void *)&eevars.settings.global_settings, sizeof(global_settings_t));
 }
 
+mode_settings_t Settings_Create_Channel_Mode_Settings(uint8_t channel)
+{
+	mode_settings_t s;
+	
+	for(uint8_t m = 0; m < NUM_MODES; m++)
+	{
+		for(uint8_t c = 0; c < NUM_CHANNELS; c++)
+		{
+			for(uint8_t k = 0; k < 3; k++)
+			{
+				uint8_t knob_index = c * 3 + k;
+				uint8_t knob_shift_index = knob_index + 39;
+				
+				s.knob_cc_channels[knob_index] = m;
+				s.knob_cc_identifiers[knob_index] = knob_index;
+				s.knob_shift_cc_channels[knob_index] = m;
+				s.knob_shift_cc_identifiers[knob_index] = knob_shift_index;
+			}
+		}
+	}
+	
+	return s;
+}
+
 void Settings_Load_Mode_Settings(mode_settings_t *mode_settings)
 {
-	eeprom_busy_wait();
-	eeprom_read_block((void *)mode_settings, (const void *)&(eevars.settings.mode_settings[global_settings.mode_index]), sizeof(mode_settings_t));
+	if(global_settings.mode_index == MODE_INDEX_ABLETON)
+	{
+		*mode_settings = Settings_Create_Channel_Mode_Settings(LIVE_CHANNEL);
+	}
+	else
+	{
+		eeprom_busy_wait();
+		eeprom_read_block((void *)mode_settings, (const void *)&(eevars.settings.mode_settings[global_settings.mode_index]), sizeof(mode_settings_t));
+	}
 }
 
 void CreateDefaultSettings()
 {
-	settings_t default_settings = { 
+	settings_t default_settings = {
 		.global_settings = {
 			.progd_flag = PROGD_FLAG,
 			.color_ratio = {
@@ -48,26 +80,17 @@ void CreateDefaultSettings()
 		},
 	};
 	
-	for(uint8_t m = 0; m < NUM_MODES; m++)
+	for(uint8_t m = 0; m < NUM_MODES - 1; m++)
 	{
-		for(uint8_t c = 0; c < NUM_CHANNELS; c++)
-		{
-			for(uint8_t k = 0; k < 3; k++)
-			{
-				uint8_t knob_index = c * 3 + k;
-				uint8_t knob_shift_index = knob_index + 39;
-				
-				default_settings.mode_settings[m].knob_cc_channels[knob_index] = m;
-				default_settings.mode_settings[m].knob_cc_identifiers[knob_index] = knob_index;
-				default_settings.mode_settings[m].knob_shift_cc_channels[knob_index] = m;
-				default_settings.mode_settings[m].knob_shift_cc_identifiers[knob_index] = knob_shift_index;
-			}
-		}
+		default_settings.mode_settings[m] = Settings_Create_Channel_Mode_Settings(m);
 	}
-    
-    eeprom_busy_wait();
+	
+	eeprom_busy_wait();
 	eeprom_update_block((const void *)&(default_settings), (void *)&eevars.settings, sizeof(default_settings));
+	
+#if ENABLE_DEBUG_LIGHTS
 	Leds_Blink_All_Start(0, 128, 0, 1, 50);
+#endif
 }
 
 void EEPROM_UpdateColorRatio(color_ratio_t *color_ratio)

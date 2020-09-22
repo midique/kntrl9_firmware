@@ -12,7 +12,7 @@
 #include "Channel.h"
 #include "Knobs.h"
 #include "Button.h"
-#include "Leds.h"
+#include "LedManager.h"
 #include "light_ws2812.h"
 
 void UpdateLeds();

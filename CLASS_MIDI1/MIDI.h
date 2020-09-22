@@ -9,7 +9,7 @@
 #ifndef MIDI_H_
 #define MIDI_H_
 
-#include "Leds.h"
+#include "LedManager.h"
 #include "Descriptors.h"
 #include "Modes/Modes.h"
 
@@ -32,7 +32,7 @@ extern USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface;
 
 void MIDI_Init();
 
-void SendCC(uint8_t channel, uint8_t control_number, uint16_t val);
+void SendCC(uint8_t channel, uint8_t control_number, uint16_t val, bool force_single_message);
 uint8_t SendSysex(uint8_t channel, uint8_t *sysex, uint8_t length);
 
 void EVENT_USB_Device_Connect(void);

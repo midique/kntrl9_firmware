@@ -10,15 +10,19 @@
 
 #include <avr/eeprom.h>
 #include <stdbool.h>
-//#include "Leds.h"
+//#include "LedManager.h"
 //#include "Modes/Modes.h"
 
-#define PROGD_FLAG 0xb000
-#define ALWAYS_UPDATE_EEPROM true
+#define PROGD_FLAG 0xb00b
+#define ALWAYS_UPDATE_EEPROM false
 #define NUM_MODES 5
+
+#define MAX_CC_VALUE 0b11111111111111
 
 #define NUM_CHANNELS 8
 #define LIVE_CHANNEL 8
+
+#define ENABLE_DEBUG_LIGHTS false
 
 typedef struct
 {
@@ -39,7 +43,7 @@ typedef struct {
 	uint16_t progd_flag;
 	color_ratio_t color_ratio;
 	uint8_t mode;
-	uint8_t mode_index;
+	int8_t mode_index;
 } global_settings_t;
 
 typedef struct {
@@ -79,6 +83,11 @@ void Settings_Update(mode_settings_t *mode_settings, global_settings_t *global_s
 void CreateDefaultSettings();
 void SaveSettings(uint8_t _mode_index);
 bool EEPROM_is_programmed();
+
+/*
+	Returns default mode settings for a given channel
+*/
+mode_settings_t Settings_Create_Channel_Mode_Settings(uint8_t channel);
 
 void Settings_Load_Mode_Settings(mode_settings_t *mode_settings);
 

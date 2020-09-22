@@ -7,7 +7,7 @@
 
 #include "MIDI.h"
 #include "Channel.h"
-#include "Leds.h"
+#include "LedManager.h"
 
 void MIDI_Init()
 {
@@ -17,7 +17,7 @@ void MIDI_Init()
 	*/
 }
 
-void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
+void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 {
 	MIDI_EventPacket_t MIDIEvent = {
 		MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE),
@@ -27,6 +27,24 @@ void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
 	};
 
 	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
+}
+
+void SendCC(uint8_t channel, uint8_t control_number, uint16_t val, bool force_single_message)
+{
+	val = val > MAX_CC_VALUE ? MAX_CC_VALUE : val;
+	
+	if(MAX_CC_VALUE > 127 && !force_single_message)
+	{
+		// Send 7 most significant bits
+		_SendCCMessage(channel, control_number, (uint8_t)((val & 0b0011111110000000) >> 7));
+		// Send 7 least significant bits
+		_SendCCMessage(channel, control_number + 32, (uint8_t)(val & 0b0000000001111111));	
+	}
+	else
+	{
+		_SendCCMessage(channel, control_number, val);
+	}
+	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 }
 

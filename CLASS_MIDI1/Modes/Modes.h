@@ -9,6 +9,12 @@
 #ifndef MODES_H_
 #define MODES_H_
 
+#define MODE_INDEX_MANUAL_1 1
+#define MODE_INDEX_MANUAL_2 2
+#define MODE_INDEX_MANUAL_3 3
+#define MODE_INDEX_MANUAL_4 4
+#define MODE_INDEX_ABLETON 5
+
 #include "../Channel.h"
 #include "../Knobs.h"
 #include "../Button.h"
@@ -34,6 +40,6 @@ void Mode_Handle_Knob(knob_t *ptrKnob, bool shift_pressed, uint16_t value);
 void Mode_Handle_Button_Press(button_t button, bool shift_pressed);
 void Mode_Handle_Button_Release(button_t button, bool shift_pressed);
 void Mode_Handle_Sysex(uint8_t* sysex_buffer);
-void Mode_Move(int8_t direction);
+void Mode_Move_Index(int8_t direction);
 
 #endif /* MODES_H_ */

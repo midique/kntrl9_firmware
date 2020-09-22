@@ -44,7 +44,7 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 		// Set channel color
 		// <0xF0 | channel> <0x20 | column> <red> <green> <blue>
 		// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-		setChannelColor(channel, ptrBuffer[1] & 0x0F, ptrBuffer[2], ptrBuffer[3], ptrBuffer[4], color_ratio);
+		LedManager_Set_Color(channel, ptrBuffer[1] & 0x0F, ptrBuffer[2], ptrBuffer[3], ptrBuffer[4], color_ratio, false);
 		//setChannelColor(0, ptrBuffer[2] & 0x0F, ptrBuffer[3], ptrBuffer[4], ptrBuffer[5]);
 		break;
 		case 0x30:
@@ -58,7 +58,8 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 			
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
-				setChannelColor(channel, i, ptrBuffer[offset], ptrBuffer[offset + 1], ptrBuffer[offset + 2], color_ratio);
+				// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
+				LedManager_Set_Color(channel, i, ptrBuffer[offset] * 2, ptrBuffer[offset + 1] * 2, ptrBuffer[offset + 2] * 2, color_ratio, false);
 				offset += 3;
 			}
 		}
@@ -71,26 +72,29 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 			
 				if(error != ENDPOINT_RWSTREAM_NoError)
 				{
-					setChannelColor(0, 0, 255, 0, 0, color_ratio);
+					//LedManager_Set_Color(0, 0, 255, 0, 0, color_ratio, false);
 				}
 			}
 			else if(memcmp(ptrBuffer, SYSEX_IDENTITY_REQUEST, sysex_message_length - 1) == 0)
 			{
+				// This is the identity request from Ableton. This means, we should send a response and start Ableton mode
 				if(!SendIdentityResponse())
 				{
-					setChannelColor(0, 1, 255, 0, 0, color_ratio);
+					LedManager_Set_Color(0, 1, 255, 0, 0, color_ratio, false);
 				}
 				else
 				{
 					// Enable Ableton mode
 					enabled_modes |= MODE_ABLETON;
+					// Switch to Ableton mode
 					Mode_Switch(MODE_ABLETON);
+					LedManager_Set_Color(0, 7, 255, 0, 0, color_ratio, false);
 				}
 			}
 			else
 			{
 				// Received unknown SYSEX, ignore for now
-				//setChannelColor(0, 2, 255, 0, 0);
+				//LedManager_Set_Color(0, 2, 255, 0, 0, color_ratio, false);
 			}
 	}
 	
@@ -120,13 +124,15 @@ void Mode_Handle_Button_Press(button_t button, bool shift_pressed)
 	{
 		_mode_handle_button_press(button);
 	}
+#if ENABLE_DEBUG_LIGHTS
 	else
 	{
 		Leds_Blink_All_Start(128, 0, 0, 2, 400);
 	}
+#endif	
 }
 
-void Mode_Move(int8_t direction)
+void Mode_Move_Index(int8_t direction)
 {
 	global_settings.mode_index += direction;
 	
@@ -139,21 +145,31 @@ void Mode_Move(int8_t direction)
 	{
 		global_settings.mode_index = 0;
 	}
-	
+
 	switch(global_settings.mode_index)
 	{
-		case 1:
-		case 2:
-		case 3:
-		case 4:
+		case MODE_INDEX_MANUAL_1:
+		case MODE_INDEX_MANUAL_2:
+		case MODE_INDEX_MANUAL_3:
+		case MODE_INDEX_MANUAL_4:
+			LedManager_Set_Color(0, global_settings.mode_index, 128, 128, 0, default_color_ratio, true);
+
 			Mode_Init(MODE_MANUAL);
 			break;
-		case 5: 
-			Mode_Init(MODE_ABLETON);
+		case MODE_INDEX_ABLETON:
+			if (enabled_modes &= MODE_ABLETON == MODE_ABLETON)
+			{
+				LedManager_Set_Color(0, global_settings.mode_index, 0, 0, 128, default_color_ratio, true);
+				Mode_Init(MODE_ABLETON);
+			}
+			else
+			{
+				// Skip the Ableton mode since it's not enabled
+				Mode_Move_Index(1);
+			}
 			break;
 	}
 	
-	setChannelColor(0, global_settings.mode_index, 128, 128, 0, default_color_ratio);
 }
 
 void Mode_Handle_Button_Release(button_t button, bool shift_pressed)
@@ -163,10 +179,10 @@ void Mode_Handle_Button_Release(button_t button, bool shift_pressed)
 		switch(button.type)
 		{
 			case LEFT_BUTTON_INDEX:
-			Mode_Move(-1);
+			Mode_Move_Index(-1);
 			break;
 			case RIGHT_BUTTON_INDEX:
-			Mode_Move(1);
+			Mode_Move_Index(1);
 			break;
 		}
 		
@@ -175,10 +191,12 @@ void Mode_Handle_Button_Release(button_t button, bool shift_pressed)
 	{
 		_mode_handle_button_release(button);
 	}
+#if ENABLE_DEBUG_LIGHTS
 	else
 	{
 		Leds_Blink_All_Start(128, 0, 0, 3, 400);
 	}
+#endif
 }
 
 void Mode_Switch(uint8_t new_mode)
@@ -196,6 +214,8 @@ void Mode_Switch(uint8_t new_mode)
 				mode_manual_init();
 				break;			
 			case MODE_ABLETON:
+				// Ableton mode always has index 5
+				mode_index = 5;
 				_mode_handle_sysex = mode_ableton_handle_sysex;
 				_mode_handle_knob = mode_ableton_handle_knob;
 				_mode_handle_button_press = mode_ableton_handle_button_press;

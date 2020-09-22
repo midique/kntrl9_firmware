@@ -16,8 +16,12 @@
 #define POTI_S2 30
 #define IC_FADERS 5
 
+#define TAPER_A 0
+#define TAPER_B 1
+#define TAPER TAPER_B
+
 // The diff that triggers a knob change (+/-)
-#define DIFF_THRESHOLD 3
+#define DIFF_THRESHOLD 2
 
 #define HISTORY_SIZE 20
 
@@ -29,7 +33,6 @@
 #include <avr/interrupt.h>
 #include <util/delay.h>
 #include <stdbool.h>
-
 
 typedef struct
 {
@@ -62,5 +65,6 @@ uint16_t knob_read();
 void knob_set(uint8_t channel, uint8_t address);
 void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number);
 uint16_t GetKnobValue(knob_t *knob, uint16_t max);
+uint16_t GetLinearValue(uint16_t logaritmic_value, uint16_t max);
 
 #endif /* KNOBS_H_ */

@@ -1,5 +1,5 @@
 Modes/Mode_Ableton.d Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c \
- ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../Leds.h \
+ ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../LedManager.h \
  ../src/Light_WS2812/light_ws2812.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\io.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\sfr_defs.h \
@@ -136,7 +136,7 @@ Modes/Mode_Ableton.d Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c \
 
 ../Modes/../MIDI.h:
 
-../Modes/../Leds.h:
+../Modes/../LedManager.h:
 
 ../src/Light_WS2812/light_ws2812.h:
 

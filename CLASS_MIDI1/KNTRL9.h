@@ -53,7 +53,7 @@
 		#include "Calibration.h"
 		#include "State.h"
 		#include "functions.h"
-		#include "Leds.h"
+		#include "LedManager.h"
 		#include "Modes/Modes.h"
 
 		#include <LUFA/Drivers/Board/LEDs.h>

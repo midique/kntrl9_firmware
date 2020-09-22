@@ -23,7 +23,7 @@ Calibration.d Calibration.o: .././Calibration.c .././Calibration.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
  .././Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Button.h .././Leds.h ../src/Light_WS2812/light_ws2812.h \
+ .././Button.h .././LedManager.h ../src/Light_WS2812/light_ws2812.h \
  ../src/LUFA/LUFA/Platform/Platform.h \
  ../src/LUFA/LUFA/Platform/../Common/Common.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\string.h \
@@ -90,7 +90,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Button.h:
 
-.././Leds.h:
+.././LedManager.h:
 
 ../src/Light_WS2812/light_ws2812.h:
 

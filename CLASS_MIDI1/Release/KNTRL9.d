@@ -16,7 +16,7 @@ KNTRL9.d KNTRL9.o: .././KNTRL9.c .././KNTRL9.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stdbool.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\string.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
- .././MIDI.h .././Leds.h ../src/Light_WS2812/light_ws2812.h \
+ .././MIDI.h .././LedManager.h ../src/Light_WS2812/light_ws2812.h \
  .././Settings.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h \
  ../src/LUFA/LUFA/Platform/Platform.h \
@@ -168,7 +168,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 .././MIDI.h:
 
-.././Leds.h:
+.././LedManager.h:
 
 ../src/Light_WS2812/light_ws2812.h:
 

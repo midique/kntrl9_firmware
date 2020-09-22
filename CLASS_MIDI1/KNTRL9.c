@@ -101,6 +101,8 @@ ISR(TIMER0_OVF_vect)
 	MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
 	USB_USBTask();
 	
+	blink = !blink;
+	
 	Leds_Handle(16);
 	
 	Button_Update_States(buttons);
@@ -190,10 +192,10 @@ void Calibrate()
 	if(buttons[SHIFT_BUTTON_INDEX].event_flag)
 	{
 		buttons[SHIFT_BUTTON_INDEX].event_flag = false;
-		LedProgress(1, MIDI_VIRTUAL_CABLE);
-		LedProgress(5, MIDI_VIRTUAL_CABLE);
+		LedManager_Set_Progress(1, MIDI_VIRTUAL_CABLE);
+		LedManager_Set_Progress(5, MIDI_VIRTUAL_CABLE);
 		EEPROM_UpdateColorRatio(&color_ratio);
-		LedProgress(9, MIDI_VIRTUAL_CABLE);
+		LedManager_Set_Progress(9, MIDI_VIRTUAL_CABLE);
 		state = STATE_NORMAL;
 		reset = true;
 	}
@@ -211,7 +213,9 @@ void RunNormally()
 
 void HandleButtonRelease(button_t button)
 {
+#if ENABLE_DEBUG_LIGHTS	
 	Leds_Blink_All_Start(128, 128, 0, 1, 400);
+#endif
 
 	switch(state)
 	{
@@ -320,8 +324,8 @@ void CheckFaderMovement(void)
 
 void HandleKnob(knob_t *ptrKnob, uint8_t index, button_t shiftButton)
 {
-	// Read the value at the analog input with a max of 128
-	uint16_t val = GetKnobValue(ptrKnob, 128);
+	// Read the value at the analog input with a max of MAX_CC_VALUE
+	uint16_t val = GetKnobValue(ptrKnob, MAX_CC_VALUE);
 	
 	if(ptrKnob->has_changed)
 	{
@@ -341,10 +345,10 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 	
 	for (int i = 0; i < error; i++)
 	{
-		setChannelColor(0, i, 255, 0, 0, color_ratio);
+		LedManager_Set_Color(0, i, 255, 0, 0, color_ratio, false);
 	}
 	
-	setChannelColor(0, 7, 0, 0, 0, color_ratio);
+	LedManager_Set_Color(0, 7, 0, 0, 0, color_ratio, false);
 	
 	return error;
 }
@@ -377,8 +381,8 @@ void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t th
 {
 	if(PRINTDEBUGSHIZZLE)
 	{
-		SendCC(channel, identifier, (theByte & 0xF0) >> 4);
-		SendCC(channel, identifier, (theByte & 0x0F));
+		SendCC(channel, identifier, (theByte & 0xF0) >> 4, true);
+		SendCC(channel, identifier, (theByte & 0x0F), true);
 	}
 }
 
@@ -386,10 +390,10 @@ void LedBlink()
 {
 	if(blink)
 	{
-		setChannelColor(0, 7, 255, 255, 255, default_color_ratio);
+		LedManager_Set_Color(0, 7, 255, 255, 255, default_color_ratio, false);
 	}
 	else
 	{
-		setChannelColor(0, 7, 0, 0, 0, default_color_ratio);
+		LedManager_Set_Color(0, 7, 0, 0, 0, default_color_ratio, false);
 	}
 }

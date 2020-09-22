@@ -179,6 +179,7 @@
     <custom>
       <ToolOptions>
         <InterfaceProperties>
+          <IspClock>125000</IspClock>
         </InterfaceProperties>
         <InterfaceName>
         </InterfaceName>
@@ -257,7 +258,7 @@
         </avrgcc.assembler.general.IncludePaths>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM8 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
+    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM11 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
@@ -378,10 +379,10 @@
     <Compile Include="KNTRL9.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Leds.c">
+    <Compile Include="LedManager.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Leds.h">
+    <Compile Include="LedManager.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="MIDI.c">

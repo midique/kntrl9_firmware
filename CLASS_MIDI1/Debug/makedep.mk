@@ -16,7 +16,7 @@ Knobs.c
 
 KNTRL9.c
 
-Leds.c
+LedManager.c
 
 MIDI.c
 

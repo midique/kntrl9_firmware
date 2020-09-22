@@ -1,4 +1,4 @@
-MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././Leds.h \
+MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  ../src/Light_WS2812/light_ws2812.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\io.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\sfr_defs.h \
@@ -132,7 +132,7 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././Leds.h \
 
 .././MIDI.h:
 
-.././Leds.h:
+.././LedManager.h:
 
 ../src/Light_WS2812/light_ws2812.h:
 
