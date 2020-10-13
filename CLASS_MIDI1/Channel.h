@@ -22,7 +22,7 @@
 
 typedef struct
 		{
-			// The number of the channel (0-7)
+			// The number of the channel (0-NUM_CHANNELS-1)
 			uint8_t number;
 			// The knobs on this channel
 			knob_t knobs[3];
@@ -31,7 +31,7 @@ typedef struct
 channel_t channels[NUM_CHANNELS];
 		
 void Channels_Init(channel_t* ptrChannels, mode_settings_t *mode_settings);
-uint8_t GetAddress(uint8_t channel_number);
+uint8_t GetADCAddress(uint8_t channel_number);
 uint8_t GetMasterAddress(uint8_t channel_number);
 void SelectChannel(channel_t *channel);
 

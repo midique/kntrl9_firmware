@@ -14,7 +14,7 @@ bool progress_enabled = false;
 
 void Leds_Init(void)
 {
-	ws2812_setleds(led, 9);
+	ws2812_setleds(led, NUM_LEDS);
 }
 
 void UpdateColorRatio(color_ratio_t color_ratio)

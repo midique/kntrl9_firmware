@@ -13,13 +13,13 @@
 //#include "LedManager.h"
 //#include "Modes/Modes.h"
 
-#define PROGD_FLAG 0xb00b
+#define PROGD_FLAG 0xb000
 #define ALWAYS_UPDATE_EEPROM false
 #define NUM_MODES 5
 
 #define MAX_CC_VALUE 0b11111111111111
 
-#define NUM_CHANNELS 8
+#define NUM_CHANNELS 9
 #define LIVE_CHANNEL 8
 
 #define ENABLE_DEBUG_LIGHTS false

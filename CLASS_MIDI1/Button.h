@@ -25,6 +25,9 @@
 #define RIGHT_BUTTON_INDEX 1
 #define LEFT_BUTTON_INDEX 0
 
+#define LEFT_BUTTON_CC_IDENTIFIER 69
+#define RIGHT_BUTTON_CC_IDENTIFIER 70
+
 typedef struct
 {
 	uint8_t address;

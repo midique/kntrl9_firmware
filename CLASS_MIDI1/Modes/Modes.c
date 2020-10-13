@@ -44,7 +44,7 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 		// Set channel color
 		// <0xF0 | channel> <0x20 | column> <red> <green> <blue>
 		// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-		LedManager_Set_Color(channel, ptrBuffer[1] & 0x0F, ptrBuffer[2], ptrBuffer[3], ptrBuffer[4], color_ratio, false);
+		LedManager_Set_Color(channel, ptrBuffer[1] & 0x0F, ptrBuffer[2] * 2, ptrBuffer[3] * 2, ptrBuffer[4] * 2, color_ratio, false);
 		//setChannelColor(0, ptrBuffer[2] & 0x0F, ptrBuffer[3], ptrBuffer[4], ptrBuffer[5]);
 		break;
 		case 0x30:

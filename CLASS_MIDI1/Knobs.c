@@ -137,7 +137,9 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	PORTD = knob->adc_address;
 
 	// Select multiplexer
-	ADMUX = knob->mux_address;// | (1 << REFS0);
+	ADMUX = knob->mux_address; // | (1 << REFS0);
+
+	_delay_ms(0.3);
 
 	// Read value
 	// Start conversion
@@ -155,7 +157,7 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	uint16_t result = ADC; // * (max / 1024.0);
 	
 #if TAPER == TAPER_A
-	result = GetLinearValue(result, 1024);
+	//result = GetLinearValue(result, 1024);
 #endif
 	
 	// read from the potentiometer:

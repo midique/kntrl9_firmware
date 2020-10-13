@@ -11,12 +11,12 @@ void Button_Init(button_t* ptrButtons)
 {
 	ptrButtons[0].address = PINB6;
 	ptrButtons[0].port = 'B';
-	ptrButtons[0].midi_cc_identifier = 0x3B;
+	ptrButtons[0].midi_cc_identifier = LEFT_BUTTON_CC_IDENTIFIER;
 	ptrButtons[0].type = LEFT_BUTTON_INDEX;
 	
 	ptrButtons[1].address = PINB5;
 	ptrButtons[1].port = 'B';
-	ptrButtons[1].midi_cc_identifier = 0x3C;
+	ptrButtons[1].midi_cc_identifier = RIGHT_BUTTON_CC_IDENTIFIER;
 	ptrButtons[1].type = RIGHT_BUTTON_INDEX;
 	
 	ptrButtons[2].address = PIND4;
