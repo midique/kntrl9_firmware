@@ -17,20 +17,20 @@ void Channels_Init(channel_t* ptrChannels, mode_settings_t *mode_settings)
 		switch (i)
 		{
 			case 8:
-			c.knobs[0].mux_address = 0b00001;
-			c.knobs[0].adc_address = GetMasterAddress(i);
-			c.knobs[1].mux_address = 0b00001;
-			c.knobs[1].adc_address = GetMasterAddress(i);
-			c.knobs[2].mux_address = 0b00001;
-			c.knobs[2].adc_address = GetMasterAddress(i);
+				c.knobs[0].mux_address = 0b00001;
+				c.knobs[0].adc_address = 0b00100100;
+				c.knobs[1].mux_address = 0b00001;
+				c.knobs[1].adc_address = 0b00101000;
+				c.knobs[2].mux_address = 0b00001;
+				c.knobs[2].adc_address = 0b00101100;
 			break;
 			default:
-			c.knobs[0].mux_address = 0b00101;
-			c.knobs[0].adc_address = GetAddress(i);
-			c.knobs[1].mux_address = 0b00110;
-			c.knobs[1].adc_address = GetAddress(i);
-			c.knobs[2].mux_address = 0b00000;
-			c.knobs[2].adc_address = GetAddress(i);
+				c.knobs[0].mux_address = 0b00101;
+				c.knobs[0].adc_address = GetADCAddress(i);
+				c.knobs[1].mux_address = 0b00110;
+				c.knobs[1].adc_address = GetADCAddress(i);
+				c.knobs[2].mux_address = 0b00000;
+				c.knobs[2].adc_address = GetADCAddress(i);
 			break;
 		}
 		
@@ -54,46 +54,40 @@ void Channels_Init(channel_t* ptrChannels, mode_settings_t *mode_settings)
 	}
 }
 
-uint8_t GetMasterAddress(uint8_t channel_number)
+uint8_t GetADCAddress(uint8_t channel_number)
 {
-	// TODO
-	return 0;
-}
-
-uint8_t GetAddress(uint8_t channel_number)
-{
-	uint8_t mux_address;
+	uint8_t adc_address;
 
 	switch(channel_number)
 	{
 		case 0:
-		mux_address = 0b011;
+		adc_address = 0b011;
 		break;
 		case 1:
-		mux_address = 0b000;
+		adc_address = 0b000;
 		break;
 		case 2:
-		mux_address = 0b001;
+		adc_address = 0b001;
 		break;
 		case 3:
-		mux_address = 0b010;
+		adc_address = 0b010;
 		break;
 		case 4:
-		mux_address = 0b100;
+		adc_address = 0b100;
 		break;
 		case 5:
-		mux_address = 0b110;
+		adc_address = 0b110;
 		break;
 		case 6:
-		mux_address = 0b111;
+		adc_address = 0b111;
 		break;
 		case 7:
-		mux_address = 0b101;
+		adc_address = 0b101;
 		break;
 		default:
-		mux_address = 0b000;
+		adc_address = 0b000;
 	}
 	
 	// Move bits to the right position to match the pins
-	return (mux_address & 0b001) << 2 | (mux_address & 0b010) << 2 | (mux_address & 0b100) << 3;
+	return (adc_address & 0b001) << 2 | (adc_address & 0b010) << 2 | (adc_address & 0b100) << 3;
 }

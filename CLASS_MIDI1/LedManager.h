@@ -22,7 +22,7 @@
 // All LEDs on in full brightness is 9 x 52.5mA = 472,5?mA. We want to keep it under 300mA. So, for now, we'll just half it.
 // It's recommended to make this into something smarter but in this phase this will suffice.
 // EDIT: After testing, a value of 6 seems to create the most realistic colors that are still bright enough
-#define LED_FRACTION 6
+#define LED_FRACTION 8
 
 struct cRGB led[NUM_LEDS];
 struct cRGB led_raw[NUM_LEDS];
