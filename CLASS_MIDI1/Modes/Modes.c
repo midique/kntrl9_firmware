@@ -132,31 +132,44 @@ void Mode_Handle_Button_Press(button_t button, bool shift_pressed)
 #endif	
 }
 
+
+/** Moves the mode index but does not update the mode */
 void Mode_Move_Index(int8_t direction)
 {
-	global_settings.mode_index += direction;
+	selected_mode_index += direction;
 	
-	if(global_settings.mode_index < 0)
+	if(selected_mode_index < 0)
 	{
-		global_settings.mode_index = NUM_MODES - 1;
+		selected_mode_index = NUM_MODES - 1;
 	}
 	
-	if(global_settings.mode_index >= NUM_MODES)
+	if(selected_mode_index >= NUM_MODES)
 	{
-		global_settings.mode_index = 0;
+		selected_mode_index = 0;
 	}
+	
+	// Update LED
+}
 
-	switch(global_settings.mode_index)
+/** Updates the controller to the current mode */
+void Mode_Update()
+{
+	// Mode index actually changed, update to new mode index.
+	if(selected_mode_index != global_settings.mode_index)
 	{
-		case MODE_INDEX_MANUAL_1:
-		case MODE_INDEX_MANUAL_2:
-		case MODE_INDEX_MANUAL_3:
-		case MODE_INDEX_MANUAL_4:
+		global_settings.mode_index = selected_mode_index;
+	
+		switch(global_settings.mode_index)
+		{
+			case MODE_INDEX_MANUAL_1:
+			case MODE_INDEX_MANUAL_2:
+			case MODE_INDEX_MANUAL_3:
+			case MODE_INDEX_MANUAL_4:
 			LedManager_Set_Color(0, global_settings.mode_index, 128, 128, 0, default_color_ratio, true);
 
 			Mode_Init(MODE_MANUAL);
 			break;
-		case MODE_INDEX_ABLETON:
+			case MODE_INDEX_ABLETON:
 			if (enabled_modes &= MODE_ABLETON == MODE_ABLETON)
 			{
 				LedManager_Set_Color(0, global_settings.mode_index, 0, 0, 128, default_color_ratio, true);
@@ -168,14 +181,15 @@ void Mode_Move_Index(int8_t direction)
 				Mode_Move_Index(1);
 			}
 			break;
+		}
 	}
-	
 }
-
 void Mode_Handle_Button_Release(button_t button, bool shift_pressed)
 {
-	if(shift_pressed)
+	if(shift_pressed && button.type != SHIFT_BUTTON_INDEX)
 	{
+		// Shift button is pressed while one of the other buttons is released. This select mode index.
+		
 		switch(button.type)
 		{
 			case LEFT_BUTTON_INDEX:
@@ -211,7 +225,7 @@ void Mode_Switch(uint8_t new_mode)
 				_mode_handle_button_press = mode_manual_handle_button_press;
 				_mode_handle_button_release = mode_manual_handle_button_release;
 				
-				mode_manual_init();
+				mode_manual_init(mode_index);
 				break;			
 			case MODE_ABLETON:
 				// Ableton mode always has index 5

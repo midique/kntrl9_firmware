@@ -32,6 +32,7 @@ this software.
 *
 *  Main source file for the MIDI demo. This file contains the main tasks of
 *  the demo and is responsible for the initial application hardware configuration.
+
 */
 
 #include "KNTRL9.h"
@@ -39,6 +40,7 @@ this software.
 bool sent = false;
 bool blink = true;
 bool reset = false;
+
 
 color_ratio_t color_ratio = { .red = 1.0, .green = 1.0, .blue = 1.0 };
 color_ratio_t default_color_ratio = { .red=1.0, .green=1.0, .blue=1.0 };
@@ -78,6 +80,7 @@ uint8_t enabled_modes = MODE_CALIBRATE | MODE_MANUAL | MODE_TEST;
 uint8_t current_mode = MODE_INITIAL;
 
 uint8_t blinkCounter = 0;
+
 // Keeps track of the USB task
 uint8_t usbCounter = 0;
 
@@ -192,10 +195,7 @@ void Calibrate()
 	if(buttons[SHIFT_BUTTON_INDEX].event_flag)
 	{
 		buttons[SHIFT_BUTTON_INDEX].event_flag = false;
-		LedManager_Set_Progress(1, MIDI_VIRTUAL_CABLE);
-		LedManager_Set_Progress(5, MIDI_VIRTUAL_CABLE);
 		EEPROM_UpdateColorRatio(&color_ratio);
-		LedManager_Set_Progress(9, MIDI_VIRTUAL_CABLE);
 		state = STATE_NORMAL;
 		reset = true;
 	}
@@ -273,7 +273,6 @@ void CheckButtons()
 	}
 }
 
-
 void LogMessage(char string[])
 {
 	if(PRINTDEBUGSHIZZLE)
@@ -337,6 +336,12 @@ void HandleKnob(knob_t *ptrKnob, uint8_t index, button_t shiftButton)
 	}
 }
 
+/**
+Sends a sysex command over a virtual cable
+virtual_cable: The virtual cable to use (0-7)
+sysex: pointer to a sysex message array
+length: length of the sysex message array
+*/
 uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 {
 	uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length, NULL);

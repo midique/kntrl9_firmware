@@ -41,9 +41,9 @@ void mode_manual_handle_sysex(uint8_t* ptrBuffer)
 	
 }
 
-void mode_manual_init()
+void mode_manual_init(uint8_t mode_index)
 {
 	//LedManager_Set_Progress(global_settings.mode_index, 0);
 	// Setup buttons for this mode
-	Settings_Update(&mode_settings, &global_settings);
+	Settings_Update(&mode _settings, &global_settings);
 }

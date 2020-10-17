@@ -26,6 +26,8 @@ extern uint8_t enabled_modes;
 
 extern uint8_t current_mode;
 
+uint8_t selected_mode_index;
+
 extern uint8_t mode_index;
 
 extern void (*_mode_handle_knob)(knob_t *, bool, uint16_t);
