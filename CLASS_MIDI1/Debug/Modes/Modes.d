@@ -23,8 +23,8 @@ Modes/Modes.d Modes/Modes.o: ../Modes/Modes.c ../Modes/Modes.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
  ../Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- ../Modes/../Knobs.h ../Modes/../Button.h ../Modes/Mode_Ableton.h \
- ../Modes/../MIDI.h ../Modes/../LedManager.h \
+ ../Modes/../Knobs.h ../Modes/../Button.h ../Modes/../Settings.h \
+ ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../LedManager.h \
  ../src/Light_WS2812/light_ws2812.h ../src/LUFA/LUFA/Platform/Platform.h \
  ../src/LUFA/LUFA/Platform/../Common/Common.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\string.h \
@@ -182,6 +182,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 ../Modes/../Knobs.h:
 
 ../Modes/../Button.h:
+
+../Modes/../Settings.h:
 
 ../Modes/Mode_Ableton.h:
 

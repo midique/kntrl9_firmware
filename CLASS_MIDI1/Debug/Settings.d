@@ -36,9 +36,10 @@ Settings.d Settings.o: .././Settings.c .././Settings.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h \
  .././Modes/../Settings.h .././Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Modes/../Knobs.h .././Modes/../Button.h .././Modes/Mode_Ableton.h \
- .././Modes/../MIDI.h .././Modes/../LedManager.h \
- .././Modes/../Descriptors.h ../src/LUFA/LUFA/Drivers/USB/USB.h \
+ .././Modes/../Knobs.h .././Modes/../Button.h .././Modes/../Settings.h \
+ .././Modes/Mode_Ableton.h .././Modes/../MIDI.h \
+ .././Modes/../LedManager.h .././Modes/../Descriptors.h \
+ ../src/LUFA/LUFA/Drivers/USB/USB.h \
  ../src/LUFA/LUFA/Drivers/USB/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/USB/Core/USBMode.h \
  ../src/LUFA/LUFA/Drivers/USB/Core/../../../Common/Common.h \
@@ -214,6 +215,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 .././Modes/../Knobs.h:
 
 .././Modes/../Button.h:
+
+.././Modes/../Settings.h:
 
 .././Modes/Mode_Ableton.h:
 

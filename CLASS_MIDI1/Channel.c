@@ -36,11 +36,10 @@ void Channels_Init(channel_t* ptrChannels, mode_settings_t *mode_settings)
 		
 		for (uint8_t b = 0; b < 3; b++)
 		{
+			// Load the knob settings from the current mode settings into the knobs
 			uint8_t button_index = (i * 3) + b;
-			c.knobs[b].midi_control_number = mode_settings->knob_cc_identifiers[button_index];
-			c.knobs[b].midi_channel_number = mode_settings->knob_cc_channels[button_index];
-			c.knobs[b].shift_midi_control_number = mode_settings->knob_shift_cc_identifiers[button_index];
-			c.knobs[b].shift_midi_channel_number = mode_settings->knob_shift_cc_channels[button_index];
+			c.knobs[b].midi_control_number = mode_settings->knob_settings[button_index].cc_id;
+			c.knobs[b].midi_channel_number = mode_settings->knob_settings[button_index].cc_channel;
 		}
 		
 		for(int j = 0; j < HISTORY_SIZE; j++)

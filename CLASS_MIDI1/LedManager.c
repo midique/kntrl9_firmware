@@ -34,7 +34,7 @@ void UpdateColorRatio(color_ratio_t color_ratio)
 	ws2812_setleds(led, NUM_LEDS);
 }
 
-void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool disable_rest)
+void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool exclusive)
 {
 	// Next thing to take into account is color ratio
 	ch = NUM_LEDS-1 - ch;
@@ -47,7 +47,7 @@ void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_
 	led_raw[ch].g = g / LED_FRACTION;
 	led_raw[ch].b = b / LED_FRACTION;
 	
-	if(disable_rest)
+	if(exclusive)
 	{
 		for(uint8_t i = 0; i < NUM_LEDS; i++)
 		{
@@ -68,7 +68,7 @@ void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_
 	ws2812_setleds(led, NUM_LEDS);
 }
 
-void LedResetAll(uint8_t channel)
+void LedManager_ResetAll(uint8_t channel)
 {
 	for(int i=0; i < NUM_LEDS; i++)
 	{
@@ -103,6 +103,26 @@ void LedManager_Set_Progress(uint8_t progress, uint8_t channel)
 			LedManager_Set_Color(0, i, 0, 0, 0, global_settings.color_ratio, false);
 		}
 	}
+}
+
+/* Compress the RGB color into 16 bits as follows:
+Red: 5 bits
+Green: 6 bits
+Blue: 5 bits
+Ignores the least significant bits
+
+So: 0brrrrrggggggbbbbb
+*/
+uint16_t LedManager_Compress(uint8_t red, uint8_t green, uint8_t blue)
+{
+	return (red & 0b11111000) << 8 | (green & 11111100) << 3 | (blue & 0b11111000) >> 3;
+}
+
+void LedManager_Decompress(uint16_t color_value, uint8_t *red, uint8_t *green, uint8_t *blue)
+{
+	*red = ((color_value & 0b1111100000000000) >> 11) * 8;
+	*green = ((color_value & 0b0000011111100000) >> 5) * 4;
+	*blue = (color_value & 0b0000000000011111) * 8;
 }
 
 //void _Leds_Add_Task(led_task_t *task, led_task_t *to)

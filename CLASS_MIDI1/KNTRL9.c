@@ -41,7 +41,6 @@ bool sent = false;
 bool blink = true;
 bool reset = false;
 
-
 color_ratio_t color_ratio = { .red = 1.0, .green = 1.0, .blue = 1.0 };
 color_ratio_t default_color_ratio = { .red=1.0, .green=1.0, .blue=1.0 };
 color_ratio_t color_ratio_eeprom =
@@ -77,7 +76,7 @@ uint8_t SYSEX_IDENTITY_RESPONSE[10] = {240, 126, 0, 6, 2, 0xE, 0xB, 0xB, 0x4, 24
 uint8_t sysex_message_length = 0;
 
 uint8_t enabled_modes = MODE_CALIBRATE | MODE_MANUAL | MODE_TEST;
-uint8_t current_mode = MODE_INITIAL;
+uint8_t current_mode_index = 0;
 
 uint8_t blinkCounter = 0;
 
@@ -226,7 +225,7 @@ void HandleButtonRelease(button_t button)
 			}
 			break;
 		case STATE_NORMAL:
-			Mode_Handle_Button_Release(button, Button_Shift_Is_Pressed(buttons));
+			Mode_Handle_Button_Release(button);
 			break;
 	}
 }
@@ -246,7 +245,7 @@ void HandleButtonPress(button_t button)
 			}
 			break;
 		case STATE_NORMAL:
-			Mode_Handle_Button_Press(button, Button_Shift_Is_Pressed(buttons));
+			Mode_Handle_Button_Press(button);
 			break;
 	}
 }
@@ -285,7 +284,6 @@ void LogMessage(char string[])
 		SendFullByteInTwoCCMessages(CC_LOG_STRING, 0xB0, '\n');
 	}
 }
-
 
 /** Configures the board hardware and chip peripherals for the demo's functionality. */
 void SetupHardware(void)
@@ -328,9 +326,7 @@ void HandleKnob(knob_t *ptrKnob, uint8_t index, button_t shiftButton)
 	
 	if(ptrKnob->has_changed)
 	{
-		bool shift_pressed = shiftButton.current_state == BUTTON_STATE_PRESSED && ptrKnob->shift_midi_control_number >= 0;
-		
-		Mode_Handle_Knob(ptrKnob, shift_pressed, val);
+		Mode_Handle_Knob(ptrKnob, val);
 
 		ptrKnob->has_changed = false;
 	}
@@ -348,12 +344,7 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
-	for (int i = 0; i < error; i++)
-	{
-		LedManager_Set_Color(0, i, 255, 0, 0, color_ratio, false);
-	}
-	
-	LedManager_Set_Color(0, 7, 0, 0, 0, color_ratio, false);
+	LedManager_Set_Color(0, error, 255, 0, 0, color_ratio, true);
 	
 	return error;
 }

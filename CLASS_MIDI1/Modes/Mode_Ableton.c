@@ -7,17 +7,9 @@
 
 #include "Mode_Ableton.h"
 
-void mode_ableton_handle_knob(knob_t *ptrKnob, bool shift_pressed, uint16_t val)
+void mode_ableton_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
-	if(shift_pressed)
-	{
-		// Shift button is pressed, send alternative CC
-		SendCC(LIVE_CHANNEL, ptrKnob->shift_midi_control_number, val, false);
-	}
-	else
-	{
-		SendCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val, false);
-	}
+	SendCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val, false);
 }
 
 void mode_ableton_handle_button_release(button_t button)

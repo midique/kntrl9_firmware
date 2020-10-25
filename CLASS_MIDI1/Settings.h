@@ -20,7 +20,24 @@
 #define MAX_CC_VALUE 0b11111111111111
 
 #define NUM_CHANNELS 9
+
+/* The MIDI CC channel that is reserved for Ableton use only */
 #define LIVE_CHANNEL 8
+
+/* LED SETTINGS */
+#define NUM_LEDS 9
+
+#define NUM_BUTTONS 3
+
+/* MIDI SETTINGS */
+#define LIVE_MIDI_CHANNEL 8
+#define MIDI_VIRTUAL_CABLE 0
+
+#define MODE_ABLETON 1
+#define MODE_MANUAL 2
+#define MODE_CALIBRATE 4
+#define MODE_TEST 8
+#define MODE_INITIAL 16
 
 #define ENABLE_DEBUG_LIGHTS false
 
@@ -31,12 +48,18 @@ typedef struct
 	double blue;
 } color_ratio_t;
 
+/* Knob settings contain the CC options for a knob */
+typedef struct {
+	uint8_t cc_id;
+	uint8_t cc_channel;
+	uint8_t val1;
+	uint8_t val2;
+} knob_settings_t;
+
 // TODO: Channel number can be cut in half when using nibbles
 typedef struct {
-	uint8_t knob_cc_identifiers[NUM_CHANNELS * 3];
-	uint8_t knob_cc_channels[NUM_CHANNELS * 3];
-	uint8_t knob_shift_cc_identifiers[NUM_CHANNELS * 3];
-	uint8_t knob_shift_cc_channels[NUM_CHANNELS * 3];
+	knob_settings_t knob_settings[NUM_CHANNELS * 3];
+	uint16_t led_color[NUM_LEDS]; //< A compressed RGB value (8 bit, 256 colors)
 } mode_settings_t;
 
 typedef struct {
@@ -55,21 +78,6 @@ typedef struct {
 	uint8_t dummy; // To occupy address 0
 	settings_t settings;
 } eevars_t;
-
-#define NUM_BUTTONS 3
-
-/* LED SETTINGS */
-#define NUM_LEDS 9
-
-/* MIDI SETTINGS */
-#define LIVE_MIDI_CHANNEL 8
-#define MIDI_VIRTUAL_CABLE 0
-
-#define MODE_ABLETON 1
-#define MODE_MANUAL 2
-#define MODE_CALIBRATE 4
-#define MODE_TEST 8
-#define MODE_INITIAL 16
 
 extern eevars_t EEMEM eevars;
 extern global_settings_t global_settings;
@@ -90,5 +98,6 @@ bool EEPROM_is_programmed();
 mode_settings_t Settings_Create_Channel_Mode_Settings(uint8_t channel);
 
 void Settings_Load_Mode_Settings(mode_settings_t *mode_settings);
+void Settings_Save_Mode_Settings(uint8_t mode_index, mode_settings_t mode_settings);
 
 #endif /* SETTINGS_H_ */

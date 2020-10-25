@@ -123,8 +123,8 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h \
  .././Modes/../Settings.h .././Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Modes/../Knobs.h .././Modes/../Button.h .././Modes/Mode_Ableton.h \
- .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
+ .././Modes/../Knobs.h .././Modes/../Button.h .././Modes/../Settings.h \
+ .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
  ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
@@ -391,6 +391,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 .././Modes/../Knobs.h:
 
 .././Modes/../Button.h:
+
+.././Modes/../Settings.h:
 
 .././Modes/Mode_Ableton.h:
 

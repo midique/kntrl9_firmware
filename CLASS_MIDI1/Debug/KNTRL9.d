@@ -123,8 +123,9 @@ KNTRL9.d KNTRL9.o: .././KNTRL9.c .././KNTRL9.h \
  .././Modes/../Channel.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h \
  .././Modes/../Settings.h .././Modes/../Knobs.h .././Modes/../Knobs.h \
- .././Modes/../Button.h .././Modes/Mode_Ableton.h .././Modes/../MIDI.h \
- .././Modes/Mode_Manual.h ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
+ .././Modes/../Button.h .././Modes/../Settings.h \
+ .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
+ ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
  ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Knobs.h .././Channel.h \
@@ -393,6 +394,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 .././Modes/../Knobs.h:
 
 .././Modes/../Button.h:
+
+.././Modes/../Settings.h:
 
 .././Modes/Mode_Ableton.h:
 

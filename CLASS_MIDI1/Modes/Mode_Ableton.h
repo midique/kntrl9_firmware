@@ -13,7 +13,7 @@
 #include "../Knobs.h"
 #include "../Button.h"
 
-void mode_ableton_handle_knob(knob_t *, bool, uint16_t);
+void mode_ableton_handle_knob(knob_t *, uint16_t);
 void mode_ableton_handle_button_press(button_t);
 void mode_ableton_handle_button_release(button_t);
 void mode_ableton_handle_sysex(uint8_t* ptrBuffer);

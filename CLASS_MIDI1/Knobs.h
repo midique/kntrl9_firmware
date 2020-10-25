@@ -52,12 +52,6 @@ typedef struct
 	
 	// The MIDI control number for CC (0-127)
 	uint8_t midi_control_number;
-	
-	// The MIDI channel number (0-15 = 1-16)
-	uint8_t shift_midi_channel_number;
-	
-	// The MIDI control number for CC (0-127)
-	int8_t shift_midi_control_number;	
 } knob_t;
 
 void Knobs_Init(void);

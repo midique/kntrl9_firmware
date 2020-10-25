@@ -57,11 +57,14 @@ void Leds_Init(void);
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool disable_rest);
 void Leds_PlayIntro();
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
-void LedResetAll(uint8_t channel);
+void LedManager_ResetAll(uint8_t channel);
 void UpdateColorRatio(color_ratio_t color_ratio);
 
 void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
 void Leds_Blink_Stop();
 void Leds_Handle(uint8_t frequency);
+
+uint16_t LedManager_Compress(uint8_t red, uint8_t green, uint8_t blue);
+void LedManager_Decompress(uint16_t color_value, uint8_t *red, uint8_t *green, uint8_t *blue);
 
 #endif /* LEDS_KOEN_H_ */
