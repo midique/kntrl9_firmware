@@ -27,7 +27,21 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 	}
 	for(uint8_t l = 0; l < NUM_LEDS; l++)
 	{
-		mode_settings.led_color[l] = 0x01AF;
+		switch(mode_index)
+		{
+			case 1:
+				mode_settings.led_color[l] = 0xF000;
+				break;
+			case 2:
+				mode_settings.led_color[l] = 0x0F00;
+				break;
+			case 3:
+				mode_settings.led_color[l] = 0x00F0;
+				break;
+			default:
+				mode_settings.led_color[l] = 0x000F;
+				break;
+		}
 	}
 	
 	return mode_settings;

@@ -66,7 +66,7 @@ uint8_t SYSEX_IDENTITY_RESPONSE[10] = {240, 126, 0, 6, 2, 0xE, 0xB, 0xB, 0x4, 24
 
 uint8_t sysex_message_length = 0;
 
-uint8_t enabled_modes = MODE_CALIBRATE | MODE_MANUAL | MODE_TEST;
+uint8_t enabled_modes = MODE_MANUAL | MODE_TEST;
 uint8_t current_mode_index = 0;
 
 uint8_t blinkCounter = 0;
@@ -150,21 +150,7 @@ int main(void)
 		
 		while(!reset)
 		{
-			switch(state)
-			{
-				case STATE_BOOTING:
-					CheckButtonsDown();
-					break;
-				case STATE_NORMAL:
-					RunNormally();
-					break;
-				case STATE_ENTER_CALIBRATION:
-					EnterCalibration();
-					break;
-				case STATE_CALIBRATION:
-					Calibrate();
-					break;
-			}
+			RunNormally();
 		}
 		
 		#if ENABLE_DEBUG_LIGHTS
@@ -173,42 +159,6 @@ int main(void)
 		
 		reset = false;
 	}
-}
-
-void CheckButtonsDown()
-{
-	if(buttons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED && buttons[SHIFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED)
-	{
-		state = STATE_ENTER_CALIBRATION;
-	}
-	else
-	{
-		state = STATE_NORMAL;
-	}
-}
-
-void EnterCalibration()
-{
-	// Check buttons until released.
-	CheckButtons();
-}
-
-void Calibrate()
-{
-	HandleMIDI();
-
-	//CalibrateLeds(tracks, &color_ratio);
-	
-	if(buttons[SHIFT_BUTTON_INDEX].event_flag)
-	{
-		buttons[SHIFT_BUTTON_INDEX].event_flag = false;
-		//EEPROM_UpdateColorRatio(&color_ratio);
-		state = STATE_NORMAL;
-		reset = true;
-	}
-
-	// Keep-alive blink
-	//LedBlink();
 }
 
 void RunNormally()
@@ -222,12 +172,6 @@ void HandleButtonRelease(button_t button)
 {
 	switch(state)
 	{
-		case STATE_ENTER_CALIBRATION:
-			if(buttons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_RELEASED && buttons[SHIFT_BUTTON_INDEX].current_state == BUTTON_STATE_RELEASED)
-			{
-				state = STATE_CALIBRATION;
-			}
-			break;
 		case STATE_NORMAL:
 			Mode_Handle_Button_Release(button);
 			break;
@@ -239,16 +183,7 @@ void HandleButtonPress(button_t button)
 	switch(state)
 	{
 		case STATE_BOOTING:
-			if(buttons[SHIFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED && buttons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED)
-			{
-				state = STATE_ENTER_CALIBRATION;
-			}
-			else
-			{
-				LedManager_Blink_Async(255, 255, 255, 1, 200);
-		
-				state = STATE_NORMAL;
-			}
+			state = STATE_NORMAL;
 			break;
 		case STATE_NORMAL:
 			Mode_Handle_Button_Press(button);

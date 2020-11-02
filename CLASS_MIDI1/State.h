@@ -12,9 +12,7 @@
 #include <stdint.h>
 
 #define STATE_NORMAL 0
-#define STATE_CALIBRATION 1
-#define STATE_ENTER_CALIBRATION 2
-#define STATE_BOOTING 3
+#define STATE_BOOTING 1
 
 uint8_t state;
 

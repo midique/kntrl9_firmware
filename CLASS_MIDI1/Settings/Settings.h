@@ -33,7 +33,6 @@
 
 #define MODE_ABLETON 1
 #define MODE_MANUAL 2
-#define MODE_CALIBRATE 4
 #define MODE_TEST 8
 #define MODE_INITIAL 16
 

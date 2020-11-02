@@ -81,10 +81,7 @@
 		void LogMessage(char* string);
 		
 		void RunNormally();
-		void Calibrate();
-		void EnterCalibration();
 		void LedBlink();
-		void CheckButtonsDown();
 		
 		/*
 		Initializes variables from EEPROM

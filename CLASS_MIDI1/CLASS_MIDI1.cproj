@@ -347,12 +347,6 @@
     <Compile Include="Button.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Calibration.c_OLD">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Calibration.h_OLD">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Settings\Settings.c">
       <SubType>compile</SubType>
     </Compile>

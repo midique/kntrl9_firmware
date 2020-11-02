@@ -44,9 +44,8 @@ void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
 void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
 {
 	val = val / 8;
-	val = val > 127 ? 127 : val;
 	
-	_SendCCMessage(channel, control_number, val);
+	_SendCCMessage(channel, control_number, val > 127 ? 127 : val);
 	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 }
