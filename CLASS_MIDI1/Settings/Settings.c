@@ -19,7 +19,7 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 			
 			// By default, use the channel number as cc channel
 			mode_settings.knob_settings[knob_index].cc_channel = mode_index;
-			mode_settings.knob_settings[knob_index].cc_id = knob_index;  
+			mode_settings.knob_settings[knob_index].cc_id = knob_index;
 		}
 	}
 	for(uint8_t l = 0; l < NUM_LEDS; l++)
