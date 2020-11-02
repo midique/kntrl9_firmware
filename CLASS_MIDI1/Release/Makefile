@@ -34,6 +34,8 @@ LINKER_SCRIPT_DEP:=
 # Every subdirectory with source files must be described here
 SUBDIRS :=  \
 ../Modes \
+../binaries \
+../Settings \
 ../src/ \
 ../src/config/ \
 ../src/Light_WS2812/ \
@@ -58,8 +60,9 @@ SUBDIRS :=  \
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS +=  \
 ../Button.c \
-../Calibration.c \
-../Channel.c \
+../Settings/Settings.c \
+../Settings/Settings_EEPROM.c \
+../Track.c \
 ../Descriptors.c \
 ../functions.c \
 ../Knobs.c \
@@ -69,7 +72,6 @@ C_SRCS +=  \
 ../Modes/Modes.c \
 ../Modes/Mode_Ableton.c \
 ../Modes/Mode_Manual.c \
-../Settings.c \
 ../src/Light_WS2812/light_ws2812.c \
 ../src/LUFA/LUFA/Drivers/USB/Class/Common/HIDParser.c \
 ../src/LUFA/LUFA/Drivers/USB/Class/Device/AudioClassDevice.c \
@@ -116,8 +118,9 @@ ASM_SRCS +=
 
 OBJS +=  \
 Button.o \
-Calibration.o \
-Channel.o \
+Settings/Settings.o \
+Settings/Settings_EEPROM.o \
+Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
@@ -127,7 +130,6 @@ MIDI.o \
 Modes/Modes.o \
 Modes/Mode_Ableton.o \
 Modes/Mode_Manual.o \
-Settings.o \
 src/Light_WS2812/light_ws2812.o \
 src/LUFA/LUFA/Drivers/USB/Class/Common/HIDParser.o \
 src/LUFA/LUFA/Drivers/USB/Class/Device/AudioClassDevice.o \
@@ -167,8 +169,9 @@ State.o
 
 OBJS_AS_ARGS +=  \
 Button.o \
-Calibration.o \
-Channel.o \
+Settings/Settings.o \
+Settings/Settings_EEPROM.o \
+Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
@@ -178,7 +181,6 @@ MIDI.o \
 Modes/Modes.o \
 Modes/Mode_Ableton.o \
 Modes/Mode_Manual.o \
-Settings.o \
 src/Light_WS2812/light_ws2812.o \
 src/LUFA/LUFA/Drivers/USB/Class/Common/HIDParser.o \
 src/LUFA/LUFA/Drivers/USB/Class/Device/AudioClassDevice.o \
@@ -218,8 +220,9 @@ State.o
 
 C_DEPS +=  \
 Button.d \
-Calibration.d \
-Channel.d \
+Settings/Settings.d \
+Settings/Settings_EEPROM.d \
+Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
@@ -229,7 +232,6 @@ MIDI.d \
 Modes/Modes.d \
 Modes/Mode_Ableton.d \
 Modes/Mode_Manual.d \
-Settings.d \
 src/Light_WS2812/light_ws2812.d \
 src/LUFA/LUFA/Drivers/USB/Class/Common/HIDParser.d \
 src/LUFA/LUFA/Drivers/USB/Class/Device/AudioClassDevice.d \
@@ -269,8 +271,9 @@ State.d
 
 C_DEPS_AS_ARGS +=  \
 Button.d \
-Calibration.d \
-Channel.d \
+Settings/Settings.d \
+Settings/Settings_EEPROM.d \
+Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
@@ -280,7 +283,6 @@ MIDI.d \
 Modes/Modes.d \
 Modes/Mode_Ableton.d \
 Modes/Mode_Manual.d \
-Settings.d \
 src/Light_WS2812/light_ws2812.d \
 src/LUFA/LUFA/Drivers/USB/Class/Common/HIDParser.d \
 src/LUFA/LUFA/Drivers/USB/Class/Device/AudioClassDevice.d \
@@ -339,14 +341,21 @@ LINKER_SCRIPT_DEP+=
 	@echo Finished building: $<
 	
 
-./Calibration.o: .././Calibration.c
+Settings/Settings.o: ../Settings/Settings.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-./Channel.o: .././Channel.c
+Settings/Settings_EEPROM.o: ../Settings/Settings_EEPROM.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+./Track.o: .././Track.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -410,13 +419,6 @@ Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c
 	
 
 Modes/Mode_Manual.o: ../Modes/Mode_Manual.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-./Settings.o: .././Settings.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

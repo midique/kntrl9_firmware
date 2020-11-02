@@ -17,8 +17,6 @@
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
 #define NUM_MODES 5
-/* The absolute max CC value in bit notation (usually 14 bits) */
-#define MAX_CC_VALUE 0b11111111111111
 /* The number of tracks. A track is a unit containing an LED, two knobs and a fader. */
 #define NUM_TRACKS 9
 /* The MIDI CC channel that is reserved for Ableton use only */
@@ -38,6 +36,9 @@
 #define MODE_CALIBRATE 4
 #define MODE_TEST 8
 #define MODE_INITIAL 16
+
+#define MIDI_MESSAGE_TYPE_CC 0
+#define MIDI_MESSAGE_TYPE_CC_14_BIT 1
 
 /* For debugging purposes. Set to false before release. */
 #define ENABLE_DEBUG_LIGHTS true
@@ -61,6 +62,7 @@ typedef struct {
 // TODO: Channel number can be cut in half when using nibbles
 typedef struct {
 	knob_settings_t knob_settings[NUM_TRACKS * 3];
+	unsigned long knob_message_types; //< 32 bits to save 27 boolean modes (will be expanded later)
 	uint16_t led_color[NUM_LEDS]; //< A compressed RGB value (16 bit)
 } mode_settings_t;
 
@@ -87,5 +89,8 @@ extern mode_settings_t mode_settings;
 mode_settings_t Settings_GetModeSettings(uint8_t mode_index);
 global_settings_t Settings_GetGlobalSettings();
 void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
+
+bool Settings_GetBit(unsigned long source, uint8_t bit_index);
+void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value);
 
 #endif /* SETTINGS_H_ */

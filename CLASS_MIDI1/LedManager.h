@@ -10,7 +10,7 @@
 #define LEDS_KOEN_H_
 
 #include "light_ws2812.h"
-#include "Settings.h"
+#include "Settings/Settings.h"
 #include <LUFA/Platform/Platform.h>
 
 #define LED_TASK_PROGRESS 0
@@ -54,11 +54,12 @@ uint8_t progress;
 extern bool progress_enabled; 
 
 void Leds_Init(void);
-void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool disable_rest);
+void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool disable_rest);
+void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
 void Leds_PlayIntro();
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
 void LedManager_ResetAll(uint8_t channel);
-void UpdateColorRatio(color_ratio_t color_ratio);
+//void UpdateColorRatio(color_ratio_t color_ratio);
 
 void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
 void Leds_Blink_Stop();

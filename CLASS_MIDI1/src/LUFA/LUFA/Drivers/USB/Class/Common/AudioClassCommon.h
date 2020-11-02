@@ -100,7 +100,7 @@
 		#define AUDIO_CHANNEL_SIDE_RIGHT           (1 << 10)
 
 		/** Supported channel mask for an Audio class terminal descriptor. See the Audio class specification for more details. */
-		#define AUDIO_CHANNEL_TOP                  (1 << 11)
+		#define AUDIO_track_tOP                  (1 << 11)
 		//@}
 
 		/** \name Audio Feature Masks */

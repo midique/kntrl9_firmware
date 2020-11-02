@@ -17,6 +17,9 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 		{
 			uint8_t knob_index = c * 3 + k;
 			
+			// Save 
+			Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
+			
 			// By default, use the channel number as cc channel
 			mode_settings.knob_settings[knob_index].cc_channel = mode_index;
 			mode_settings.knob_settings[knob_index].cc_id = knob_index;
@@ -24,13 +27,11 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 	}
 	for(uint8_t l = 0; l < NUM_LEDS; l++)
 	{
-		mode_settings.led_color[l] = 0xFFFF;
+		mode_settings.led_color[l] = 0x01AF;
 	}
 	
 	return mode_settings;
 }
-
-
 
 global_settings_t Settings_GetGlobalSettings()
 {
@@ -42,3 +43,12 @@ global_settings_t Settings_GetGlobalSettings()
 	return settings;
 }
 
+bool Settings_GetBit(unsigned long source, uint8_t bit_index)
+{
+	return ((1 << bit_index) & source) >> bit_index;
+}
+
+void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value)
+{
+	*source |= (value << bit_index);
+}

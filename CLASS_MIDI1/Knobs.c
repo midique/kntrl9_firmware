@@ -82,55 +82,6 @@ void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number
 	knob->midi_control_number = control_number;
 }
 
-uint16_t GetLinearValue(uint16_t logaritmic_value, uint16_t max)
-{
-	uint8_t percentage = (((double)logaritmic_value / (double)max)) * 100.0;
-	uint8_t new_percentage;
-	
-	if(percentage <= 1)
-	{
-		new_percentage = percentage * 5;
-	}
-	else if(percentage <= 3)
-	{
-		new_percentage = 10 + 10 * (percentage - 1) / 2;
-	}
-	else if(percentage <= 7)
-	{
-		new_percentage = 20 + 10 * (percentage - 3) / 4;
-	}
-	else if(percentage <= 11)
-	{
-		new_percentage = 30 + 10 * (percentage - 7) / 4;
-	}
-	else if(percentage <= 15)
-	{
-		new_percentage = 40 + 10 * (percentage - 11) / 4;
-	}
-	else if(percentage <= 23)		
-	{
-		new_percentage = 50 + 10 * (percentage - 15) / 8;
-	}
-	else if (percentage <= 40)
-	{
-		new_percentage = 60 + 10 * (percentage - 23) / 17;
-	}
-	else if(percentage <= 65)
-	{
-		new_percentage = 70 + 10 * (percentage - 40) / 25;
-	}
-	else if(percentage <= 88)
-	{
-		new_percentage = 80 + 10 * (percentage - 65) / 23;
-	}
-	else
-	{
-		new_percentage = 90 + 10 * (percentage - 88) / 12;
-	}
-	
-	return new_percentage / 100.0 * max;
-}
-
 uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 {
 	// Select ADC pin
@@ -154,11 +105,7 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	// subtract the last reading:
 	knob->value_history_total -= knob->value_history[knob->history_index];
 	
-	uint16_t result = ADC; // * (max / 1024.0);
-	
-#if TAPER == TAPER_A
-	//result = GetLinearValue(result, 1024);
-#endif
+	uint16_t result = ADC; 
 	
 	// read from the potentiometer:
 	knob->value_history[knob->history_index] = result;
@@ -193,6 +140,7 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	}
 	
 	// return value
-	return (uint16_t)(result * (max / 1024.0));
+	//return (uint16_t)(result * (max / 1024.0));
+	return result;
 	//return knob->value_average;
 }

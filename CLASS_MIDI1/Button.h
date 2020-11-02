@@ -18,7 +18,7 @@
 #include <avr/power.h>
 #include <avr/interrupt.h>
 
-#include "Settings.h"
+#include "Settings/Settings.h"
 
 #define SHIFT_BUTTON_INDEX 2
 #define RIGHT_BUTTON_INDEX 1

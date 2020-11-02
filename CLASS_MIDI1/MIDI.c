@@ -6,7 +6,7 @@
  */ 
 
 #include "MIDI.h"
-#include "Channel.h"
+#include "Track.h"
 #include "LedManager.h"
 
 void MIDI_Init()
@@ -29,25 +29,46 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
 }
 
-void SendCC(uint8_t channel, uint8_t control_number, uint16_t val, bool force_single_message)
+void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
 {
 	val = val > MAX_CC_VALUE ? MAX_CC_VALUE : val;
 	
-	if(MAX_CC_VALUE > 127 && !force_single_message)
-	{
-		// Send 7 most significant bits
-		_SendCCMessage(channel, control_number, (uint8_t)((val & 0b0011111110000000) >> 7));
-		// Send 7 least significant bits
-		_SendCCMessage(channel, control_number + 32, (uint8_t)(val & 0b0000000001111111));	
-	}
-	else
-	{
-		_SendCCMessage(channel, control_number, val);
-	}
+	// Send 7 most significant bits
+	_SendCCMessage(channel, control_number, (uint8_t)((val & 0b0011111110000000) >> 7));
+	// Send 7 least significant bits
+	_SendCCMessage(channel, control_number + 0x20, (uint8_t)(val & 0b0000000001111111));
 	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 }
 
+void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
+{
+	val = val / 8;
+	val = val > 127 ? 127 : val;
+	
+	_SendCCMessage(channel, control_number, val);
+	
+	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+}
+
+/**
+Sends a sysex command over a virtual cable
+virtual_cable: The virtual cable to use (0-7)
+sysex: pointer to a sysex message array
+length: length of the sysex message array
+*/
+uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
+{
+	uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length, NULL);
+	
+	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	
+	LedManager_Set_Color(0, error, 255, 0, 0, true);
+	
+	return error;
+}
+
+/* Handles received MIDI messages */
 void HandleMIDI()
 {
 	MIDI_EventPacket_t Event;
@@ -59,41 +80,40 @@ void HandleMIDI()
 		switch ((Event.Event & 0x0F) << 4)
 		{
 			case MIDI_COMMAND_SYSEX_START_3BYTE:
-			sysex_buffer[sysex_message_length] = Event.Data1;
-			sysex_buffer[sysex_message_length + 1] = Event.Data2;
-			sysex_buffer[sysex_message_length + 2] = Event.Data3;
-			
-			sysex_message_length += 3;
-
-			break;
+				sysex_buffer[sysex_message_length] = Event.Data1;
+				sysex_buffer[sysex_message_length + 1] = Event.Data2;
+				sysex_buffer[sysex_message_length + 2] = Event.Data3;
+				
+				sysex_message_length += 3;
+				break;
 			
 			case MIDI_COMMAND_SYSEX_END_1BYTE:
-			sysex_buffer[sysex_message_length] = Event.Data1;
-			
-			sysex_message_length += 1;
-			
-			HandleSysex();
-			break;
+				sysex_buffer[sysex_message_length] = Event.Data1;
+				
+				sysex_message_length += 1;
+				
+				HandleSysex();
+				break;
 			
 			case MIDI_COMMAND_SYSEX_END_2BYTE:
-			sysex_buffer[sysex_message_length] = Event.Data1;
-			sysex_buffer[sysex_message_length + 1] = Event.Data2;
+				sysex_buffer[sysex_message_length] = Event.Data1;
+				sysex_buffer[sysex_message_length + 1] = Event.Data2;
 			
-			sysex_message_length += 2;
+				sysex_message_length += 2;
 			
-			HandleSysex();
-			break;
+				HandleSysex();
+				break;
 			
 			case MIDI_COMMAND_SYSEX_3BYTE:
 			case MIDI_COMMAND_SYSEX_END_3BYTE:
-			sysex_buffer[sysex_message_length] = Event.Data1;
-			sysex_buffer[sysex_message_length + 1] = Event.Data2;
-			sysex_buffer[sysex_message_length + 2] = Event.Data3;
+				sysex_buffer[sysex_message_length] = Event.Data1;
+				sysex_buffer[sysex_message_length + 1] = Event.Data2;
+				sysex_buffer[sysex_message_length + 2] = Event.Data3;
 			
-			sysex_message_length += 3;
+				sysex_message_length += 3;
 
-			HandleSysex();
-			break;
+				HandleSysex();
+				break;
 		}
 	}
 }

@@ -22,7 +22,7 @@
     <ProgFlashFromRam>true</ProgFlashFromRam>
     <RamSnippetAddress>0x20000000</RamSnippetAddress>
     <UncachedRange />
-    <preserveEEPROM>false</preserveEEPROM>
+    <preserveEEPROM>true</preserveEEPROM>
     <OverrideVtorValue>exception_table</OverrideVtorValue>
     <BootSegment>2</BootSegment>
     <ResetRule>0</ResetRule>
@@ -179,10 +179,9 @@
     <custom>
       <ToolOptions>
         <InterfaceProperties>
-          <IspClock>125000</IspClock>
+          <IspClock>0</IspClock>
         </InterfaceProperties>
-        <InterfaceName>
-        </InterfaceName>
+        <InterfaceName>ISP</InterfaceName>
       </ToolOptions>
       <ToolType>custom</ToolType>
       <ToolNumber>
@@ -258,7 +257,7 @@
         </avrgcc.assembler.general.IncludePaths>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM11 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
+    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -carduino -PCOM5 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
@@ -319,6 +318,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="Modes" />
+    <Folder Include="binaries" />
+    <Folder Include="Settings" />
     <Folder Include="src\" />
     <Folder Include="src\config\" />
     <Folder Include="src\Light_WS2812\" />
@@ -346,16 +347,25 @@
     <Compile Include="Button.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Calibration.c">
+    <Compile Include="Calibration.c_OLD">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Calibration.h">
+    <Compile Include="Calibration.h_OLD">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Channel.c">
+    <Compile Include="Settings\Settings.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Channel.h">
+    <Compile Include="Settings\Settings.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Settings\Settings_EEPROM.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Track.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Track.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Descriptors.c">
@@ -407,12 +417,6 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Modes\Mode_Manual.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Settings.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Settings.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="src\Light_WS2812\light_ws2812.c">

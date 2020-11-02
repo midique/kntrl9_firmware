@@ -12,7 +12,7 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\fuse.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\lock.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\interrupt.h \
- .././Settings.h \
+ .././Settings/Settings.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stdbool.h \
@@ -118,17 +118,18 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/RNDISClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/CDCClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/StillImageClass.h .././Modes/Modes.h \
- .././Modes/../Channel.h \
+ .././Modes/../Track.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h \
- .././Modes/../Settings.h .././Modes/../Knobs.h \
+ .././Modes/../Settings/Settings.h .././Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Modes/../Knobs.h .././Modes/../Button.h .././Modes/../Settings.h \
- .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
+ .././Modes/../Knobs.h .././Modes/../Button.h \
+ .././Modes/../Settings/Settings.h .././Modes/Mode_Ableton.h \
+ .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
  ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
- ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Channel.h
+ ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Track.h
 
 .././MIDI.h:
 
@@ -160,7 +161,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\interrupt.h:
 
-.././Settings.h:
+.././Settings/Settings.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h:
 
@@ -376,13 +377,13 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 .././Modes/Modes.h:
 
-.././Modes/../Channel.h:
+.././Modes/../Track.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h:
 
-.././Modes/../Settings.h:
+.././Modes/../Settings/Settings.h:
 
 .././Modes/../Knobs.h:
 
@@ -392,7 +393,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Modes/../Button.h:
 
-.././Modes/../Settings.h:
+.././Modes/../Settings/Settings.h:
 
 .././Modes/Mode_Ableton.h:
 
@@ -408,4 +409,4 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 ../src/LUFA/LUFA/Drivers/Board/Buttons.h:
 
-.././Channel.h:
+.././Track.h:

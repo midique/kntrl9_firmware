@@ -52,6 +52,8 @@ typedef struct
 	
 	// The MIDI control number for CC (0-127)
 	uint8_t midi_control_number;
+	
+	uint8_t midi_message_type;
 } knob_t;
 
 void Knobs_Init(void);

@@ -41,15 +41,6 @@ bool sent = false;
 bool blink = true;
 bool reset = false;
 
-color_ratio_t color_ratio = { .red = 1.0, .green = 1.0, .blue = 1.0 };
-color_ratio_t default_color_ratio = { .red=1.0, .green=1.0, .blue=1.0 };
-color_ratio_t color_ratio_eeprom =
-{
-	.red = 1.0,
-	.green = 1.0,
-	.blue = 1.0
-};
-
 USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	.Config =
 	{
@@ -115,35 +106,48 @@ ISR(TIMER0_OVF_vect)
 */
 int main(void)
 {	
+	// Setup ATMEGA hardware settings, like watchdog etc.
 	SetupHardware();
 	
+	// Initializes the LED library
 	Leds_Init();
-
+	
+	// Initializes the MIDI library
 	MIDI_Init();
-
+	
+	// For now, this actually just sets the current state to BOOTING. 
 	State_Init();
 
+	// Initializes the push buttons
+	Button_Init(buttons);
+	
 	GlobalInterruptEnable();
 
 	for(;;)
 	{
 		Leds_PlayIntro();
+		LogMessage("Loop beginning...");
+		// Plays the intro to indicate that the device was turned on or reset.
 		
-		// Initialize variables from memory
-		Settings_Update(&mode_settings, &global_settings);
-		
-		Channels_Init(channels, &mode_settings);
-		
-		Mode_Init(global_settings.mode);	
-		
-		Button_Init(buttons);
+		LogMessage("Loading settings...");
+		// Update variables with values from EEPROM
+		mode_settings = Settings_GetModeSettings(current_mode_index);
+		global_settings = Settings_GetGlobalSettings();
 
-		if(Button_All_Buttons_Down(buttons))
-		{
-			CreateDefaultSettings();
-			Leds_Blink_All_Start(128, 0, 128, 3, 100);
-		}
+		// TODO : Should this go to Mode_Init?? Or only load global settings and separately mode_settings.
+		//Settings_Load(&mode_settings, &global_settings, current_mode_index);
+		
+		state = STATE_NORMAL;
 
+		LogMessage("Mode_Init...");
+
+		// Switches to given mode, which will load all functions for that given load. 
+		Mode_Init(current_mode_index);
+		
+		LogMessage("Tracks init...");
+		Track_Init(&tracks, mode_settings);
+		LogMessage("Tracks initialized...");
+		
 		while(!reset)
 		{
 			switch(state)
@@ -162,6 +166,10 @@ int main(void)
 					break;
 			}
 		}
+		
+		#if ENABLE_DEBUG_LIGHTS
+		LedManager_Blink_Async(0, 0, 127, 2, 500);
+		#endif
 		
 		reset = false;
 	}
@@ -189,12 +197,12 @@ void Calibrate()
 {
 	HandleMIDI();
 
-	CalibrateLeds(channels, &color_ratio);
+	//CalibrateLeds(tracks, &color_ratio);
 	
 	if(buttons[SHIFT_BUTTON_INDEX].event_flag)
 	{
 		buttons[SHIFT_BUTTON_INDEX].event_flag = false;
-		EEPROM_UpdateColorRatio(&color_ratio);
+		//EEPROM_UpdateColorRatio(&color_ratio);
 		state = STATE_NORMAL;
 		reset = true;
 	}
@@ -212,10 +220,6 @@ void RunNormally()
 
 void HandleButtonRelease(button_t button)
 {
-#if ENABLE_DEBUG_LIGHTS	
-	Leds_Blink_All_Start(128, 128, 0, 1, 400);
-#endif
-
 	switch(state)
 	{
 		case STATE_ENTER_CALIBRATION:
@@ -241,6 +245,8 @@ void HandleButtonPress(button_t button)
 			}
 			else
 			{
+				LedManager_Blink_Async(255, 255, 255, 1, 200);
+		
 				state = STATE_NORMAL;
 			}
 			break;
@@ -272,16 +278,31 @@ void CheckButtons()
 	}
 }
 
-void LogMessage(char string[])
+void LogMessage(char* string)
 {
 	if(PRINTDEBUGSHIZZLE)
 	{
-		for (int i = 0; string[i] != 0; i++)
+		int length = 0;
+		for (int i = 1; string[i] != '\0'; i++)
 		{
-			SendFullByteInTwoCCMessages(CC_LOG_STRING, 0xB0, string[i]);
+			// TODO there must be a better way but screw it
+			length = i;
 		}
 		
-		SendFullByteInTwoCCMessages(CC_LOG_STRING, 0xB0, '\n');
+		uint8_t message[2 + (length * 2) + 1];
+		message[0] = 0xF0; //< SYSEX start
+		message[1] = 0x78; //< Indicates a log message
+		
+		for (int i = 0; i <= length; i++)
+		{
+			// Split byte into two (LSB, MSB) to fit it into MIDI messages
+			message[(i*2)+2] = (string[i] & 0xF0) >> 4;
+			message[(i*2)+3] = (string[i] & 0x0F);
+		}
+
+		message[2 + (length * 2)] = 0xF7; //< SYSEX end
+		
+		SendSysex(0, message, sizeof(message)/sizeof(uint8_t));
 	}
 }
 
@@ -311,18 +332,18 @@ void SetupHardware(void)
 /** Checks for changes in the position of the board joystick, sending MIDI events to the host upon each change. */
 void CheckFaderMovement(void)
 {
-	for (uint8_t i = 0; i < NUM_CHANNELS; i++)
+	for (uint8_t i = 0; i < NUM_TRACKS; i++)
 	{
-		HandleKnob(&channels[i].knobs[0], i, buttons[2]);
-		HandleKnob(&channels[i].knobs[1], i, buttons[2]);
-		HandleKnob(&channels[i].knobs[2], i, buttons[2]);
+		HandleKnob(&tracks[i].knobs[0], i, buttons[2]);
+		HandleKnob(&tracks[i].knobs[1], i, buttons[2]);
+		HandleKnob(&tracks[i].knobs[2], i, buttons[2]);
 	}
 }
 
 void HandleKnob(knob_t *ptrKnob, uint8_t index, button_t shiftButton)
 {
-	// Read the value at the analog input with a max of MAX_CC_VALUE
-	uint16_t val = GetKnobValue(ptrKnob, MAX_CC_VALUE);
+	// Read the value at the analog input with a max of MAX_CC_VALUE (since we have a 10 bit ADC)
+	uint16_t val = GetKnobValue(ptrKnob, 1024);
 	
 	if(ptrKnob->has_changed)
 	{
@@ -330,23 +351,6 @@ void HandleKnob(knob_t *ptrKnob, uint8_t index, button_t shiftButton)
 
 		ptrKnob->has_changed = false;
 	}
-}
-
-/**
-Sends a sysex command over a virtual cable
-virtual_cable: The virtual cable to use (0-7)
-sysex: pointer to a sysex message array
-length: length of the sysex message array
-*/
-uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
-{
-	uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length, NULL);
-	
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
-	
-	LedManager_Set_Color(0, error, 255, 0, 0, color_ratio, true);
-	
-	return error;
 }
 
 /** Event handler for the library USB Connection event. */
@@ -373,23 +377,14 @@ void EVENT_USB_Device_ControlRequest(void)
 	MIDI_Device_ProcessControlRequest(&KNTRL9_MIDI_Interface);
 }
 
-void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte)
-{
-	if(PRINTDEBUGSHIZZLE)
-	{
-		SendCC(channel, identifier, (theByte & 0xF0) >> 4, true);
-		SendCC(channel, identifier, (theByte & 0x0F), true);
-	}
-}
-
 void LedBlink()
 {
 	if(blink)
 	{
-		LedManager_Set_Color(0, 7, 255, 255, 255, default_color_ratio, false);
+		LedManager_Set_Color(0, 7, 255, 255, 255, false);
 	}
 	else
 	{
-		LedManager_Set_Color(0, 7, 0, 0, 0, default_color_ratio, false);
+		LedManager_Set_Color(0, 7, 0, 0, 0, false);
 	}
 }

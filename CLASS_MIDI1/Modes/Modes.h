@@ -15,10 +15,10 @@
 #define MODE_INDEX_MANUAL_4 4
 #define MODE_INDEX_ABLETON 5
 
-#include "../Channel.h"
+#include "../Track.h"
 #include "../Knobs.h"
 #include "../Button.h"
-#include "../Settings.h"
+#include "../Settings/Settings.h"
 #include "Mode_Ableton.h"
 #include "Mode_Manual.h"
 #include <stdbool.h>

@@ -47,10 +47,9 @@
 		#include "MIDI.h"
 		#include "Descriptors.h"
 		#include "Knobs.h"
-		#include "Channel.h"
+		#include "Track.h"
 		#include "Button.h"
-		#include "Settings.h"
-		#include "Calibration.h"
+		#include "Settings/Settings.h"
 		#include "State.h"
 		#include "functions.h"
 		#include "LedManager.h"
@@ -79,7 +78,7 @@
 		uint8_t GetAverageValue(uint8_t measurements);
 		void HandleKnob(knob_t *knob, uint8_t index, button_t shiftButton);
 
-		void LogMessage(char string[]);
+		void LogMessage(char* string);
 		
 		void RunNormally();
 		void Calibrate();

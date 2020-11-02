@@ -17,30 +17,13 @@ void Leds_Init(void)
 	ws2812_setleds(led, NUM_LEDS);
 }
 
-void UpdateColorRatio(color_ratio_t color_ratio)
-{
-	// All LEDs on in full brightness is 9 x 52.5mA = 472,5?mA. We want to keep it under 300mA. So, for now, we'll just half it.
-	// It's recommended to make this into something smarter but in this phase this will suffice.
-	uint8_t factor = 4;
-	
-	for(int ch = 0; ch < NUM_LEDS; ch++)
-	{
-		// Next thing to take into account is color ratio
-		led[ch].r = (uint8_t)(led_raw[ch].r * color_ratio.red) / factor;
-		led[ch].g = (uint8_t)(led_raw[ch].g * color_ratio.green) / factor;
-		led[ch].b = (uint8_t)(led_raw[ch].b * color_ratio.blue) / factor;
-	}
-	
-	ws2812_setleds(led, NUM_LEDS);
-}
-
-void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, color_ratio_t color_ratio, bool exclusive)
+void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
 {
 	// Next thing to take into account is color ratio
 	ch = NUM_LEDS-1 - ch;
-	led[ch].r = (uint8_t)(r * color_ratio.red) / LED_FRACTION;
-	led[ch].g = (uint8_t)(g * color_ratio.green) / LED_FRACTION;
-	led[ch].b = (uint8_t)(b * color_ratio.blue) / LED_FRACTION;
+	led[ch].r = (uint8_t)r / LED_FRACTION;
+	led[ch].g = (uint8_t)g / LED_FRACTION;
+	led[ch].b = (uint8_t)b / LED_FRACTION;
 	
 	// Keep a copy of the raw values as well
 	led_raw[ch].r = r / LED_FRACTION;
@@ -66,13 +49,15 @@ void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_
 	}
 	
 	ws2812_setleds(led, NUM_LEDS);
+	
+	//Delay_MS(250);
 }
 
 void LedManager_ResetAll(uint8_t channel)
 {
 	for(int i=0; i < NUM_LEDS; i++)
 	{
-		LedManager_Set_Color(channel, i, 0, 0, 0, global_settings.color_ratio, false);
+		LedManager_Set_Color(channel, i, 0, 0, 0, false);
 	}
 }
 
@@ -92,15 +77,15 @@ void LedManager_Set_Progress(uint8_t progress, uint8_t channel)
 	//
 	//_Leds_Add_Task(&task);
 	
-	for (uint8_t i = 0; i < NUM_CHANNELS; i++)
+	for (uint8_t i = 0; i < NUM_TRACKS; i++)
 	{
 		if(progress >= i)
 		{
-			LedManager_Set_Color(0, i, 128, 128, 128, global_settings.color_ratio, false);
+			LedManager_Set_Color(0, i, 128, 128, 128, false);
 		}
 		else
 		{
-			LedManager_Set_Color(0, i, 0, 0, 0, global_settings.color_ratio, false);
+			LedManager_Set_Color(0, i, 0, 0, 0, false);
 		}
 	}
 }
@@ -222,6 +207,32 @@ void Leds_Handle(uint8_t frequency)
 		{
 			blink_timer_counter++;
 		}
+	}
+}
+
+void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay)
+{
+	for(int i = 0; i < times; i++)
+	{
+		for(uint8_t i = 0; i < NUM_LEDS; i++)
+		{
+			led[i].r = r;
+			led[i].g = g;
+			led[i].b = b;
+			ws2812_setleds(led, NUM_LEDS);
+		}
+		
+		Delay_MS(delay);
+		
+		for(uint8_t i = 0; i < NUM_LEDS; i++)
+		{
+			led[i].r = 0;
+			led[i].g = 0;
+			led[i].b = 0;
+			ws2812_setleds(led, NUM_LEDS);
+		}
+		
+		Delay_MS(delay);
 	}
 }
 

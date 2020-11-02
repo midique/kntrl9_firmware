@@ -4,9 +4,11 @@
 
 Button.c
 
-Calibration.c
+Settings\Settings.c
 
-Channel.c
+Settings\Settings_EEPROM.c
+
+Track.c
 
 Descriptors.c
 
@@ -25,8 +27,6 @@ Modes\Modes.c
 Modes\Mode_Ableton.c
 
 Modes\Mode_Manual.c
-
-Settings.c
 
 src\Light_WS2812\light_ws2812.c
 

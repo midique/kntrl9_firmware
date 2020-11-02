@@ -17,7 +17,7 @@ KNTRL9.d KNTRL9.o: .././KNTRL9.c .././KNTRL9.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\string.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
  .././MIDI.h .././LedManager.h ../src/Light_WS2812/light_ws2812.h \
- .././Settings.h \
+ .././Settings/Settings.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h \
  ../src/LUFA/LUFA/Platform/Platform.h \
  ../src/LUFA/LUFA/Platform/../Common/Common.h \
@@ -120,16 +120,17 @@ KNTRL9.d KNTRL9.o: .././KNTRL9.c .././KNTRL9.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/RNDISClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/CDCClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/StillImageClass.h .././Modes/Modes.h \
- .././Modes/../Channel.h \
+ .././Modes/../Track.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h \
- .././Modes/../Settings.h .././Modes/../Knobs.h .././Modes/../Knobs.h \
- .././Modes/../Button.h .././Modes/../Settings.h \
- .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
+ .././Modes/../Settings/Settings.h .././Modes/../Knobs.h \
+ .././Modes/../Knobs.h .././Modes/../Button.h \
+ .././Modes/../Settings/Settings.h .././Modes/Mode_Ableton.h \
+ .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
  ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
- ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Knobs.h .././Channel.h \
- .././Button.h .././Calibration.h .././State.h .././functions.h
+ ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Knobs.h .././Track.h \
+ .././Button.h .././State.h .././functions.h
 
 .././KNTRL9.h:
 
@@ -173,7 +174,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 ../src/Light_WS2812/light_ws2812.h:
 
-.././Settings.h:
+.././Settings/Settings.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h:
 
@@ -383,11 +384,11 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 .././Modes/Modes.h:
 
-.././Modes/../Channel.h:
+.././Modes/../Track.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h:
 
-.././Modes/../Settings.h:
+.././Modes/../Settings/Settings.h:
 
 .././Modes/../Knobs.h:
 
@@ -395,7 +396,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Modes/../Button.h:
 
-.././Modes/../Settings.h:
+.././Modes/../Settings/Settings.h:
 
 .././Modes/Mode_Ableton.h:
 
@@ -413,11 +414,9 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Knobs.h:
 
-.././Channel.h:
+.././Track.h:
 
 .././Button.h:
-
-.././Calibration.h:
 
 .././State.h:
 
