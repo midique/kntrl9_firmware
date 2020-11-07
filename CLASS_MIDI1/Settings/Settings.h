@@ -14,7 +14,7 @@
 /* Change this to update to a new EEPROM version */
 #define PROGD_FLAG 0x0005
 /* Or YOLO and set this to true to update the EEPROM at EVERY BOOT! */
-#define ALWAYS_UPDATE_EEPROM false
+#define ALWAYS_UPDATE_EEPROM true
 /* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
 #define NUM_MODES 5
 /* The number of tracks. A track is a unit containing an LED, two knobs and a fader. */
@@ -91,5 +91,7 @@ void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 
 bool Settings_GetBit(unsigned long source, uint8_t bit_index);
 void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value);
+
+bool Settings_EEPROM_is_programmed();
 
 #endif /* SETTINGS_H_ */

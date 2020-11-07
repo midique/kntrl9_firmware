@@ -59,6 +59,7 @@ void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint
 void Leds_PlayIntro();
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
 void LedManager_ResetAll(uint8_t channel);
+void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, uint16_t delay);
 //void UpdateColorRatio(color_ratio_t color_ratio);
 
 void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);

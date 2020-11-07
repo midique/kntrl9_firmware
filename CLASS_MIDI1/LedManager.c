@@ -39,7 +39,7 @@ void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_
 				led[i].r = 0;
 				led[i].g = 0;
 				led[i].b = 0;
-	
+				
 				// Keep a copy of the raw values as well
 				led_raw[i].r = 0;
 				led_raw[i].g = 0;
@@ -69,10 +69,10 @@ void LedManager_Set_Progress(uint8_t progress, uint8_t channel)
 	//green.b = 0;
 	
 	//led_task_t task = {
-		//.colors = green;
-		//.duration = 0; // Until something else comes up
-		//.led_task_type = LED_TASK_PROGRESS;
-		//.priority = LED_PRIORITY_HIGH;
+	//.colors = green;
+	//.duration = 0; // Until something else comes up
+	//.led_task_type = LED_TASK_PROGRESS;
+	//.priority = LED_PRIORITY_HIGH;
 	//};
 	//
 	//_Leds_Add_Task(&task);
@@ -112,26 +112,26 @@ void LedManager_Decompress(uint16_t color_value, uint8_t *red, uint8_t *green, u
 
 //void _Leds_Add_Task(led_task_t *task, led_task_t *to)
 //{
-	//if(!to)
-	//{
-		//// No tasks. Assign this one to the main led task
-		//to = task;
-		//return;
-	//}
-	//
-	//if(to->priority < task->priority)
-	//{
-		//// This one has higher priority, replace main task with this one
-		//led_task_t* temp = to;
-		//
-		//main_led_task = task;
-		//
-		//task.next_task = temp;
-	//}
-	//else
-	//{
-		//_Leds_Add_Task(&task, &to->next_task)
-	//}
+//if(!to)
+//{
+//// No tasks. Assign this one to the main led task
+//to = task;
+//return;
+//}
+//
+//if(to->priority < task->priority)
+//{
+//// This one has higher priority, replace main task with this one
+//led_task_t* temp = to;
+//
+//main_led_task = task;
+//
+//task.next_task = temp;
+//}
+//else
+//{
+//_Leds_Add_Task(&task, &to->next_task)
+//}
 //}
 //
 //led_task_t _Leds_Get_Task(led_task_t *task)
@@ -143,14 +143,14 @@ void Leds_Handle(uint8_t frequency)
 {
 	//if(main_led_task == NULL)
 	//{
-		//return;
+	//return;
 	//}
 	
 	//_Leds_Get_Task()
 	//
 	//switch(main_led_task.led_task_type)
 	//{
-		//
+	//
 	//}
 	//
 	
@@ -160,13 +160,13 @@ void Leds_Handle(uint8_t frequency)
 	}
 	
 	if(blink_enabled)
-	{	
+	{
 		if(blink_counter > blink_limit)
 		{
 			Leds_Blink_Stop();
 			return;
 		}
-	
+		
 		// Time has come to change blink state
 		if(blink_timer_counter * frequency >= blink_delay)
 		{
@@ -210,6 +210,30 @@ void Leds_Handle(uint8_t frequency)
 	}
 }
 
+void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, uint16_t delay)
+{
+	for(uint8_t i = 0; i < NUM_LEDS; i++)
+	{
+		led[i].r = r * (number & 1);
+		led[i].g = g * (number & 1);
+		led[i].b = b * (number & 1);
+		
+		number = number >> 1;
+		
+		ws2812_setleds(led, NUM_LEDS);
+	}
+	
+	Delay_MS(delay);
+	
+	for(uint8_t i = 0; i < NUM_LEDS; i++)
+	{
+		led[i].r = 0;
+		led[i].g = 0;
+		led[i].b = 0;
+		ws2812_setleds(led, NUM_LEDS);
+	}
+}
+
 void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay)
 {
 	for(int i = 0; i < times; i++)
@@ -240,14 +264,14 @@ void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16
 {
 	//if (!blink_enabled)
 	//{
-		//blink_delay = delay;
-		//blink_color.r = r;
-		//blink_color.g = g;
-		//blink_color.b = b;
-		//
-		//blink_limit = times;
-		//
-		//blink_enabled =  true;
+	//blink_delay = delay;
+	//blink_color.r = r;
+	//blink_color.g = g;
+	//blink_color.b = b;
+	//
+	//blink_limit = times;
+	//
+	//blink_enabled =  true;
 	//}
 }
 

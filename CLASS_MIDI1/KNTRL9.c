@@ -117,26 +117,32 @@ int main(void)
 	
 	// For now, this actually just sets the current state to BOOTING. 
 	State_Init();
+	
+	Settings_Init();
 
 	// Initializes the push buttons
 	Button_Init(buttons);
-	
+
 	GlobalInterruptEnable();
+	
+	//for(int i = 0; i < 256; i++)
+	//{
+		//LedManager_Display_Number(0, 128, 128, i, 25);
+	//}
 
 	for(;;)
 	{
 		Leds_PlayIntro();
 		LogMessage("Loop beginning...");
+
 		// Plays the intro to indicate that the device was turned on or reset.
 		
 		LogMessage("Loading settings...");
+		
 		// Update variables with values from EEPROM
 		mode_settings = Settings_GetModeSettings(current_mode_index);
 		global_settings = Settings_GetGlobalSettings();
 
-		// TODO : Should this go to Mode_Init?? Or only load global settings and separately mode_settings.
-		//Settings_Load(&mode_settings, &global_settings, current_mode_index);
-		
 		state = STATE_NORMAL;
 
 		LogMessage("Mode_Init...");
@@ -144,18 +150,13 @@ int main(void)
 		// Switches to given mode, which will load all functions for that given load. 
 		Mode_Init(current_mode_index);
 		
-		LogMessage("Tracks init...");
+		// Initializes the tracks, using the mode settings (will set the correct MIDI CC channels etc.
 		Track_Init(&tracks, mode_settings);
-		LogMessage("Tracks initialized...");
 		
 		while(!reset)
 		{
 			RunNormally();
 		}
-		
-		#if ENABLE_DEBUG_LIGHTS
-		LedManager_Blink_Async(0, 0, 127, 2, 500);
-		#endif
 		
 		reset = false;
 	}
@@ -182,9 +183,6 @@ void HandleButtonPress(button_t button)
 {
 	switch(state)
 	{
-		case STATE_BOOTING:
-			state = STATE_NORMAL;
-			break;
 		case STATE_NORMAL:
 			Mode_Handle_Button_Press(button);
 			break;

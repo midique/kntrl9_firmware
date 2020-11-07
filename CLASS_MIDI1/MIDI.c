@@ -119,7 +119,7 @@ void HandleMIDI()
 
 void HandleSysex()
 {
-	//setChannelColor(0, (sysex_buffer[1] & 0xF0) >> 4, 128, 0, 128);
+	LedManager_Blink_Async(128, 128, 0, 1, 500);
 	// Second byte is SYSEX command
 	Mode_Handle_Sysex(sysex_buffer);
 }

@@ -33,22 +33,22 @@ void Mode_Init(uint8_t mode_index)
 			_mode_handle_button_press = mode_manual_handle_button_press;
 			_mode_handle_button_release = mode_manual_handle_button_release;
 			
-			LogMessage("Initializing manual mode...");
+			//LogMessage("Initializing manual mode...");
 			mode_manual_init(mode_index);
 		break;
 		case 6:
 		// Ableton mode always has index 5
-		mode_index = 5;
+			mode_index = 5;
 			_mode_handle_sysex = mode_ableton_handle_sysex;
 			_mode_handle_knob = mode_ableton_handle_knob;
 			_mode_handle_button_press = mode_ableton_handle_button_press;
 			_mode_handle_button_release = mode_ableton_handle_button_release;
 			
-			LogMessage("Initializing Ableton mode...");
+			//LogMessage("Initializing Ableton mode...");
 			mode_ableton_init();
 		break;
 		default:
-		LedManager_Blink_Async(255, 0, 0, 60, 200);
+			LedManager_Display_Number(128, 0, 0, mode_index, 5000);
 		break;
 	}
 		
@@ -66,25 +66,27 @@ uint8_t Mode_Get_Index()
 
 void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 {
-	uint8_t track = (ptrBuffer[0] & 0xF0) >> 4;
+	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
+	uint8_t command = ptrBuffer[1] & 0xF0;
 
-	switch(ptrBuffer[1] & 0xF0)
+	switch(command)
 	{
 		case 0x10:
 			// Update knob address
-			//  SYSEX  CHANNEL COMMAND  COLUMN   ROW   ADDRESS
-			// <0xF0 | channel> <0x10 | column> <row> <address>
+			//  SYSEX  VIRTCABLE COMMAND  COLUMN   ROW   ADDRESS
+			// <0xF0 | virtcable> <0x10 | column> <row> <address>
 			setKnobAddress(&tracks[ptrBuffer[2]-1].knobs[ptrBuffer[1]-1], ptrBuffer[3], ptrBuffer[4]);
 			break;
 		case 0x20:
 			// Set channel color
-			// <0xF0 | channel> <0x20 | column> <red> <green> <blue>
+			// <0xF0 | virtcable> <0x20 | column> <red> <green> <blue>
+			// Example: Set 1 to green a bit: F0 21 00 22 00 F7
 			// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-			LedManager_Set_Color(track, ptrBuffer[1] & 0x0F, ptrBuffer[2] * 2, ptrBuffer[3] * 2, ptrBuffer[4] * 2, false);
+			LedManager_Set_Color(virtual_cable, ptrBuffer[1] & 0x0F, ptrBuffer[2] * 2, ptrBuffer[3] * 2, ptrBuffer[4] * 2, false);
 			break;
 		case 0x30:
 			// Reset LEDs
-			LedManager_ResetAll(track);
+			LedManager_ResetAll(virtual_cable);
 			break;
 		case 0x40:
 			{
@@ -94,17 +96,21 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 				for(uint8_t i = 0; i < NUM_LEDS; i++)
 				{
 					// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
-					LedManager_Set_Color(track, i, ptrBuffer[offset] * 2, ptrBuffer[offset + 1] * 2, ptrBuffer[offset + 2] * 2, false);
+					LedManager_Set_Color(virtual_cable, i, ptrBuffer[offset] * 2, ptrBuffer[offset + 1] * 2, ptrBuffer[offset + 2] * 2, false);
 					offset += 3;
 				}
 			}
 			break;
 		case 0x50:
 			{
+				// <0xF0 | virtcable> <0x20 | bank/template/mode> (<red> <green> <blue>) * 27 <0xF7>
+				// Example: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
+				uint8_t mode_index = ptrBuffer[1] & 0x0F;
 				// Update channel settings
+				LedManager_Blink_Async(0, 128, 0, 2, 50);
 			
-				// Create new mode_settings
-				mode_settings_t ms = Settings_GetModeSettings(track);
+				// Get current mode_settings using the channel as mode index
+				mode_settings_t ms = Settings_GetModeSettings(mode_index);
 			
 				// Read data from the MIDI SYSEX command
 				// The order should always be the same. The first NUM_LEDS chunks (4 bytes each) are for (you probably might have guessed it already) the LEDs
@@ -121,10 +127,10 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 				}
 			
 				// Write to EEPROM at location
-				// TODO Settings_Save_Mode_Settings(track, ms);
+				Settings_Save_Mode_Settings(mode_index, ms);
 			
 				// Switch to this mode
-				// Mode_Init(track);
+				Mode_Init(mode_index);
 			}
 			break;
 		default:
@@ -257,6 +263,7 @@ void Mode_Handle_Button_Release(button_t button)
 		if(selecting_mode)
 		{
 			// Will update to the selected mode, if this differs from the current mode.
+			mode_settings = Settings_GetModeSettings(selected_mode_index);
 			Mode_Update();
 		}
 		
