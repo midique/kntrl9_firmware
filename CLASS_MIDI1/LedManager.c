@@ -20,7 +20,7 @@ void Leds_Init(void)
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
 {
 	// Next thing to take into account is color ratio
-	ch = NUM_LEDS-1 - ch;
+	ch = NUM_LEDS - 1 - ch;
 	led[ch].r = (uint8_t)r / LED_FRACTION;
 	led[ch].g = (uint8_t)g / LED_FRACTION;
 	led[ch].b = (uint8_t)b / LED_FRACTION;

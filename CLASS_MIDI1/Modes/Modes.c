@@ -107,23 +107,25 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 				// Example: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
 				uint8_t mode_index = ptrBuffer[1] & 0x0F;
 				// Update channel settings
-				LedManager_Blink_Async(0, 128, 0, 2, 50);
+				//LedManager_Blink_Async(0, 128, 0, 2, 50);
 			
 				// Get current mode_settings using the channel as mode index
 				mode_settings_t ms = Settings_GetModeSettings(mode_index);
 			
 				// Read data from the MIDI SYSEX command
-				// The order should always be the same. The first NUM_LEDS chunks (4 bytes each) are for (you probably might have guessed it already) the LEDs
-				uint8_t offset = 3;
+				// The order should always be the same. The first NUM_LEDS chunks (of 3 bytes each) are for the LEDs
+				uint8_t offset = 2;
 				for(uint8_t i = 0; i < NUM_LEDS; i++)
 				{
 					// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
 					// TODO : This will be removed when mode switch works
-					uint8_t red = ptrBuffer[(i * 4) + offset] * 2;
-					uint8_t green = ptrBuffer[i * 4 + offset + 1] * 2;
-					uint8_t blue = ptrBuffer[i * 4 + offset + 2] * 2;
+					uint8_t red = ptrBuffer[(i * 3) + offset] * 2;
+					uint8_t green = ptrBuffer[i * 3 + offset + 1] * 2;
+					uint8_t blue = ptrBuffer[i * 3 + offset + 2] * 2;
 				
 					ms.led_color[i] = LedManager_Compress(red, green, blue);
+					
+					LedManager_Set_Color(0, i, red, green, blue, false);
 				}
 			
 				// Write to EEPROM at location
