@@ -42,24 +42,6 @@ void Settings_Init()
 					mode_settings.knob_settings[knob_index].cc_id = knob_index;
 				}
 			}
-			for(uint8_t l = 0; l < NUM_LEDS; l++)
-			{
-				switch(mode_index)
-				{
-					case 1:
-					mode_settings.led_color[l] = 0xF000;
-					break;
-					case 2:
-					mode_settings.led_color[l] = 0x0F00;
-					break;
-					case 3:
-					mode_settings.led_color[l] = 0x00F0;
-					break;
-					default:
-					mode_settings.led_color[l] = 0x000F;
-					break;
-				}
-			}
 			
 			settings.mode_settings[mode_index] = mode_settings;
 		}

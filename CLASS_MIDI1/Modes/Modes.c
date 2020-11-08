@@ -16,11 +16,7 @@ void (*_mode_handle_sysex)(uint8_t*) = NULL;
 
 void Mode_Init(uint8_t mode_index)
 {
-	char m[30];
-	sprintf(m, "Current mode: %d ", mode_index);
-	//LogMessage(m);
-
-	// Create separate functions for this again
+	// TODO : Create separate functions for this again
 	switch(mode_index)
 	{
 		case 0:
@@ -33,10 +29,9 @@ void Mode_Init(uint8_t mode_index)
 			_mode_handle_button_press = mode_manual_handle_button_press;
 			_mode_handle_button_release = mode_manual_handle_button_release;
 			
-			//LogMessage("Initializing manual mode...");
 			mode_manual_init(mode_index);
 		break;
-		case 6:
+		case 5:
 		// Ableton mode always has index 5
 			mode_index = 5;
 			_mode_handle_sysex = mode_ableton_handle_sysex;
@@ -44,10 +39,10 @@ void Mode_Init(uint8_t mode_index)
 			_mode_handle_button_press = mode_ableton_handle_button_press;
 			_mode_handle_button_release = mode_ableton_handle_button_release;
 			
-			//LogMessage("Initializing Ableton mode...");
 			mode_ableton_init();
 		break;
 		default:
+			// Displays a binary number on the LEDs to indicate an error.
 			LedManager_Display_Number(128, 0, 0, mode_index, 5000);
 		break;
 	}
@@ -64,6 +59,7 @@ uint8_t Mode_Get_Index()
 	return mode_index;
 }
 
+/*Handles sysex commands. Handles mode-agnostic sysex commands first, then (also) calls the current mode's handle_sysex method. */
 void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 {
 	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
@@ -106,10 +102,8 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 				// <0xF0 | virtcable> <0x20 | bank/template/mode> (<red> <green> <blue>) * 27 <0xF7>
 				// Example: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
 				uint8_t mode_index = ptrBuffer[1] & 0x0F;
-				// Update channel settings
-				//LedManager_Blink_Async(0, 128, 0, 2, 50);
-			
-				// Get current mode_settings using the channel as mode index
+							
+				// Get the current mode_settings using the channel as mode index
 				mode_settings_t ms = Settings_GetModeSettings(mode_index);
 			
 				// Read data from the MIDI SYSEX command
@@ -123,9 +117,11 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 					uint8_t green = ptrBuffer[i * 3 + offset + 1] * 2;
 					uint8_t blue = ptrBuffer[i * 3 + offset + 2] * 2;
 				
+					// Compress each and save them into the mode settings
 					ms.led_color[i] = LedManager_Compress(red, green, blue);
 					
-					LedManager_Set_Color(0, i, red, green, blue, false);
+					// Uncomment this to directly show the new color, not recommended but useful for testing.
+					//LedManager_Set_Color(0, i, red, green, blue, false);
 				}
 			
 				// Write to EEPROM at location
@@ -216,29 +212,30 @@ void Mode_Update()
 	if(selected_mode_index != global_settings.mode_index)
 	{
 		global_settings.mode_index = selected_mode_index;
-		
+							
 		switch(global_settings.mode_index)
 		{
-			case MODE_INDEX_MANUAL_1:
-			case MODE_INDEX_MANUAL_2:
-			case MODE_INDEX_MANUAL_3:
-			case MODE_INDEX_MANUAL_4:
-			LedManager_Set_Color(0, global_settings.mode_index, 128, 128, 0, true);
+			case 0:			
+			case 1:
+			case 2:
+			case 3:
+			case 4:
+				LedManager_Set_Color(0, global_settings.mode_index, 128, 128, 0, true);
 
-			Mode_Init(global_settings.mode_index);
-			break;
+				Mode_Init(global_settings.mode_index);
+				break;
 			case MODE_INDEX_ABLETON:
-			if (enabled_modes &= MODE_ABLETON == MODE_ABLETON)
-			{
-				LedManager_Set_Color(0, global_settings.mode_index, 0, 0, 128, true);
-				Mode_Init(MODE_ABLETON);
-			}
-			else
-			{
-				// Skip the Ableton mode since it's not enabled
-				Mode_Move_Index(1);
-			}
-			break;
+				if (enabled_modes &= MODE_ABLETON == MODE_ABLETON)
+				{
+					LedManager_Set_Color(0, global_settings.mode_index, 0, 0, 128, true);
+					Mode_Init(MODE_ABLETON);
+				}
+				else
+				{
+					// Skip the Ableton mode since it's not enabled
+					Mode_Move_Index(1);
+				}
+				break;
 		}
 	}
 }

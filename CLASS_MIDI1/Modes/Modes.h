@@ -9,6 +9,7 @@
 #ifndef MODES_H_
 #define MODES_H_
 
+#define MODE_INDEX_MANUAL_0 0
 #define MODE_INDEX_MANUAL_1 1
 #define MODE_INDEX_MANUAL_2 2
 #define MODE_INDEX_MANUAL_3 3

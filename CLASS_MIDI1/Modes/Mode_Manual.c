@@ -44,20 +44,8 @@ void mode_manual_handle_sysex(uint8_t* ptrBuffer)
 
 void mode_manual_init(uint8_t mode_index)
 {
-	//LogMessage("Test");
+	mode_settings = Settings_GetModeSettings(mode_index);
 
-	//LedManager_Set_Progress(global_settings.mode_index, 0);
-	// Setup buttons for this mode
-	char td[50];
-	//sprintf(t, "Loading settings for mode %d ", mode_index);
-	//LogMessage(t);
-
-	//Settings_Load(&mode_settings, &global_settings, mode_index);
-
-	sprintf(td, "mode_settings.led_color[0] %d ", mode_settings.led_color[0]);
-	LogMessage(td);
-
-	LogMessage("Reset all LEDs...");
 	LedManager_ResetAll(0);
 	
 	uint8_t offset = 3;
@@ -70,9 +58,6 @@ void mode_manual_init(uint8_t mode_index)
 		uint8_t blue;
 		
 		LedManager_Decompress(mode_settings.led_color[i], &red, &green, &blue);
-
-		sprintf(td, "mode_settings.led_color[%d] = %d, %d, %d ", i, red, green, blue);
-		LogMessage(td);
 		
 		LedManager_Set_Color(0, i, red, green, blue, false);
 	}

@@ -120,7 +120,7 @@ void HandleMIDI()
 void HandleSysex()
 {
 	LedManager_Blink_Async(128, 128, 0, 1, 500);
-	// Second byte is SYSEX command
+	// Handle the sysex in the mode
 	Mode_Handle_Sysex(sysex_buffer);
 }
 

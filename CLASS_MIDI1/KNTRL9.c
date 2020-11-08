@@ -124,28 +124,18 @@ int main(void)
 	Button_Init(buttons);
 
 	GlobalInterruptEnable();
-	
-	//for(int i = 0; i < 256; i++)
-	//{
-		//LedManager_Display_Number(0, 128, 128, i, 25);
-	//}
 
 	for(;;)
 	{
-		Leds_PlayIntro();
-		LogMessage("Loop beginning...");
-
 		// Plays the intro to indicate that the device was turned on or reset.
-		
-		LogMessage("Loading settings...");
+		Leds_PlayIntro();
 		
 		// Update variables with values from EEPROM
 		mode_settings = Settings_GetModeSettings(current_mode_index);
 		global_settings = Settings_GetGlobalSettings();
 
+		// EVERYTHING IS NORMAL!!!1
 		state = STATE_NORMAL;
-
-		LogMessage("Mode_Init...");
 
 		// Switches to given mode, which will load all functions for that given load. 
 		Mode_Init(current_mode_index);
@@ -158,6 +148,7 @@ int main(void)
 			RunNormally();
 		}
 		
+		// Obviously, reset was set, reset it to false
 		reset = false;
 	}
 }
@@ -211,6 +202,8 @@ void CheckButtons()
 	}
 }
 
+
+/** This method has a nasty bug that resets the whole device. Do not use unless you fix this. */
 void LogMessage(char* string)
 {
 	if(PRINTDEBUGSHIZZLE)
@@ -239,7 +232,7 @@ void LogMessage(char* string)
 	}
 }
 
-/** Configures the board hardware and chip peripherals for the demo's functionality. */
+/** Configures the board hardware and chip peripherals. */
 void SetupHardware(void)
 {
 	/* Disable watchdog if enabled by bootloader/fuses */

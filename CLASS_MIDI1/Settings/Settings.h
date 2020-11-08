@@ -14,7 +14,7 @@
 /* Change this to update to a new EEPROM version */
 #define PROGD_FLAG 0x0005
 /* Or YOLO and set this to true to update the EEPROM at EVERY BOOT! */
-#define ALWAYS_UPDATE_EEPROM true
+#define ALWAYS_UPDATE_EEPROM false
 /* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
 #define NUM_MODES 5
 /* The number of tracks. A track is a unit containing an LED, two knobs and a fader. */
