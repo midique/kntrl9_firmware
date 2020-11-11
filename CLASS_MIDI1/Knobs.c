@@ -12,6 +12,8 @@ void Knobs_Init(void)
 {
 	// Configure PORT D bit 0-5 to an output
 	DDRD = 0b00101111;
+	// Disable pull up, if any.
+	PORTD = 0b00000000;
 
 	// Enable the ADC and set the prescaler (last 3 bits) to 16
 	ADCSRA = (1 << ADEN) | 0b100;
@@ -19,11 +21,17 @@ void Knobs_Init(void)
 	// High speed on
 	ADCSRB |= 1 << ADHSM;
 	
+	// ACD bit in ACSR is 0 (comparator enable)
+	// Disable Analog Comparator Control
+	ACSR = 0 << ACD;
+		
 	// Enable Analog Comparator Control Interrupts
 	ACSR |= 1 << ACIE;
-	
-	// Disable Analog Comparator Control
-	ACSR = 1 << ACD;
+
+	// MUX bits in ADMUX set properly
+	// correct AREF selected
+	// ADC pin set as input
+	// internal pull up resistors are deselected
 }
 
 uint16_t knob_read()
@@ -88,7 +96,7 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	PORTD = knob->adc_address;
 
 	// Select multiplexer
-	ADMUX = knob->mux_address; // | (1 << REFS0);
+	ADMUX = knob->mux_address;
 
 	_delay_ms(0.3);
 
@@ -138,8 +146,8 @@ uint16_t GetKnobValue(knob_t *knob, uint16_t max)
 	{
 		knob->has_changed = false;
 	}
-	
-	// return value
+
+	// TODO Return average	
 	//return (uint16_t)(result * (max / 1024.0));
 	return result;
 	//return knob->value_average;

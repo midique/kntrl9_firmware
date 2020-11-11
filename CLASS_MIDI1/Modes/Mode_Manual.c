@@ -59,6 +59,6 @@ void mode_manual_init(uint8_t mode_index)
 		
 		LedManager_Decompress(mode_settings.led_color[i], &red, &green, &blue);
 		
-		LedManager_Set_Color(0, i, red, green, blue, false);
+		LedManager_Set_Color(0, i, red / 2, green / 2, blue / 2, false);
 	}
 }

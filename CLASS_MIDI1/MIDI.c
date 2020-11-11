@@ -29,8 +29,11 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
 }
 
+/* Sends a 14 bit MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits), or to be more
+precise, 2 x 7 bits values */
 void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
 {
+	val = val * 16;
 	val = val > MAX_CC_VALUE ? MAX_CC_VALUE : val;
 	
 	// Send 7 most significant bits
@@ -41,6 +44,7 @@ void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 }
 
+/* Sends a MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-127 (7 bits) */
 void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
 {
 	val = val / 8;
@@ -71,11 +75,12 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 void HandleMIDI()
 {
 	MIDI_EventPacket_t Event;
-	
-	// USB_ClassInfo_MIDI_Device_t* const MIDIInterfaceInfo, uint8_t *Bytes, uint16_t bufferSize, uint8_t *errorCode, uint16_t *bBytesProcessed
+
+	// If a MIDI packet	is received
 	if (MIDI_Device_ReceiveEventPacket(&KNTRL9_MIDI_Interface, &Event))
 	{
-		// The first nibble is the cable number, second is Code Index Number. We'll ignore the cable number for now (assuming always 0). We'll also shift it 4 bits to the right because it then matches the macros.
+		// The first nibble is the cable number, second is Code Index Number. We'll ignore the cable number for now (assuming always 0). 
+		// We'll also shift it 4 bits to the right because it then matches the macros.
 		switch ((Event.Event & 0x0F) << 4)
 		{
 			case MIDI_COMMAND_SYSEX_START_3BYTE:
@@ -119,7 +124,6 @@ void HandleMIDI()
 
 void HandleSysex()
 {
-	LedManager_Blink_Async(128, 128, 0, 1, 500);
 	// Handle the sysex in the mode
 	Mode_Handle_Sysex(sysex_buffer);
 }

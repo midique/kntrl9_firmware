@@ -9,7 +9,8 @@
 
 void mode_ableton_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
-	SendCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val);
+	// 14 bits expects a value between 0-1024.
+	Send14BitsCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val);
 }
 
 void mode_ableton_handle_button_release(button_t button)
@@ -30,7 +31,17 @@ void mode_ableton_handle_button_press(button_t button)
 
 void mode_ableton_handle_sysex(uint8_t* ptrBuffer)
 {
-	
+	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
+	uint8_t command = ptrBuffer[1] & 0xF0;
+
+	switch(command)
+	{
+		case 0x60:
+			LedManager_ResetAll(0);
+			current_mode_index = 0;
+			Mode_Init(current_mode_index);
+			break;
+	}
 }
 
 void mode_ableton_init()

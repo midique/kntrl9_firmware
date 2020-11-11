@@ -145,30 +145,21 @@ void Mode_Handle_Sysex(uint8_t *ptrBuffer)
 			else if(memcmp(ptrBuffer, SYSEX_IDENTITY_REQUEST, sysex_message_length - 1) == 0)
 			{
 				// This is the identity request from Ableton. This means, we should send a response and start Ableton mode
-				if(!SendIdentityResponse())
-				{
-					LedManager_Set_Color(0, 1, 255, 0, 0, false);
-				}
-				else
+				if(SendIdentityResponse())
 				{
 					// Enable Ableton mode
 					enabled_modes |= MODE_ABLETON;
 					// Switch to Ableton mode
-					//Mode_Switch(5);
-					LedManager_Set_Color(0, 7, 255, 0, 0, false);
+					Mode_Init(5);
 				}
 			}
 			else
 			{
-				// Received unknown SYSEX, ignore for now
-				LedManager_Set_Color(0, 2, 255, 0, 0, false);
-				LogMessage("Received unknown SYSEX! ");
+				if(_mode_handle_sysex != NULL)
+				{
+					_mode_handle_sysex(ptrBuffer);
+				}
 			}
-	}
-	
-	if(_mode_handle_sysex != NULL)
-	{
-		_mode_handle_sysex(ptrBuffer);
 	}
 	
 	sysex_message_length = 0;
