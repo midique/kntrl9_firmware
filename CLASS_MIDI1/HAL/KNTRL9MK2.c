@@ -115,14 +115,13 @@ void HAL_InitKnobs(void)
 	// S0: PD1
 	// S1: PD2
 	// S2: PD3
-	// Configure PORT D bit 1-3 as an input
-	DDRD = 0b00001110;
+	// Configure PORT D bit 1-3 as an output
+	DDRD |= 0b1110;
 	
 	// Disable pull up, if any.
 	///PORTD = 0b00000000;
 
 	// Enable the ADC and set the prescaler (last 3 bits) to 16
-	//ADCSRA = (1 << ADEN) | 0b100;
 	ADCSRA = (1 << ADEN) | 0b100;
 	
 	// High speed on

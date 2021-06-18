@@ -13,8 +13,6 @@ void Track_Init(kntrl9_t *ptrKntrl9)
 		track_t track;
 		
 		track.track_number = track_index;
-		
-
 		ptrKntrl9->tracks[track_index] = track;
 	}
 	
