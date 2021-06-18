@@ -55,7 +55,7 @@ extern bool progress_enabled;
 
 void Leds_Init(void);
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool disable_rest);
-void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
+void LedManager_Blink(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
 void Leds_PlayIntro();
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
 void LedManager_ResetAll(uint8_t channel);

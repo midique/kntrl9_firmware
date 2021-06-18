@@ -15,36 +15,38 @@ void mode_ableton_handle_knob(knob_t *ptrKnob, uint16_t val)
 
 void mode_ableton_handle_button_release(button_t button)
 {
-	if(button.midi_cc_identifier > 0)
+	if(button.midi_cc_identifier >= 0)
 	{
-		SendCC(button.midi_channel, button.midi_cc_identifier, 0);
+		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
+		SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 0);
 	}
 }
 
 void mode_ableton_handle_button_press(button_t button)
 {
-	if(button.midi_cc_identifier > 0)
+	if(button.midi_cc_identifier >= 0)
 	{
-		SendCC(button.midi_channel, button.midi_cc_identifier, 127);
+		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
+		SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 127);
 	}
 }
 
-void mode_ableton_handle_sysex(uint8_t* ptrBuffer)
+void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 {
-	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
+	//uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
 	uint8_t command = ptrBuffer[1] & 0xF0;
 
 	switch(command)
 	{
 		case 0x60:
 			LedManager_ResetAll(0);
-			current_mode_index = 0;
-			Mode_Init(current_mode_index);
+			ptrKntrl9->active_mode_index = 0;
+			Mode_Init(ptrKntrl9);
 			break;
 	}
 }
 
-void mode_ableton_init()
+void mode_ableton_init(kntrl9_t *ptrKntrl9)
 {
 	Leds_Blink_All_Start(0, 0, 128, 3, 50);
 }

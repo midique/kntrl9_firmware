@@ -44,12 +44,17 @@
 		#include <stdbool.h>
 		#include <string.h>
 
+		#include "MIDI.h"
 		#include "Descriptors.h"
 		#include "Knobs.h"
-		#include "Channel.h"
+		#include "Track.h"
 		#include "Button.h"
-		#include "Settings.h"
-		#include "Calibration.h"
+		#include "Settings/Settings.h"
+		#include "State.h"
+		#include "functions.h"
+		#include "LedManager.h"
+		#include "Modes/Modes.h"
+		#include "KNTRL9.h"
 
 		#include <LUFA/Drivers/Board/LEDs.h>
 		#include <LUFA/Drivers/Board/Joystick.h>
@@ -65,30 +70,20 @@
 			DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED = 4,
 			DEBUG_LED_ABLETON_ID_REQUEST_SENT = 5,
 		};
-
-
-	
+		
 		/* Function Prototypes: */
-		void SetupHardware(void);
-		void CheckFaderMovement(void);
-		void CheckButtons(void);
-		void HandleKnob(knob_t *knob, uint8_t index, button_t shiftButton);
+		void CheckFaderMovement(kntrl9_t *ptrKntrl9);
+		void CheckButtons(kntrl9_t *ptrKntrl9);
+		uint8_t GetAverageValue(uint8_t measurements);
+		void HandleKnob(knob_t *ptrKnob, uint8_t row_index, uint8_t track_index);
 
-		void EVENT_USB_Device_Connect(void);
-		void EVENT_USB_Device_Disconnect(void);
-		void EVENT_USB_Device_ConfigurationChanged(void);
-		void EVENT_USB_Device_ControlRequest(void);
+		void LogMessage(char* string);
 		
-		void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte);
-		void LogMessage(char string[]);
-		
-		void RunNormally();
-		void Calibrate();
-		void EnterCalibration();
+		void HandleButtonRelease(kntrl9_t *ptrKntrl9, button_t button);
+		void HandleButtonPress(kntrl9_t *ptrKntrl9, button_t button);
+
+		void RunNormally(kntrl9_t *kntrl9);
 		void LedBlink();
-		void CheckButtonsDown();
-		
-		bool SendIdentityResponse();
 		
 		/*
 		Initializes variables from EEPROM

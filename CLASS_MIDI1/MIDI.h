@@ -44,8 +44,8 @@ void EVENT_USB_Device_Disconnect(void);
 void EVENT_USB_Device_ConfigurationChanged(void);
 void EVENT_USB_Device_ControlRequest(void);
 
-void HandleSysex();
-void HandleMIDI();
+void HandleSysex(kntrl9_t *ptrKntrl9);
+void HandleMIDI(kntrl9_t *ptrKntrl9);
 
 void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte);
 

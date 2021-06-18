@@ -7,7 +7,7 @@
 
 #include "State.h"
 
-void State_Init()
+void State_Init(kntrl9_t *ptrKntrl9)
 {
-	state = STATE_BOOTING;
+	ptrKntrl9->state = STATE_BOOTING;
 }

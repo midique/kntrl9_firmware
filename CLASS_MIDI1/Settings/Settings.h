@@ -12,8 +12,8 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 0x0006
-/* Or YOLO and set this to true to update the EEPROM at EVERY BOOT! */
+#define PROGD_FLAG 0x0010
+/* Or YOLO and set this to true to update the EEPROM at EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
 #define NUM_MODES 5
@@ -21,7 +21,8 @@
 #define NUM_TRACKS 9
 /* The MIDI CC channel that is reserved for Ableton use only */
 #define LIVE_CHANNEL 8
-
+/* The number of rows (including knobs and faders) */
+#define NUM_ROWS 3
 /* LED SETTINGS */
 #define NUM_LEDS 9
 
@@ -35,6 +36,8 @@
 #define MODE_MANUAL 2
 #define MODE_TEST 8
 #define MODE_INITIAL 16
+
+#define ABLETON_MODE_INDEX 5
 
 #define MIDI_MESSAGE_TYPE_CC 0
 #define MIDI_MESSAGE_TYPE_CC_14_BIT 1
@@ -61,14 +64,14 @@ typedef struct {
 // TODO: Channel number can be cut in half when using nibbles
 typedef struct {
 	knob_settings_t knob_settings[NUM_TRACKS * 3];
+	knob_settings_t button_settings[NUM_BUTTONS - 1]; //< Settings for the two push buttons (except the shift button)
 	unsigned long knob_message_types; //< 32 bits to save 27 boolean modes (will be expanded later)
 	uint16_t led_color[NUM_LEDS]; //< A compressed RGB value (16 bit)
 } mode_settings_t;
 
 typedef struct {
 	uint16_t progd_flag;
-	uint8_t mode;
-	int8_t mode_index;
+	int8_t last_known_mode_index; //< The saved mode index
 } global_settings_t;
 
 typedef struct {
@@ -85,7 +88,11 @@ extern eevars_t EEMEM eevars;
 extern global_settings_t global_settings;
 extern mode_settings_t mode_settings;
 
+void Settings_Init();
+
 mode_settings_t Settings_GetModeSettings(uint8_t mode_index);
+mode_settings_t Settings_GetAbletonModeSettings();
+
 global_settings_t Settings_GetGlobalSettings();
 void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 

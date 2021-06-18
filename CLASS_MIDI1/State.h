@@ -10,11 +10,10 @@
 #define STATE_H_
 
 #include <stdint.h>
+#include "KNTRL9.h"
 
 #define STATE_NORMAL 0
 #define STATE_BOOTING 1
-
-uint8_t state;
 
 void State_Init();
 

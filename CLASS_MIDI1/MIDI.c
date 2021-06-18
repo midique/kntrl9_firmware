@@ -72,7 +72,7 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 }
 
 /* Handles received MIDI messages */
-void HandleMIDI()
+void HandleMIDI(kntrl9_t *ptrKntrl9)
 {
 	MIDI_EventPacket_t Event;
 
@@ -96,7 +96,7 @@ void HandleMIDI()
 				
 				sysex_message_length += 1;
 				
-				HandleSysex();
+				HandleSysex(ptrKntrl9);
 				break;
 			
 			case MIDI_COMMAND_SYSEX_END_2BYTE:
@@ -105,7 +105,7 @@ void HandleMIDI()
 			
 				sysex_message_length += 2;
 			
-				HandleSysex();
+				HandleSysex(ptrKntrl9);
 				break;
 			
 			case MIDI_COMMAND_SYSEX_3BYTE:
@@ -116,16 +116,16 @@ void HandleMIDI()
 			
 				sysex_message_length += 3;
 
-				HandleSysex();
+				HandleSysex(ptrKntrl9);
 				break;
 		}
 	}
 }
 
-void HandleSysex()
+void HandleSysex(kntrl9_t *ptrKntrl9)
 {
 	// Handle the sysex in the mode
-	Mode_Handle_Sysex(sysex_buffer);
+	Mode_Handle_Sysex(ptrKntrl9, sysex_buffer);
 }
 
 bool SendIdentityResponse()

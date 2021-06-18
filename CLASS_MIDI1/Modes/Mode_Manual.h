@@ -16,7 +16,7 @@
 void mode_manual_handle_knob(knob_t *, uint16_t);
 void mode_manual_handle_button_press(button_t);
 void mode_manual_handle_button_release(button_t);
-void mode_manual_handle_sysex(uint8_t* ptrBuffer);
-void mode_manual_init(uint8_t mode_index);
+void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer);
+void mode_manual_init(kntrl9_t *ptrKntrl9);
 
 #endif /* MODE_MANUAL_H_ */

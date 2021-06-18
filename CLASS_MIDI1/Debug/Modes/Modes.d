@@ -18,14 +18,11 @@ Modes/Modes.d Modes/Modes.o: ../Modes/Modes.c ../Modes/Modes.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\util\delay.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\util\delay_basic.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\math.h \
+ ../Modes/../LedManager.h ../src/Light_WS2812/light_ws2812.h \
  ../Modes/../Settings/Settings.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h \
- ../Modes/../Knobs.h \
- c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- ../Modes/../Knobs.h ../Modes/../Button.h ../Modes/../Settings/Settings.h \
- ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../LedManager.h \
- ../src/Light_WS2812/light_ws2812.h ../src/LUFA/LUFA/Platform/Platform.h \
+ ../src/LUFA/LUFA/Platform/Platform.h \
  ../src/LUFA/LUFA/Platform/../Common/Common.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\string.h \
  ../src/LUFA/LUFA/Platform/../Common/Architectures.h \
@@ -37,8 +34,12 @@ Modes/Modes.d Modes/Modes.o: ../Modes/Modes.c ../Modes/Modes.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\pgmspace.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\boot.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include-fixed\limits.h \
- ../src/LUFA/LUFA/Platform/../Common/Endianness.h \
- ../Modes/../Descriptors.h ../src/LUFA/LUFA/Drivers/USB/USB.h \
+ ../src/LUFA/LUFA/Platform/../Common/Endianness.h ../Modes/../Knobs.h \
+ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
+ ../Modes/../KNTRL9.h ../Modes/../HAL/KNTRL9MK2.h ../Modes/../Button.h \
+ ../Modes/../Knobs.h ../Modes/../Button.h ../Modes/../Settings/Settings.h \
+ ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../Descriptors.h \
+ ../src/LUFA/LUFA/Drivers/USB/USB.h \
  ../src/LUFA/LUFA/Drivers/USB/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/USB/Core/USBMode.h \
  ../src/LUFA/LUFA/Drivers/USB/Core/../../../Common/Common.h \
@@ -169,29 +170,15 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\math.h:
 
+../Modes/../LedManager.h:
+
+../src/Light_WS2812/light_ws2812.h:
+
 ../Modes/../Settings/Settings.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\eeprom.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stddef.h:
-
-../Modes/../Knobs.h:
-
-c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
-
-../Modes/../Knobs.h:
-
-../Modes/../Button.h:
-
-../Modes/../Settings/Settings.h:
-
-../Modes/Mode_Ableton.h:
-
-../Modes/../MIDI.h:
-
-../Modes/../LedManager.h:
-
-../src/Light_WS2812/light_ws2812.h:
 
 ../src/LUFA/LUFA/Platform/Platform.h:
 
@@ -218,6 +205,26 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include-fixed\limits.h:
 
 ../src/LUFA/LUFA/Platform/../Common/Endianness.h:
+
+../Modes/../Knobs.h:
+
+c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
+
+../Modes/../KNTRL9.h:
+
+../Modes/../HAL/KNTRL9MK2.h:
+
+../Modes/../Button.h:
+
+../Modes/../Knobs.h:
+
+../Modes/../Button.h:
+
+../Modes/../Settings/Settings.h:
+
+../Modes/Mode_Ableton.h:
+
+../Modes/../MIDI.h:
 
 ../Modes/../Descriptors.h:
 

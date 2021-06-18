@@ -23,32 +23,32 @@ void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 
 void mode_manual_handle_button_release(button_t button)
 {
-	if(button.midi_cc_identifier > 0)
+	if(button.midi_cc_identifier >= 0)
 	{
+		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val1);
 		SendCC(button.midi_channel, button.midi_cc_identifier, 0);
 	}
 }
 
 void mode_manual_handle_button_press(button_t button)
 {
-	if(button.midi_cc_identifier > 0)
+	if(button.midi_cc_identifier >= 0)
 	{
+		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
 		SendCC(button.midi_channel, button.midi_cc_identifier, 127);
 	}
 }
 
-void mode_manual_handle_sysex(uint8_t* ptrBuffer)
+void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 {
 	// Ignore all SYSEX messages in manual mode.
+	// TODO, unless this is the first time it receives an Ableton begin sysex message!
 }
 
-void mode_manual_init(uint8_t mode_index)
+void mode_manual_init(kntrl9_t *ptrKntrl9)
 {
-	mode_settings = Settings_GetModeSettings(mode_index);
-
 	LedManager_ResetAll(0);
 	
-	uint8_t offset = 3;
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
 		// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
@@ -57,8 +57,7 @@ void mode_manual_init(uint8_t mode_index)
 		uint8_t green;
 		uint8_t blue;
 		
-		LedManager_Decompress(mode_settings.led_color[i], &red, &green, &blue);
-		
+		LedManager_Decompress(ptrKntrl9->mode_settings.led_color[i], &red, &green, &blue);
 		LedManager_Set_Color(0, i, red / 2, green / 2, blue / 2, false);
 	}
 }

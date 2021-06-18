@@ -6,21 +6,23 @@
  */ 
 
 #include "Button.h"
+#include <util/delay.h>
 
 void Button_Init(button_t* ptrButtons)
 {
+	DDRB |= 1 << PORTB5;
+	DDRB |= 1 << PORTB6;
+	
 	ptrButtons[0].address = PINB6;
 	ptrButtons[0].port = 'B';
-	ptrButtons[0].midi_cc_identifier = LEFT_BUTTON_CC_IDENTIFIER;
 	ptrButtons[0].type = LEFT_BUTTON_INDEX;
 	
 	ptrButtons[1].address = PINB5;
 	ptrButtons[1].port = 'B';
-	ptrButtons[1].midi_cc_identifier = RIGHT_BUTTON_CC_IDENTIFIER;
 	ptrButtons[1].type = RIGHT_BUTTON_INDEX;
-	
+
 	ptrButtons[2].address = PIND4;
-	ptrButtons[2].midi_cc_identifier = -1;
+	ptrButtons[2].ptrSettings = NULL;
 	ptrButtons[2].port = 'D';
 	ptrButtons[2].type = SHIFT_BUTTON_INDEX;
 	
@@ -29,7 +31,6 @@ void Button_Init(button_t* ptrButtons)
 	{
 		// Set some default values
 		ptrButtons[i].count = 0;
-		ptrButtons[i].midi_channel = LIVE_MIDI_CHANNEL;
 		ptrButtons[i].event_flag = false;
 
 		// Set the buttons as input
@@ -45,6 +46,23 @@ void Button_Init(button_t* ptrButtons)
 			
 		ptrButtons[i].current_state = Button_Read(ptrButtons[i]);
 		ptrButtons[i].last_state = ptrButtons[i].current_state == BUTTON_STATE_PRESSED ? BUTTON_STATE_RELEASED : BUTTON_STATE_PRESSED;
+	}
+}
+
+void Button_Apply_Settings(kntrl9_t *ptrKntrl9)
+{
+	/*
+		for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+		{
+			//ptrKntrl9->buttons[button_index].ptrSettings = &(ptrKntrl9->mode_settings.button_settings[button_index]);
+		}
+	*/
+	
+	// TODO The idea was to use a pointer to settings. That somehow doesn't work. See if that can be fixed and remove this.
+	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+	{
+		ptrKntrl9->buttons[button_index].midi_channel = ptrKntrl9->mode_settings.button_settings[button_index].cc_channel;
+		ptrKntrl9->buttons[button_index].midi_cc_identifier = ptrKntrl9->mode_settings.button_settings[button_index].cc_id;
 	}
 }
 
@@ -104,5 +122,24 @@ void Button_Update_States(button_t* ptrButtons)
 	for(uint8_t i = 0; i < NUM_BUTTONS; i++)
 	{
 		Button_Update_State(&ptrButtons[i]);
+	}
+}
+
+/* Tests all buttons and displays a light when pressed */
+void Button_Test(button_t *ptrButtons)
+{
+	for(;;)
+	{
+		for(int i = 0; i < NUM_BUTTONS; i++)
+		{
+			if(Button_Read(ptrButtons[i]))
+			{
+				LedManager_Set_Color(0, i, 128, 0, 0, true);
+			}
+			else
+			{
+				LedManager_Set_Color(0, i, 0, 0, 0, true);
+			}
+		}
 	}
 }

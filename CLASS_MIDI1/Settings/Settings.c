@@ -6,6 +6,7 @@
 */
 
 #include "Settings.h"
+#include "../Button.h"
 #include "../LedManager.h"
 
 eevars_t EEMEM eevars;
@@ -14,13 +15,14 @@ void Settings_Init()
 {
 	if(!Settings_EEPROM_is_programmed() || ALWAYS_UPDATE_EEPROM)
 	{
+		// There are no settings in EEPROM (Or we always want to update EEPROM for some reason). New settings will be created.
+		
 		// TODO Enable some synchronous blinking
-		LedManager_Blink_Async(128, 0, 128, 1, 50);
+		LedManager_Blink(128, 0, 128, 1, 50);
 		
 		settings_t settings = {
 			.global_settings = {
 				.progd_flag = PROGD_FLAG,
-				.mode = 0,
 			}
 		};
 		
@@ -43,6 +45,24 @@ void Settings_Init()
 				}
 			}
 			
+			for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+			{
+				if(button_index == SHIFT_BUTTON_INDEX)
+				{
+					mode_settings.button_settings[button_index].cc_channel = -1;
+					mode_settings.button_settings[button_index].cc_id = -1;
+					mode_settings.button_settings[button_index].val1 = 0;
+					mode_settings.button_settings[button_index].val2 = 0;
+				}
+				else
+				{
+					mode_settings.button_settings[button_index].cc_channel = mode_index;
+					mode_settings.button_settings[button_index].cc_id = 69 + button_index;
+					mode_settings.button_settings[button_index].val1 = 0;
+					mode_settings.button_settings[button_index].val2 = 127;
+				}
+			}
+			
 			settings.mode_settings[mode_index] = mode_settings;
 		}
 		
@@ -51,8 +71,8 @@ void Settings_Init()
 		// BAM!! Save the whole shebang into the EEPROM
 		eeprom_update_block((const void *)&settings, (void *)&eevars.settings, sizeof(eevars));
 
-		LedManager_Blink_Async(128, 128, 128, 2, 50);
-		// TODO Disable blinking
+		LedManager_Blink(128, 0, 0, 5, 200);
+		// TODO Disable asynchronous blinking
 	}
 }
 
@@ -69,8 +89,47 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 	
 	eeprom_busy_wait();
 	eeprom_read_block((void *)&_mode_settings, (const void *)&(eevars.settings.mode_settings[mode_index]), sizeof(mode_settings_t));
-	
+
 	return _mode_settings;
+}
+
+mode_settings_t Settings_GetAbletonModeSettings()
+{
+	mode_settings_t mode_settings;
+			
+	for(uint8_t c = 0; c < NUM_TRACKS; c++)
+	{
+		for(uint8_t k = 0; k < 3; k++)
+		{
+			uint8_t knob_index = c * 3 + k;
+					
+			// Set the knob message type bit to CC
+			Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
+					
+			mode_settings.knob_settings[knob_index].cc_channel = LIVE_CHANNEL;
+			mode_settings.knob_settings[knob_index].cc_id = knob_index;
+		}
+	}
+			
+	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+	{
+		if(button_index == SHIFT_BUTTON_INDEX)
+		{
+			mode_settings.button_settings[button_index].cc_channel = -1;
+			mode_settings.button_settings[button_index].cc_id = -1;
+			mode_settings.button_settings[button_index].val1 = 0;
+			mode_settings.button_settings[button_index].val2 = 0;
+		}
+		else
+		{
+			mode_settings.button_settings[button_index].cc_channel = LIVE_CHANNEL;
+			mode_settings.button_settings[button_index].cc_id = 69 + button_index;
+			mode_settings.button_settings[button_index].val1 = 0;
+			mode_settings.button_settings[button_index].val2 = 127;
+		}
+	}
+	
+	return mode_settings;
 }
 
 global_settings_t Settings_GetGlobalSettings()

@@ -234,7 +234,7 @@ void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, 
 	}
 }
 
-void LedManager_Blink_Async(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay)
+void LedManager_Blink(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay)
 {
 	for(int i = 0; i < times; i++)
 	{
@@ -282,7 +282,7 @@ void Leds_Blink_Stop()
 	ws2812_setleds(led, NUM_LEDS);
 }
 
-void Leds_PlayIntro()
+void Leds_Play_Christmas()
 {
 	// all off
 	for(uint8_t i = 0; i < 9; i++)
@@ -291,9 +291,24 @@ void Leds_PlayIntro()
 		led[i].g = 0;
 		led[i].b = 0;
 	}
+	
+	for(uint8_t i = 0; i < 9; i++)
+	{
+		// all off except i
+		for(uint8_t l = 0; l < 9; l++)
+		{
+				led[8-l].r = rand() % 128;
+				led[8-l].g = rand() % 128;
+				led[8-l].b = rand() % 128;
+		}
 
-	ws2812_setleds(led, 9);
+		ws2812_setleds(led, 9);
+		Delay_MS(400);
+	}
+}
 
+void Leds_PlayIntro()
+{
 	for(uint8_t i = 0; i < 9; i++)
 	{
 		// all off except i

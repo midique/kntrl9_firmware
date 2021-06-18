@@ -4,6 +4,10 @@
 
 Button.c
 
+HAL\KNTRL9MK2.c
+
+Main.c
+
 Settings\Settings.c
 
 Settings\Settings_EEPROM.c

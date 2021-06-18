@@ -1,92 +1,65 @@
-/*
-             LUFA Library
-     Copyright (C) Dean Camera, 2017.
+#ifndef _KNTRL9_H_
+#define _KNTRL9_H_
 
-  dean [at] fourwalledcubicle [dot] com
-           www.lufa-lib.org
-*/
+	#define HISTORY_SIZE 10
 
-/*
-  Copyright 2017  Dean Camera (dean [at] fourwalledcubicle [dot] com)
+	#include "Settings/Settings.h"
+	#include "HAL/KNTRL9MK2.h"
 
-  Permission to use, copy, modify, distribute, and sell this
-  software and its documentation for any purpose is hereby granted
-  without fee, provided that the above copyright notice appear in
-  all copies and that both that the copyright notice and this
-  permission notice and warranty disclaimer appear in supporting
-  documentation, and that the name of the author not be used in
-  advertising or publicity pertaining to distribution of the
-  software without specific, written prior permission.
+	// TODO put button_t, knob_t and track_t in corresponding header files, without causing circular references.
 
-  The author disclaims all warranties with regard to this
-  software, including all implied warranties of merchantability
-  and fitness.  In no event shall the author be liable for any
-  special, indirect or consequential damages or any damages
-  whatsoever resulting from loss of use, data or profits, whether
-  in an action of contract, negligence or other tortuous action,
-  arising out of or in connection with the use or performance of
-  this software.
-*/
+	typedef struct
+	{
+		uint8_t address; /**< The HW address of the button. */
+		uint8_t count;  /**< The number of times a button value change was registered (for debouncing purposes). */
+		uint8_t current_state; /**< The current state: BUTTON_STATE_RELEASED or BUTTON_STATE_PRESSED. */
+		uint8_t last_state; /**< The previous state: BUTTON_STATE_RELEASED or BUTTON_STATE_PRESSED. */
+		knob_settings_t *ptrSettings; /**< Pointer to the MIDI settings of this button */
+		int8_t midi_cc_identifier; /**< The attached MIDI CC identifier for the MIDI message fired when button is released (or -1 when no MIDI CC event). */
+		uint8_t midi_channel; /**< The attached MIDI CC channel, fired when button is released. */
+		char port; /**< The atmega hardware port (A,B,C,D,E,F). */
+		bool event_flag; /**< Flag to indicate some event happened and action should be taken. */
+		uint8_t type; /**< Type of button: RIGHT_BUTTON_INDEX, LEFT_BUTTON_INDEX, SHIFT_BUTTON_INDEX. */
+	} button_t;
 
-/** \file
- *
- *  Header file for MIDI.c.
- */
-
-#ifndef _MIDI_H_
-#define _MIDI_H_
-
-		/* Includes: */
-		#include <avr/io.h>
-		#include <avr/wdt.h>
-		#include <avr/power.h>
-		#include <avr/interrupt.h>
-		#include <stdbool.h>
-		#include <string.h>
-
-		#include "MIDI.h"
-		#include "Descriptors.h"
-		#include "Knobs.h"
-		#include "Track.h"
-		#include "Button.h"
-		#include "Settings/Settings.h"
-		#include "State.h"
-		#include "functions.h"
-		#include "LedManager.h"
-		#include "Modes/Modes.h"
-
-		#include <LUFA/Drivers/Board/LEDs.h>
-		#include <LUFA/Drivers/Board/Joystick.h>
-		#include <LUFA/Drivers/Board/Buttons.h>
-		#include <LUFA/Drivers/USB/USB.h>
-		#include <LUFA/Platform/Platform.h>
+	typedef struct
+	{
+		uint8_t history_index;
 		
-		enum Debug_Leds_t {
-			DEBUG_LED_PACKAGE_RECEIVED = 0,
-			DEBUG_LED_SYSEX_RECEIVED = 1,
-			DEBUG_LED_ABLETON_TEMPLATE_RECEIVED = 2,
-			DEBUG_LED_ABLETON_TEMPLATE_SENT = 3,
-			DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED = 4,
-			DEBUG_LED_ABLETON_ID_REQUEST_SENT = 5,
-		};
-
+		uint16_t value_history[HISTORY_SIZE];
+		uint16_t value_history_total;
+		uint16_t value_average;
+		uint16_t previous_value_average;
 	
-		/* Function Prototypes: */
-		void SetupHardware(void);
-		void CheckFaderMovement(void);
-		void CheckButtons(void);
-		uint8_t GetAverageValue(uint8_t measurements);
-		void HandleKnob(knob_t *knob, uint8_t index, button_t shiftButton);
+		bool has_changed;
+	
+		// The MIDI channel number (0-15 = 1-16)
+		uint8_t midi_channel_number;
+	
+		// The MIDI control number for CC (0-127)
+		uint8_t midi_control_number;
+	
+		uint8_t midi_message_type;
+	} knob_t;
 
-		void LogMessage(char* string);
-		
-		void RunNormally();
-		void LedBlink();
-		
-		/*
-		Initializes variables from EEPROM
-		*/
-		void InitVariables();
+	typedef struct
+	{
+		// The number of the track (0-NUM_TRACKS-1)
+		uint8_t track_number;
+		// The knobs on this track
+		knob_t knobs[4];
+	} track_t;
+
+	typedef struct
+	{
+		track_t tracks[NUM_TRACKS];
+		button_t buttons[NUM_BUTTONS];
+		global_settings_t global_settings;
+		mode_settings_t mode_settings;
+		uint8_t active_mode_index; //< The currently active mode index
+		uint8_t selected_mode_index; //< The selected mode index (user selected, not active yet)
+		bool selecting_mode; //< A boolean indicating whether the controller is currently in the process of selecting a mode
+		uint8_t state;
+	} kntrl9_t;
 
 #endif
-

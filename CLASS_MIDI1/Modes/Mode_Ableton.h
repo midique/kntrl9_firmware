@@ -16,7 +16,7 @@
 void mode_ableton_handle_knob(knob_t *, uint16_t);
 void mode_ableton_handle_button_press(button_t);
 void mode_ableton_handle_button_release(button_t);
-void mode_ableton_handle_sysex(uint8_t* ptrBuffer);
-void mode_ableton_init();
+void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer);
+void mode_ableton_init(kntrl9_t *ptrKntrl9);
 
 #endif /* MODE_ABLETON_H_ */
