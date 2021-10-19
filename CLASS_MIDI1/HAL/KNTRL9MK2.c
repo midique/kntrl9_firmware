@@ -26,17 +26,14 @@ uint8_t HAL_GetMultiplexerAddress(uint8_t track_index, uint8_t row_index)
 	return MUX_ADDR_0;
 }
 
-uint8_t HAL_GetTrackAddress(uint8_t track_index, uint8_t row_index)
+uint8_t HAL_GetMultiplexSelectInput(uint8_t track_index, uint8_t row_index)
 {
 	// adc_address is an abbreviation of the actual addresses:
 	// The bits will be shifted to the right position. For example, 0b111 becomes 0b00001110
 	// So, bit 3 is 3, bit 2 is 2, bit 1 is 1
 	// This corresponds to the addresses PD1, PD2 and PD3
-		
-	// S0: PD1
-	// S1: PD2
-	// S2: PD3
-
+	
+	// Master track (8) runs on one multiplexer
 	if (track_index == 8)
 	{
 		switch(row_index)		
@@ -52,17 +49,9 @@ uint8_t HAL_GetTrackAddress(uint8_t track_index, uint8_t row_index)
 		}
 	}
 	
+	// This is the address where the multiplexers output to
 	uint8_t adc_address;
 	
-	// Track 1: Y3
-	// Track 2: Y0
-	// Track 3: Y1
-	// Track 4: Y2
-	// Track 5: Y4
-	// Track 6: Y6
-	// Track 7: Y7
-	// Track 8: Y5
-
 	switch(track_index)
 	{
 		case 0:
@@ -115,11 +104,12 @@ void HAL_InitKnobs(void)
 	// S0: PD1
 	// S1: PD2
 	// S2: PD3
-	// Configure PORT D bit 1-3 as an output
+	// Configure PORT D bit 1-3 as outputs
 	DDRD |= 0b1110;
 	
 	// Disable pull up, if any.
-	///PORTD = 0b00000000;
+	// TODO if this is not necessary anymore, remove it
+	//// PORTD = 0b00000000;
 
 	// Enable the ADC and set the prescaler (last 3 bits) to 16
 	ADCSRA = (1 << ADEN) | 0b100;
@@ -144,7 +134,7 @@ void HAL_InitKnobs(void)
 uint16_t HAL_ReadValue(uint8_t track_index, uint8_t row_index)
 {
 	// Set multiplexer chip select value
-	PORTD = HAL_GetTrackAddress(track_index, row_index);
+	PORTD = HAL_GetMultiplexSelectInput(track_index, row_index);
 	
 	// Read from correct multiplexer chip
 	ADMUX = HAL_GetMultiplexerAddress(track_index, row_index);

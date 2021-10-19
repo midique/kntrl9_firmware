@@ -9,11 +9,11 @@
 #ifndef HAL_H_
 #define HAL_H_
 
-#define MUX_ADDR_0 0b100011;
-#define MUX_ADDR_1 0b100100;
-#define MUX_ADDR_2 0b100101;
-#define MUX_ADDR_3 0b000000;
-#define MUX_ADDR_MASTER 0b000001;
+#define MUX_ADDR_0 0b100011; // ADC11
+#define MUX_ADDR_1 0b100100; // ADC12
+#define MUX_ADDR_2 0b100101; // ADC13
+#define MUX_ADDR_3 0b000000; // ADC0
+#define MUX_ADDR_MASTER 0b000001; // ADC1
 
 #define Y0 0b00000000
 #define Y1 0b00000001
@@ -32,9 +32,7 @@
 #include <avr/interrupt.h>
 #include <util/delay.h>
 
-uint8_t HAL_GetTrackADCAddress(uint8_t track_number);
-uint8_t HAL_GetTrackMuxAddress(uint8_t mux_number);
-uint8_t HAL_GetMasterADCAddress(uint8_t track_number);
 void HAL_Init(void);
+uint16_t HAL_ReadValue(uint8_t track_index, uint8_t row_index);
 
 #endif /* HAL_H_ */
