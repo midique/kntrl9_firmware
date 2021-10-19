@@ -158,9 +158,9 @@ int main(void)
 
 void RunNormally(kntrl9_t *ptrKntrl9)
 {
-	CheckFaderMovement(ptrKntrl9);
+	//CheckFaderMovement(ptrKntrl9);
 	CheckButtons(ptrKntrl9);
-	HandleMIDI(ptrKntrl9);
+	//HandleMIDI(ptrKntrl9);
 }
 
 void HandleButtonRelease(kntrl9_t *ptrKntrl9, button_t button)

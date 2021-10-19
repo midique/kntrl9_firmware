@@ -9,7 +9,7 @@
 
 uint8_t HAL_GetMultiplexerAddress(uint8_t track_index, uint8_t row_index)
 {
-	if(track_index == 8) return MUX_ADDR_MASTER;
+	if(track_index == 8) return MUX_ADDR_4;
 	
 	switch(row_index)
 	{
@@ -49,7 +49,7 @@ uint8_t HAL_GetMultiplexSelectInput(uint8_t track_index, uint8_t row_index)
 		}
 	}
 	
-	// This is the address where the multiplexers output to
+	// The other multiplexer input selections depend on the track index (0-8)
 	uint8_t adc_address;
 	
 	switch(track_index)
@@ -83,6 +83,23 @@ uint8_t HAL_GetMultiplexSelectInput(uint8_t track_index, uint8_t row_index)
 	}
 	
 	return adc_address;
+}
+
+bool HAL_ReadButton(uint8_t address)
+{
+	return (PIND & (1 << address)) == 0;
+}
+
+void HAL_InitButtons(void)
+{
+	// Button left:		XCK1/PD5
+	// Button right:	ADC9/PD6
+	// Button shift:	ADC8/PD4
+	
+	// Set ports to input
+	DDRD &= ~(1 << PORTD4);
+	DDRD &= ~(1 << PORTD5);
+	DDRD &= ~(1 << PORTD6);
 }
 
 void HAL_InitKnobs(void)
@@ -174,4 +191,5 @@ void HAL_Init(void)
 	TIMSK0 = 1<<TOIE0;
 	
 	HAL_InitKnobs();
+	HAL_InitButtons();
 }

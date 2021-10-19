@@ -17,7 +17,6 @@
 		knob_settings_t *ptrSettings; /**< Pointer to the MIDI settings of this button */
 		int8_t midi_cc_identifier; /**< The attached MIDI CC identifier for the MIDI message fired when button is released (or -1 when no MIDI CC event). */
 		uint8_t midi_channel; /**< The attached MIDI CC channel, fired when button is released. */
-		char port; /**< The atmega hardware port (A,B,C,D,E,F). */
 		bool event_flag; /**< Flag to indicate some event happened and action should be taken. */
 		uint8_t type; /**< Type of button: RIGHT_BUTTON_INDEX, LEFT_BUTTON_INDEX, SHIFT_BUTTON_INDEX. */
 	} button_t;

@@ -1,3 +1,7 @@
+There are three different programmers that I use:
+- The Atmel ICE (-catmelice_isp -Pusb)
+- USBasp (-cusbasp -Pusb) https://www.fischl.de/usbasp/
+- An arduino with the Arduino as ISP bootloader (-carduino -PCOM?)
 
 
 OutputDirectory: "C:\Users\Koen\iCloudDrive\Documents\Midique\Code\CLASS_MIDI1\CLASS_MIDI1\Release"
@@ -20,3 +24,4 @@ avrdude: safemode: Fuses OK (E:CB, H:D0, L:FF)
 
 Read fuses using ICE
 "C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -catmelice_isp -Pusb -U efuse:r:-:i -U lfuse:r:-:i -U hfuse:r:-:iRead entire Flash and write to file"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -catmelice_isp -Pusb -U flash:r:theworkingflash.hex:r -b19200
+

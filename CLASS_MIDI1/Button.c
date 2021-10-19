@@ -6,24 +6,20 @@
  */ 
 
 #include "Button.h"
+#include "HAL/HAL.h"
 #include <util/delay.h>
 
 void Button_Init(button_t* ptrButtons)
 {
-	DDRB |= 1 << PORTB5;
-	DDRB |= 1 << PORTB6;
-	
-	ptrButtons[0].address = PINB6;
-	ptrButtons[0].port = 'B';
+	// Hardware is already set up in the HAL_Init()
+	ptrButtons[0].address = BUTTON_PIN_L;
 	ptrButtons[0].type = LEFT_BUTTON_INDEX;
 	
-	ptrButtons[1].address = PINB5;
-	ptrButtons[1].port = 'B';
+	ptrButtons[1].address = BUTTON_PIN_R;
 	ptrButtons[1].type = RIGHT_BUTTON_INDEX;
 
-	ptrButtons[2].address = PIND4;
+	ptrButtons[2].address = BUTTON_PIN_S;
 	ptrButtons[2].ptrSettings = NULL;
-	ptrButtons[2].port = 'D';
 	ptrButtons[2].type = SHIFT_BUTTON_INDEX;
 	
 	// Setup the ports as input
@@ -32,18 +28,7 @@ void Button_Init(button_t* ptrButtons)
 		// Set some default values
 		ptrButtons[i].count = 0;
 		ptrButtons[i].event_flag = false;
-
-		// Set the buttons as input
-		switch(ptrButtons[i].port)
-		{
-			case 'D':
-				DDRD &= ~(1 << ptrButtons[i].address);
-				break;
-			default:
-				DDRB &= ~(1 << ptrButtons[i].address);
-				break;
-		}
-			
+		
 		ptrButtons[i].current_state = Button_Read(ptrButtons[i]);
 		ptrButtons[i].last_state = ptrButtons[i].current_state == BUTTON_STATE_PRESSED ? BUTTON_STATE_RELEASED : BUTTON_STATE_PRESSED;
 	}
@@ -58,7 +43,7 @@ void Button_Apply_Settings(kntrl9_t *ptrKntrl9)
 		}
 	*/
 	
-	// TODO The idea was to use a pointer to settings. That somehow doesn't work. See if that can be fixed and remove this.
+	// TODO The idea was to use a pointer to settings (see above). That somehow doesn't work. See if that can be fixed and remove this.
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{
 		ptrKntrl9->buttons[button_index].midi_channel = ptrKntrl9->mode_settings.button_settings[button_index].cc_channel;
@@ -75,13 +60,7 @@ bool Button_All_Buttons_Down(button_t* ptrButtons)
 
 uint8_t Button_Read(button_t button)
 {
-	switch(button.port)
-	{
-		case 'D':
-			return (PIND & (1 << button.address)) == 0 ? BUTTON_STATE_PRESSED : BUTTON_STATE_RELEASED;
-		default:
-			return (PINB & (1 << button.address)) == 0 ? BUTTON_STATE_PRESSED : BUTTON_STATE_RELEASED;
-	}
+	return HAL_ReadButton(button.address);
 }
 
 static inline void Button_Update_State(button_t* button)
