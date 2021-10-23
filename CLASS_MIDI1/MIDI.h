@@ -46,6 +46,7 @@ void EVENT_USB_Device_ControlRequest(void);
 
 void HandleSysex(kntrl9_t *ptrKntrl9);
 void HandleMIDI(kntrl9_t *ptrKntrl9);
+void HandleCC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3);
 
 void SendFullByteInTwoCCMessages(uint8_t channel, uint8_t identifier, uint8_t theByte);
 

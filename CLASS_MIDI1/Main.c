@@ -61,6 +61,8 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	},
 };
 
+
+
 uint8_t PREFIX_TEMPLATE_SYSEX[9] = {240, 14, 11, 11, 4, 17, 119, 8, 0xF7};
 uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
 uint8_t SYSEX_IDENTITY_RESPONSE[10] = {240, 126, 0, 6, 2, 0xE, 0xB, 0xB, 0x4, 247};
@@ -160,7 +162,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 {
 	CheckFaderMovement(ptrKntrl9);
 	CheckButtons(ptrKntrl9);
-	//HandleMIDI(ptrKntrl9);
+	HandleMIDI(ptrKntrl9);
 }
 
 void HandleButtonRelease(kntrl9_t *ptrKntrl9, button_t button)

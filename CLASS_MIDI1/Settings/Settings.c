@@ -18,7 +18,7 @@ void Settings_Init()
 		// There are no settings in EEPROM (Or we always want to update EEPROM for some reason). New settings will be created.
 		
 		// TODO Enable some synchronous blinking
-		LedManager_Blink(128, 0, 128, 1, 50);
+		LedManager_Blink(64, 0, 64, 1, 50);
 		
 		settings_t settings = {
 			.global_settings = {
@@ -33,9 +33,9 @@ void Settings_Init()
 			
 			for(uint8_t t = 0; t < NUM_TRACKS; t++)
 			{
-				for(uint8_t k = 0; k < NUM_ROWS; k++)
+				for(uint8_t r = 0; r < NUM_ROWS; r++)
 				{
-					uint8_t knob_index = t * NUM_ROWS + k;
+					uint8_t knob_index = t * NUM_ROWS + r;
 					
 					// Set the knob message type bit to CC
 					Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
@@ -71,7 +71,7 @@ void Settings_Init()
 		// BAM!! Save the whole shebang into the EEPROM
 		eeprom_update_block((const void *)&settings, (void *)&eevars.settings, sizeof(eevars));
 
-		LedManager_Blink(128, 0, 0, 5, 200);
+		LedManager_Blink(64, 0, 0, 2, 50);
 		// TODO Disable asynchronous blinking
 	}
 }
@@ -99,14 +99,14 @@ mode_settings_t Settings_GetAbletonModeSettings()
 			
 	for(uint8_t c = 0; c < NUM_TRACKS; c++)
 	{
-		for(uint8_t k = 0; k < 3; k++)
+		for(uint8_t k = 0; k < NUM_ROWS; k++)
 		{
-			uint8_t knob_index = c * 3 + k;
+			uint8_t knob_index = c * NUM_ROWS + k;
 					
 			// Set the knob message type bit to CC
 			Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
-			mode_settings.knob_settings[knob_index].cc_channel = LIVE_CHANNEL;
+			mode_settings.knob_settings[knob_index].cc_channel = LIVE_MIDI_CHANNEL;
 			mode_settings.knob_settings[knob_index].cc_id = knob_index;
 		}
 	}
@@ -122,7 +122,7 @@ mode_settings_t Settings_GetAbletonModeSettings()
 		}
 		else
 		{
-			mode_settings.button_settings[button_index].cc_channel = LIVE_CHANNEL;
+			mode_settings.button_settings[button_index].cc_channel = LIVE_MIDI_CHANNEL;
 			mode_settings.button_settings[button_index].cc_id = 69 + button_index;
 			mode_settings.button_settings[button_index].val1 = 0;
 			mode_settings.button_settings[button_index].val2 = 127;

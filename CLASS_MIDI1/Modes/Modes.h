@@ -30,6 +30,7 @@ extern void (*_mode_handle_knob)(knob_t *, uint16_t);
 extern void (*_mode_handle_button_press)(button_t);
 extern void (*_mode_handle_button_release)(button_t);
 extern void (*_mode_handle_sysex)(kntrl9_t *, uint8_t*);
+extern void (*_mode_handle_cc)(kntrl9_t *, uint8_t, uint8_t, uint8_t, uint8_t);
 
 void Mode_Init(kntrl9_t *ptrKntrl9);
 void Handle_Sysex(uint8_t *ptrBuffer);
@@ -38,5 +39,6 @@ void Mode_Handle_Button_Press(kntrl9_t *ptrKntrl9, button_t button);
 void Mode_Handle_Button_Release(kntrl9_t *ptrKntrl9, button_t button);
 void Mode_Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer);
 void Mode_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction);
+void Mode_Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3);
 
 #endif /* MODES_H_ */

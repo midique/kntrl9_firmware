@@ -49,6 +49,9 @@
 #define MUX_ADDR_MASTER 0b00000001 // ADC1/PF1
 #define MUX5_ADDR_MASTER 0
 
+#define FADERS_INDEX 3
+#define MASTER_INDEX 4
+
 // The values that are sent to the multiplexers over the PORTD data register (PD0-PD2/S0-S2) to select the multiplexer input
 #define Y0 0b000
 #define Y1 0b001

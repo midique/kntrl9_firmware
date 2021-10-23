@@ -27,20 +27,6 @@
 struct cRGB led[NUM_LEDS];
 struct cRGB led_raw[NUM_LEDS];
 
-extern color_ratio_t color_ratio;
-extern color_ratio_t default_color_ratio;
-extern color_ratio_t color_ratio_eeprom;
-
-//typedef struct {
-	//led_task_t *next_task;
-	//uint8_t led_task_type;
-	//uint8_t priority;
-	//uint8_t duration;
-	//cRGB colors[NUM_LEDS];
-	//} led_task_t;
-	//
-//extern led_task main_led_task;
-
 extern bool blink_enabled;
 uint16_t blink_delay;
 uint16_t blink_timer_counter;
@@ -60,7 +46,6 @@ void Leds_PlayIntro();
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
 void LedManager_ResetAll(uint8_t channel);
 void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, uint16_t delay);
-//void UpdateColorRatio(color_ratio_t color_ratio);
 
 void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
 void Leds_Blink_Stop();

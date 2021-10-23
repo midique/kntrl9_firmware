@@ -45,6 +45,11 @@ void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 	// TODO, unless this is the first time it receives an Ableton begin sysex message!
 }
 
+void mode_manual_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
+{
+	
+}
+
 void mode_manual_init(kntrl9_t *ptrKntrl9)
 {
 	LedManager_ResetAll(0);

@@ -14,7 +14,7 @@ knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t inpu
 	
 	switch(multiplexer_index)
 	{
-		case 3:
+		case MASTER_INDEX:
 			track_index = 8; // Master
 			switch(input_index)
 			{
@@ -98,7 +98,7 @@ void HAL_SetMultiplexer(uint8_t multiplexer_index)
 			ADMUX = MUX_ADDR_FADERS;
 			ADCSRB = (ADCSRB & ~(1 << MUX5) | (MUX5_ADDR_FADERS << MUX5));
 			break;
-		case 4:
+		case MASTER_INDEX:
 			// Master
 			ADMUX = MUX_ADDR_MASTER;
 			ADCSRB = (ADCSRB & ~(1 << MUX5) | (MUX_ADDR_MASTER << MUX5));
@@ -178,7 +178,7 @@ uint8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index
 {
 	switch(multiplexer_index)
 	{
-		case 3:
+		case MASTER_INDEX:
 			switch(select_index)
 			{
 				case 0: return Y3;
@@ -284,13 +284,13 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 		for (uint8_t si = 0; si < 8; si++)
 		{
 			// TEMP I only have one fader
-			//if (mi == 3 && si >= 1) break;
+			if (mi == FADERS_INDEX && si >= 1) break;
 			
 			// TEMP Master does not have a fader yet
-			if (mi == 4 && si >= 3) break;
+			if (mi == MASTER_INDEX && si >= 3) break;
 			
 			// Master only has 4 inputs
-			if (mi == 4 && si == 4) break;
+			if (mi == MASTER_INDEX && si == 4) break;
 			
 			HAL_SetMultiplexSelect(HAL_GetMultiplexerSelect(mi, si));
 			

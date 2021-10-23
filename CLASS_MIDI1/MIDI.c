@@ -82,7 +82,7 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 
 /* Handles received MIDI messages */
 void HandleMIDI(kntrl9_t *ptrKntrl9)
-{
+{			
 	MIDI_EventPacket_t Event;
 
 	// If a MIDI packet	is received
@@ -92,6 +92,10 @@ void HandleMIDI(kntrl9_t *ptrKntrl9)
 		// We'll also shift it 4 bits to the right because it then matches the macros.
 		switch ((Event.Event & 0x0F) << 4)
 		{
+			case MIDI_COMMAND_CONTROL_CHANGE:
+				HandleCC(ptrKntrl9, Event.Event, Event.Data1, Event.Data2, Event.Data3);
+				break;
+			
 			case MIDI_COMMAND_SYSEX_START_3BYTE:
 				sysex_buffer[sysex_message_length] = Event.Data1;
 				sysex_buffer[sysex_message_length + 1] = Event.Data2;
@@ -135,6 +139,12 @@ void HandleSysex(kntrl9_t *ptrKntrl9)
 {
 	// Handle the sysex in the mode
 	Mode_Handle_Sysex(ptrKntrl9, sysex_buffer);
+}
+
+void HandleCC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
+{
+	// Handle the sysex in the mode
+	Mode_Handle_CC(ptrKntrl9, ev, data1, data2, data3);
 }
 
 bool SendIdentityResponse()
