@@ -1,1 +1,0 @@
-KNTRL9.d KNTRL9.o: .././KNTRL9.c

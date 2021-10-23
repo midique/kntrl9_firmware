@@ -69,7 +69,6 @@ C_SRCS +=  \
 ../Descriptors.c \
 ../functions.c \
 ../Knobs.c \
-../KNTRL9.c \
 ../LedManager.c \
 ../MIDI.c \
 ../Modes/Modes.c \
@@ -129,7 +128,6 @@ Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
-KNTRL9.o \
 LedManager.o \
 MIDI.o \
 Modes/Modes.o \
@@ -182,7 +180,6 @@ Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
-KNTRL9.o \
 LedManager.o \
 MIDI.o \
 Modes/Modes.o \
@@ -235,7 +232,6 @@ Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
-KNTRL9.d \
 LedManager.d \
 MIDI.d \
 Modes/Modes.d \
@@ -288,7 +284,6 @@ Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
-KNTRL9.d \
 LedManager.d \
 MIDI.d \
 Modes/Modes.d \
@@ -402,13 +397,6 @@ Settings/Settings_EEPROM.o: ../Settings/Settings_EEPROM.c
 	
 
 ./Knobs.o: .././Knobs.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -O1 -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-./KNTRL9.o: .././KNTRL9.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -O1 -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

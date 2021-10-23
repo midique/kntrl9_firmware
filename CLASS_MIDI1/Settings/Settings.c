@@ -31,11 +31,11 @@ void Settings_Init()
 		{
 			mode_settings_t mode_settings;
 			
-			for(uint8_t c = 0; c < NUM_TRACKS; c++)
+			for(uint8_t t = 0; t < NUM_TRACKS; t++)
 			{
-				for(uint8_t k = 0; k < 3; k++)
+				for(uint8_t k = 0; k < NUM_ROWS; k++)
 				{
-					uint8_t knob_index = c * 3 + k;
+					uint8_t knob_index = t * NUM_ROWS + k;
 					
 					// Set the knob message type bit to CC
 					Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);

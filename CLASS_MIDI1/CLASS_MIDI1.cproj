@@ -257,8 +257,7 @@
         </avrgcc.assembler.general.IncludePaths>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>
-    </PostBuildEvent>
+    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -cusbasp -Pusb -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
@@ -318,7 +317,8 @@
         <avrgcc.assembler.debugging.DebugLevel>Default (-Wa,-g)</avrgcc.assembler.debugging.DebugLevel>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -v -patmega32u4 -cusbasp -Pusb -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="HAL" />
@@ -395,9 +395,6 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Knobs.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="KNTRL9.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="KNTRL9.h">

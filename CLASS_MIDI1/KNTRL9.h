@@ -4,7 +4,6 @@
 	#define HISTORY_SIZE 10
 
 	#include "Settings/Settings.h"
-	#include "HAL/KNTRL9MK2.h"
 
 	// TODO put button_t, knob_t and track_t in corresponding header files, without causing circular references.
 
@@ -19,6 +18,7 @@
 		uint8_t midi_channel; /**< The attached MIDI CC channel, fired when button is released. */
 		bool event_flag; /**< Flag to indicate some event happened and action should be taken. */
 		uint8_t type; /**< Type of button: RIGHT_BUTTON_INDEX, LEFT_BUTTON_INDEX, SHIFT_BUTTON_INDEX. */
+		uint16_t last_sent_value; /**< The last value that was sent over MIDI. */
 	} button_t;
 
 	typedef struct
@@ -31,6 +31,9 @@
 		uint16_t previous_value_average;
 	
 		bool has_changed;
+		
+		// The last sent value
+		uint16_t last_sent_value;
 	
 		// The MIDI channel number (0-15 = 1-16)
 		uint8_t midi_channel_number;
@@ -46,7 +49,7 @@
 		// The number of the track (0-NUM_TRACKS-1)
 		uint8_t track_number;
 		// The knobs on this track
-		knob_t knobs[4];
+		knob_t knobs[NUM_ROWS];
 	} track_t;
 
 	typedef struct

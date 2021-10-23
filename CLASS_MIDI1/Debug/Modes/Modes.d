@@ -36,8 +36,8 @@ Modes/Modes.d Modes/Modes.o: ../Modes/Modes.c ../Modes/Modes.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include-fixed\limits.h \
  ../src/LUFA/LUFA/Platform/../Common/Endianness.h ../Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- ../Modes/../KNTRL9.h ../Modes/../HAL/KNTRL9MK2.h ../Modes/../Button.h \
- ../Modes/../Knobs.h ../Modes/../Button.h ../Modes/../Settings/Settings.h \
+ ../Modes/../KNTRL9.h ../Modes/../Button.h ../Modes/../Knobs.h \
+ ../Modes/../Button.h ../Modes/../Settings/Settings.h \
  ../Modes/Mode_Ableton.h ../Modes/../MIDI.h ../Modes/../Descriptors.h \
  ../src/LUFA/LUFA/Drivers/USB/USB.h \
  ../src/LUFA/LUFA/Drivers/USB/../../Common/Common.h \
@@ -211,8 +211,6 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
 
 ../Modes/../KNTRL9.h:
-
-../Modes/../HAL/KNTRL9MK2.h:
 
 ../Modes/../Button.h:
 

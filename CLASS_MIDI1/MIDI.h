@@ -34,8 +34,8 @@ extern USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface;
 
 void MIDI_Init();
 
-void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val);
-void SendCC(uint8_t channel, uint8_t control_number, uint16_t val);
+uint16_t Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value);
+uint16_t SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value);
 
 uint8_t SendSysex(uint8_t channel, uint8_t *sysex, uint8_t length);
 

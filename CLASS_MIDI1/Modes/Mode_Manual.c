@@ -13,10 +13,10 @@ void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 	switch(ptrKnob->midi_message_type)
 	{
 		case MIDI_MESSAGE_TYPE_CC:
-			SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val);
+			ptrKnob->last_sent_value = SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 			break;
 		case MIDI_MESSAGE_TYPE_CC_14_BIT:
-			Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val);
+			ptrKnob->last_sent_value = Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 			break;
 	}
 }
@@ -26,7 +26,7 @@ void mode_manual_handle_button_release(button_t button)
 	if(button.midi_cc_identifier >= 0)
 	{
 		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val1);
-		SendCC(button.midi_channel, button.midi_cc_identifier, 0);
+		button.last_sent_value = SendCC(button.midi_channel, button.midi_cc_identifier, 0, button.last_sent_value);
 	}
 }
 
@@ -35,7 +35,7 @@ void mode_manual_handle_button_press(button_t button)
 	if(button.midi_cc_identifier >= 0)
 	{
 		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
-		SendCC(button.midi_channel, button.midi_cc_identifier, 127);
+		button.last_sent_value = SendCC(button.midi_channel, button.midi_cc_identifier, 127, button.last_sent_value);
 	}
 }
 

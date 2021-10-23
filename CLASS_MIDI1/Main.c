@@ -64,7 +64,7 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 uint8_t PREFIX_TEMPLATE_SYSEX[9] = {240, 14, 11, 11, 4, 17, 119, 8, 0xF7};
 uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
 uint8_t SYSEX_IDENTITY_RESPONSE[10] = {240, 126, 0, 6, 2, 0xE, 0xB, 0xB, 0x4, 247};
-
+	
 uint8_t sysex_message_length = 0;
 
 uint8_t enabled_modes = MODE_MANUAL | MODE_TEST;
@@ -158,7 +158,7 @@ int main(void)
 
 void RunNormally(kntrl9_t *ptrKntrl9)
 {
-	//CheckFaderMovement(ptrKntrl9);
+	CheckFaderMovement(ptrKntrl9);
 	CheckButtons(ptrKntrl9);
 	//HandleMIDI(ptrKntrl9);
 }
@@ -235,29 +235,23 @@ void LogMessage(char* string)
 	}
 }
 
-/** Checks for changes in the position of the board joystick, sending MIDI events to the host upon each change. */
 void CheckFaderMovement(kntrl9_t *ptrKntrl9)
 {
-	for (uint8_t track_index = 0; track_index < NUM_TRACKS; track_index++)
-	{
-		HandleKnob(&(ptrKntrl9->tracks[track_index].knobs[0]), 0, track_index);
-		HandleKnob(&(ptrKntrl9->tracks[track_index].knobs[1]), 1, track_index);
-		HandleKnob(&(ptrKntrl9->tracks[track_index].knobs[2]), 2, track_index);
-	}
+	HAL_ReadValues(ptrKntrl9, Handle_Knob_Value);
 }
 
-void HandleKnob(knob_t *ptrKnob, uint8_t row_index, uint8_t track_index)
+void Handle_Knob_Value(knob_t *ptrKnob, uint16_t value)
 {
-	// Read the value at the analog input with a max of MAX_CC_VALUE (since we have a 10 bit ADC)
-	uint16_t val = GetKnobValue(ptrKnob, row_index, track_index, 1024);
-	
+	uint16_t averagedValue = UpdateKnobValue(ptrKnob, value, 1024);
+
 	if(ptrKnob->has_changed)
 	{
-		Mode_Handle_Knob(ptrKnob, val);
+		Mode_Handle_Knob(ptrKnob, value);
 
 		ptrKnob->has_changed = false;
 	}
 }
+
 /** Event handler for the library USB Connection event. */
 void EVENT_USB_Device_Connect(void)
 {

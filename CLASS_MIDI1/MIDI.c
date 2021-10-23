@@ -31,10 +31,12 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 
 /* Sends a 14 bit MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits), or to be more
 precise, 2 x 7 bits values */
-void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
+uint16_t Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	val = val * 16;
 	val = val > MAX_CC_VALUE ? MAX_CC_VALUE : val;
+	
+	if (val == last_sent_value) return val;
 	
 	// Send 7 most significant bits
 	_SendCCMessage(channel, control_number, (uint8_t)((val & 0b0011111110000000) >> 7));
@@ -42,16 +44,23 @@ void Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val)
 	_SendCCMessage(channel, control_number + 0x20, (uint8_t)(val & 0b0000000001111111));
 	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	
+	return val;
 }
 
 /* Sends a MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-127 (7 bits) */
-void SendCC(uint8_t channel, uint8_t control_number, uint16_t val)
+uint16_t SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	val = val / 8;
+	val = val > 127 ? 127 : val;
 	
-	_SendCCMessage(channel, control_number, val > 127 ? 127 : val);
+	if (val == last_sent_value) return val;
+	
+	_SendCCMessage(channel, control_number, val);
 	
 	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	
+	return val;
 }
 
 /**

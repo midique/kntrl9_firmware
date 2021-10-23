@@ -20,8 +20,6 @@ functions.c
 
 Knobs.c
 
-KNTRL9.c
-
 LedManager.c
 
 MIDI.c

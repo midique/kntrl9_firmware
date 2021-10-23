@@ -26,8 +26,8 @@
 
 void Knobs_Init(void);
 uint16_t knob_read();
-void setKnobAddress(knob_t *knob, uint8_t channel_number, uint8_t control_number);
-uint16_t GetKnobValue(knob_t *knob, uint8_t row_index, uint8_t track_index, uint16_t max);
+void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number);
+uint16_t UpdateKnobValue(knob_t *knob, uint16_t value, uint16_t max);
 uint16_t GetLinearValue(uint16_t logaritmic_value, uint16_t max);
 
 #endif /* KNOBS_H_ */

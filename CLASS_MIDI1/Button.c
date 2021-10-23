@@ -12,13 +12,17 @@
 void Button_Init(button_t* ptrButtons)
 {
 	// Hardware is already set up in the HAL_Init()
-	ptrButtons[0].address = BUTTON_PIN_L;
+	//ptrButtons[0].address = BUTTON_PIN_L;
+	ptrButtons[0].address = PIND5;
+	
 	ptrButtons[0].type = LEFT_BUTTON_INDEX;
 	
-	ptrButtons[1].address = BUTTON_PIN_R;
+	//ptrButtons[1].address = BUTTON_PIN_R;
+	ptrButtons[1].address = PIND6;
 	ptrButtons[1].type = RIGHT_BUTTON_INDEX;
 
-	ptrButtons[2].address = BUTTON_PIN_S;
+	//ptrButtons[2].address = BUTTON_PIN_S;
+	ptrButtons[2].address = PIND4;
 	ptrButtons[2].ptrSettings = NULL;
 	ptrButtons[2].type = SHIFT_BUTTON_INDEX;
 	

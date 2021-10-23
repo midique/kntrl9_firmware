@@ -66,7 +66,7 @@ void Mode_Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			// Update knob address
 			//  SYSEX  VIRTCABLE COMMAND  COLUMN   ROW   ADDRESS
 			// <0xF0 | virtcable> <0x10 | column> <row> <address>
-			setKnobAddress(&ptrKntrl9->tracks[ptrBuffer[2]-1].knobs[ptrBuffer[1]-1], ptrBuffer[3], ptrBuffer[4]);
+			Knob_Set_Address(&ptrKntrl9->tracks[ptrBuffer[2]-1].knobs[ptrBuffer[1]-1], ptrBuffer[3], ptrBuffer[4]);
 			break;
 		case 0x20:
 			// Set channel color

@@ -44,6 +44,7 @@
 		#include <stdbool.h>
 		#include <string.h>
 
+		#include "KNTRL9.h"
 		#include "MIDI.h"
 		#include "Descriptors.h"
 		#include "Knobs.h"
@@ -54,7 +55,7 @@
 		#include "functions.h"
 		#include "LedManager.h"
 		#include "Modes/Modes.h"
-		#include "KNTRL9.h"
+		#include "HAL/HAL.h"
 
 		#include <LUFA/Drivers/Board/LEDs.h>
 		#include <LUFA/Drivers/Board/Joystick.h>
@@ -70,6 +71,8 @@
 			DEBUG_LED_ABLETON_ID_REQUEST_RECEIVED = 4,
 			DEBUG_LED_ABLETON_ID_REQUEST_SENT = 5,
 		};
+		
+		void Handle_Knob_Value(knob_t *ptrKnob, uint16_t value);
 		
 		/* Function Prototypes: */
 		void CheckFaderMovement(kntrl9_t *ptrKntrl9);

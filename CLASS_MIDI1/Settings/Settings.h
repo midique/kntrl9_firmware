@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 0x0010
+#define PROGD_FLAG 0x0011
 /* Or YOLO and set this to true to update the EEPROM at EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
@@ -22,9 +22,11 @@
 /* The MIDI CC channel that is reserved for Ableton use only */
 #define LIVE_CHANNEL 8
 /* The number of rows (including knobs and faders) */
-#define NUM_ROWS 3
+#define NUM_ROWS 4
 /* LED SETTINGS */
 #define NUM_LEDS 9
+/* The number of knobs. */
+#define NUM_KNOBS NUM_TRACKS * NUM_ROWS
 
 #define NUM_BUTTONS 3
 

@@ -125,9 +125,9 @@ Modes/Mode_Ableton.d Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c \
  ../Modes/../Modes/../LedManager.h \
  ../Modes/../Modes/../Settings/Settings.h ../Modes/../Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- ../Modes/../Modes/../KNTRL9.h ../Modes/../Modes/../HAL/KNTRL9MK2.h \
- ../Modes/../Modes/../Button.h ../Modes/../Modes/../Knobs.h \
- ../Modes/../Modes/../Button.h ../Modes/../Modes/../Settings/Settings.h \
+ ../Modes/../Modes/../KNTRL9.h ../Modes/../Modes/../Button.h \
+ ../Modes/../Modes/../Knobs.h ../Modes/../Modes/../Button.h \
+ ../Modes/../Modes/../Settings/Settings.h \
  ../Modes/../Modes/Mode_Ableton.h ../Modes/../Modes/Mode_Manual.h \
  ../Modes/../Modes/../MIDI.h ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
@@ -398,8 +398,6 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
 
 ../Modes/../Modes/../KNTRL9.h:
-
-../Modes/../Modes/../HAL/KNTRL9MK2.h:
 
 ../Modes/../Modes/../Button.h:
 

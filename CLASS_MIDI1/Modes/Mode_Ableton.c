@@ -10,15 +10,14 @@
 void mode_ableton_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
 	// 14 bits expects a value between 0-1024.
-	Send14BitsCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val);
+	ptrKnob->last_sent_value = Send14BitsCC(LIVE_CHANNEL, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 }
 
 void mode_ableton_handle_button_release(button_t button)
 {
 	if(button.midi_cc_identifier >= 0)
 	{
-		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
-		SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 0);
+		button.last_sent_value = SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 0, button.last_sent_value);
 	}
 }
 
@@ -27,7 +26,7 @@ void mode_ableton_handle_button_press(button_t button)
 	if(button.midi_cc_identifier >= 0)
 	{
 		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
-		SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 127);
+		button.last_sent_value = SendCC(LIVE_CHANNEL, button.midi_cc_identifier, 127, button.last_sent_value);
 	}
 }
 
