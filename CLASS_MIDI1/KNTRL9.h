@@ -58,9 +58,9 @@
 		button_t buttons[NUM_BUTTONS];
 		global_settings_t global_settings;
 		mode_settings_t mode_settings;
-		uint8_t active_mode_index; //< The currently active mode index
-		uint8_t selected_mode_index; //< The selected mode index (user selected, not active yet)
-		bool selecting_mode; //< A boolean indicating whether the controller is currently in the process of selecting a mode
+		uint8_t selected_mode; //< The selected mode index (user selected, not active yet)
+		uint8_t mode; //< The currently active mode index
+		int8_t template_index; //< The selected template for manual mode
 		uint8_t state;
 	} kntrl9_t;
 

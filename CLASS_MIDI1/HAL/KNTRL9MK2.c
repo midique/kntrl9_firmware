@@ -318,7 +318,7 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 }
 
 /** Configures the board hardware and chip peripherals. */
-void HAL_Init(void)
+void HAL_Init()
 {
 	/* Disable watchdog if enabled by bootloader/fuses */
 	MCUSR &= ~(1 << WDRF);

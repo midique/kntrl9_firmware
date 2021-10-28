@@ -21,6 +21,7 @@ void Track_Init(kntrl9_t *ptrKntrl9)
 
 void Track_Apply_Settings(kntrl9_t *ptrKntrl9)
 {
+
 	for(uint8_t track_index = 0; track_index < NUM_TRACKS; track_index++)
 	{
 		ptrKntrl9->tracks[track_index].track_number = track_index;

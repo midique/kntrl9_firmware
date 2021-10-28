@@ -6,7 +6,7 @@
  */ 
 
 #include "Button.h"
-#include "HAL/HAL.h"
+#include "HAL/KNTRL9MK2.h"
 #include <util/delay.h>
 
 void Button_Init(button_t* ptrButtons)
@@ -40,13 +40,6 @@ void Button_Init(button_t* ptrButtons)
 
 void Button_Apply_Settings(kntrl9_t *ptrKntrl9)
 {
-	/*
-		for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
-		{
-			//ptrKntrl9->buttons[button_index].ptrSettings = &(ptrKntrl9->mode_settings.button_settings[button_index]);
-		}
-	*/
-	
 	// TODO The idea was to use a pointer to settings (see above). That somehow doesn't work. See if that can be fixed and remove this.
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{

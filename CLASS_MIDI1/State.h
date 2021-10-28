@@ -14,6 +14,7 @@
 
 #define STATE_NORMAL 0
 #define STATE_BOOTING 1
+#define STATE_IDENTIFYING 2
 
 void State_Init();
 

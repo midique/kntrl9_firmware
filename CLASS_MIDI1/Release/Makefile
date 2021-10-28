@@ -36,6 +36,7 @@ SUBDIRS :=  \
 ../HAL \
 ../Modes \
 ../binaries \
+../bootloaders \
 ../Settings \
 ../src/ \
 ../src/config/ \
@@ -63,6 +64,9 @@ C_SRCS +=  \
 ../Button.c \
 ../HAL/KNTRL9MK2.c \
 ../Main.c \
+../Modes/Mode_Ableton_Identifying.c \
+../Modes/Mode_ModeSelection.c \
+../Settings/Flash.c \
 ../Settings/Settings.c \
 ../Settings/Settings_EEPROM.c \
 ../Track.c \
@@ -71,7 +75,6 @@ C_SRCS +=  \
 ../Knobs.c \
 ../LedManager.c \
 ../MIDI.c \
-../Modes/Modes.c \
 ../Modes/Mode_Ableton.c \
 ../Modes/Mode_Manual.c \
 ../src/Light_WS2812/light_ws2812.c \
@@ -122,6 +125,9 @@ OBJS +=  \
 Button.o \
 HAL/KNTRL9MK2.o \
 Main.o \
+Modes/Mode_Ableton_Identifying.o \
+Modes/Mode_ModeSelection.o \
+Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
 Track.o \
@@ -130,7 +136,6 @@ functions.o \
 Knobs.o \
 LedManager.o \
 MIDI.o \
-Modes/Modes.o \
 Modes/Mode_Ableton.o \
 Modes/Mode_Manual.o \
 src/Light_WS2812/light_ws2812.o \
@@ -174,6 +179,9 @@ OBJS_AS_ARGS +=  \
 Button.o \
 HAL/KNTRL9MK2.o \
 Main.o \
+Modes/Mode_Ableton_Identifying.o \
+Modes/Mode_ModeSelection.o \
+Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
 Track.o \
@@ -182,7 +190,6 @@ functions.o \
 Knobs.o \
 LedManager.o \
 MIDI.o \
-Modes/Modes.o \
 Modes/Mode_Ableton.o \
 Modes/Mode_Manual.o \
 src/Light_WS2812/light_ws2812.o \
@@ -226,6 +233,9 @@ C_DEPS +=  \
 Button.d \
 HAL/KNTRL9MK2.d \
 Main.d \
+Modes/Mode_Ableton_Identifying.d \
+Modes/Mode_ModeSelection.d \
+Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
 Track.d \
@@ -234,7 +244,6 @@ functions.d \
 Knobs.d \
 LedManager.d \
 MIDI.d \
-Modes/Modes.d \
 Modes/Mode_Ableton.d \
 Modes/Mode_Manual.d \
 src/Light_WS2812/light_ws2812.d \
@@ -278,6 +287,9 @@ C_DEPS_AS_ARGS +=  \
 Button.d \
 HAL/KNTRL9MK2.d \
 Main.d \
+Modes/Mode_Ableton_Identifying.d \
+Modes/Mode_ModeSelection.d \
+Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
 Track.d \
@@ -286,7 +298,6 @@ functions.d \
 Knobs.d \
 LedManager.d \
 MIDI.d \
-Modes/Modes.d \
 Modes/Mode_Ableton.d \
 Modes/Mode_Manual.d \
 src/Light_WS2812/light_ws2812.d \
@@ -361,6 +372,27 @@ HAL/KNTRL9MK2.o: ../HAL/KNTRL9MK2.c
 	@echo Finished building: $<
 	
 
+Modes/Mode_Ableton_Identifying.o: ../Modes/Mode_Ableton_Identifying.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Modes/Mode_ModeSelection.o: ../Modes/Mode_ModeSelection.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Settings/Flash.o: ../Settings/Flash.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
 Settings/Settings.o: ../Settings/Settings.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
@@ -411,13 +443,6 @@ Settings/Settings_EEPROM.o: ../Settings/Settings_EEPROM.c
 	
 
 ./MIDI.o: .././MIDI.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-Modes/Modes.o: ../Modes/Modes.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DNDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../src/Light_WS2812"  -Os -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -Wall -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

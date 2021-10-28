@@ -124,13 +124,18 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  .././Modes/../LedManager.h .././Modes/../Settings/Settings.h \
  .././Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Modes/../KNTRL9.h .././Modes/../Button.h .././Modes/../Knobs.h \
- .././Modes/../Button.h .././Modes/../Settings/Settings.h \
- .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
- ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
+ .././Modes/../KNTRL9.h .././Modes/../Button.h .././Modes/../Main.h \
+ .././Modes/../MIDI.h .././Modes/../Descriptors.h .././Modes/../Track.h \
+ .././Modes/../State.h .././Modes/../functions.h \
+ .././Modes/../Modes/Modes.h .././Modes/../HAL/KNTRL9MK2.h \
+ .././Modes/../HAL/../KNTRL9.h ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
- ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Track.h
+ ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Modes/../Knobs.h \
+ .././Modes/../Button.h .././Modes/../Settings/Settings.h \
+ .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
+ .././Modes/Mode_Ableton_Identifying.h .././Modes/Mode_ModeSelection.h \
+ .././Track.h
 
 .././MIDI.h:
 
@@ -396,6 +401,32 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Modes/../Button.h:
 
+.././Modes/../Main.h:
+
+.././Modes/../MIDI.h:
+
+.././Modes/../Descriptors.h:
+
+.././Modes/../Track.h:
+
+.././Modes/../State.h:
+
+.././Modes/../functions.h:
+
+.././Modes/../Modes/Modes.h:
+
+.././Modes/../HAL/KNTRL9MK2.h:
+
+.././Modes/../HAL/../KNTRL9.h:
+
+../src/LUFA/LUFA/Drivers/Board/LEDs.h:
+
+../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h:
+
+../src/LUFA/LUFA/Drivers/Board/Joystick.h:
+
+../src/LUFA/LUFA/Drivers/Board/Buttons.h:
+
 .././Modes/../Knobs.h:
 
 .././Modes/../Button.h:
@@ -408,12 +439,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Modes/Mode_Manual.h:
 
-../src/LUFA/LUFA/Drivers/Board/LEDs.h:
+.././Modes/Mode_Ableton_Identifying.h:
 
-../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h:
-
-../src/LUFA/LUFA/Drivers/Board/Joystick.h:
-
-../src/LUFA/LUFA/Drivers/Board/Buttons.h:
+.././Modes/Mode_ModeSelection.h:
 
 .././Track.h:

@@ -55,7 +55,7 @@
 		#include "functions.h"
 		#include "LedManager.h"
 		#include "Modes/Modes.h"
-		#include "HAL/HAL.h"
+		#include "HAL/KNTRL9MK2.h"
 
 		#include <LUFA/Drivers/Board/LEDs.h>
 		#include <LUFA/Drivers/Board/Joystick.h>
@@ -72,11 +72,9 @@
 			DEBUG_LED_ABLETON_ID_REQUEST_SENT = 5,
 		};
 		
-		void Handle_Knob_Value(knob_t *ptrKnob, uint16_t value);
-		
 		/* Function Prototypes: */
-		void CheckFaderMovement(kntrl9_t *ptrKntrl9);
-		void CheckButtons(kntrl9_t *ptrKntrl9);
+		void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
+		void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_t), void (*OnButtonRelease)(kntrl9_t *, button_t));
 		uint8_t GetAverageValue(uint8_t measurements);
 		void HandleKnob(knob_t *ptrKnob, uint8_t row_index, uint8_t track_index);
 
@@ -87,6 +85,9 @@
 
 		void RunNormally(kntrl9_t *kntrl9);
 		void LedBlink();
+		
+	
+		void StartDFUMode();
 		
 		/*
 		Initializes variables from EEPROM

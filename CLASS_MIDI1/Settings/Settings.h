@@ -15,8 +15,11 @@
 #define PROGD_FLAG 16
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
-/* The amount of modes (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
-#define NUM_MODES 5
+/* The amount of templates (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
+#define NUM_TEMPLATES 5
+/* The amount of user selectable modes */
+#define NUM_SELECTABLE_MODES 2
+
 /* The number of tracks. A track is a unit containing an LED, three knobs and a fader. */
 #define NUM_TRACKS 9
 /* The number of rows (including knobs and faders) */
@@ -31,12 +34,14 @@
 #define LIVE_MIDI_CHANNEL 8
 #define MIDI_VIRTUAL_CABLE 0
 
-#define MODE_ABLETON 1
-#define MODE_MANUAL 2
-#define MODE_TEST 8
-#define MODE_INITIAL 16
+#define MODE_MANUAL_INIT 1
+#define MODE_ABLETON_INIT 2
+#define MODE_SELECTION_INIT 4
+#define MODE_SELECTION 8
+#define MODE_IDENTIFYING_ABLETON 16
 
-#define ABLETON_MODE_INDEX 5
+#define MODE_MANUAL 32
+#define MODE_ABLETON 64
 
 #define MIDI_MESSAGE_TYPE_CC 0
 #define MIDI_MESSAGE_TYPE_CC_14_BIT 1
@@ -55,9 +60,9 @@ typedef struct {
 // TODO: Channel number can be cut in half when using nibbles
 typedef struct {
 	knob_settings_t knob_settings[NUM_TRACKS * NUM_ROWS];
-	knob_settings_t button_settings[NUM_BUTTONS - 1]; //< Settings for the two push buttons (except the shift button)
+	knob_settings_t button_settings[NUM_BUTTONS]; //< Settings for the two push buttons (except the shift button)
 	unsigned long knob_message_types; //< 32 bits to save 27 boolean modes (will be expanded later)
-	uint16_t led_color[NUM_LEDS]; //< A compressed RGB value (16 bit)
+	uint8_t led_color[NUM_LEDS]; //< Integer value indicating the color
 } mode_settings_t;
 
 typedef struct {
@@ -67,7 +72,7 @@ typedef struct {
 
 typedef struct {
 	global_settings_t global_settings;
-	mode_settings_t mode_settings[NUM_MODES];
+	mode_settings_t mode_settings[NUM_TEMPLATES];
 } settings_t;
 
 typedef struct {
@@ -91,5 +96,7 @@ bool Settings_GetBit(unsigned long source, uint8_t bit_index);
 void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value);
 
 bool Settings_EEPROM_is_programmed();
+
+void Settings_StartDFUMode();
 
 #endif /* SETTINGS_H_ */

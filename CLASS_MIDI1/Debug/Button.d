@@ -33,8 +33,9 @@ Button.d Button.o: .././Button.c .././Button.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\math.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\util\delay.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\util\delay_basic.h \
- ../src/LUFA/LUFA/Platform/../Common/Endianness.h .././HAL/HAL.h \
- .././HAL/KNTRL9MK2.h
+ ../src/LUFA/LUFA/Platform/../Common/Endianness.h .././HAL/KNTRL9MK2.h \
+ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
+ .././HAL/../KNTRL9.h
 
 .././Button.h:
 
@@ -112,6 +113,8 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 ../src/LUFA/LUFA/Platform/../Common/Endianness.h:
 
-.././HAL/HAL.h:
-
 .././HAL/KNTRL9MK2.h:
+
+c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
+
+.././HAL/../KNTRL9.h:

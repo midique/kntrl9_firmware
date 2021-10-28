@@ -74,7 +74,7 @@
 /**
  * Initializes the hardware layer. Sets up the ports etc.
  */
-void HAL_Init(void);
+void HAL_Init();
 
 /**
  * Reads all multiplexer values and calls the callback function with the read value

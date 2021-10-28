@@ -31,7 +31,7 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 
 /* Sends a 14 bit MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits), or to be more
 precise, 2 x 7 bits values */
-uint16_t Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
+uint16_t MIDI_Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	val = val * 16;
 	val = val > MAX_CC_VALUE ? MAX_CC_VALUE : val;
@@ -49,7 +49,7 @@ uint16_t Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uin
 }
 
 /* Sends a MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-127 (7 bits) */
-uint16_t SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
+uint16_t MIDI_SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	val = val / 8;
 	val = val > 127 ? 127 : val;
@@ -69,7 +69,7 @@ virtual_cable: The virtual cable to use (0-7)
 sysex: pointer to a sysex message array
 length: length of the sysex message array
 */
-uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
+uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 {
 	uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length, NULL);
 	
@@ -81,7 +81,7 @@ uint8_t SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 }
 
 /* Handles received MIDI messages */
-void HandleMIDI(kntrl9_t *ptrKntrl9)
+void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, uint8_t, uint8_t, uint8_t), void (*handleSysex)(kntrl9_t *, uint8_t *))
 {			
 	MIDI_EventPacket_t Event;
 
@@ -93,7 +93,7 @@ void HandleMIDI(kntrl9_t *ptrKntrl9)
 		switch ((Event.Event & 0x0F) << 4)
 		{
 			case MIDI_COMMAND_CONTROL_CHANGE:
-				HandleCC(ptrKntrl9, Event.Event, Event.Data1, Event.Data2, Event.Data3);
+				handleCC(ptrKntrl9, Event.Event, Event.Data1, Event.Data2, Event.Data3);
 				break;
 			
 			case MIDI_COMMAND_SYSEX_START_3BYTE:
@@ -109,7 +109,7 @@ void HandleMIDI(kntrl9_t *ptrKntrl9)
 				
 				sysex_message_length += 1;
 				
-				HandleSysex(ptrKntrl9);
+				handleSysex(ptrKntrl9, sysex_buffer);
 				break;
 			
 			case MIDI_COMMAND_SYSEX_END_2BYTE:
@@ -118,7 +118,7 @@ void HandleMIDI(kntrl9_t *ptrKntrl9)
 			
 				sysex_message_length += 2;
 			
-				HandleSysex(ptrKntrl9);
+				handleSysex(ptrKntrl9, sysex_buffer);
 				break;
 			
 			case MIDI_COMMAND_SYSEX_3BYTE:
@@ -129,25 +129,13 @@ void HandleMIDI(kntrl9_t *ptrKntrl9)
 			
 				sysex_message_length += 3;
 
-				HandleSysex(ptrKntrl9);
+				handleSysex(ptrKntrl9, sysex_buffer);
 				break;
 		}
 	}
 }
 
-void HandleSysex(kntrl9_t *ptrKntrl9)
+bool MIDI_SendIdentityResponse()
 {
-	// Handle the sysex in the mode
-	Mode_Handle_Sysex(ptrKntrl9, sysex_buffer);
-}
-
-void HandleCC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
-{
-	// Handle the sysex in the mode
-	Mode_Handle_CC(ptrKntrl9, ev, data1, data2, data3);
-}
-
-bool SendIdentityResponse()
-{
-	return SendSysex(0, SYSEX_IDENTITY_RESPONSE, 10) == ENDPOINT_RWSTREAM_NoError;
+	return MIDI_SendSysex(0, SYSEX_IDENTITY_RESPONSE, 10) == ENDPOINT_RWSTREAM_NoError;
 }

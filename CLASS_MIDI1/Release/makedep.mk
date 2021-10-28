@@ -8,6 +8,12 @@ HAL\KNTRL9MK2.c
 
 Main.c
 
+Modes\Mode_Ableton_Identifying.c
+
+Modes\Mode_ModeSelection.c
+
+Settings\Flash.c
+
 Settings\Settings.c
 
 Settings\Settings_EEPROM.c
@@ -23,8 +29,6 @@ Knobs.c
 LedManager.c
 
 MIDI.c
-
-Modes\Modes.c
 
 Modes\Mode_Ableton.c
 

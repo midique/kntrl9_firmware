@@ -27,12 +27,14 @@ void Settings_Init()
 		};
 		
 		// Create new settings and save them into the EEPROM
-		for(uint8_t mode_index = 0; mode_index < NUM_MODES; mode_index++)
+		for(uint8_t template_index = 0; template_index < NUM_TEMPLATES; template_index++)
 		{
 			mode_settings_t mode_settings;
 			
 			for(uint8_t t = 0; t < NUM_TRACKS; t++)
 			{
+				mode_settings.led_color[t] = t + 1;
+				
 				for(uint8_t r = 0; r < NUM_ROWS; r++)
 				{
 					uint8_t knob_index = t * NUM_ROWS + r;
@@ -40,7 +42,7 @@ void Settings_Init()
 					// Set the knob message type bit to CC
 					Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
-					mode_settings.knob_settings[knob_index].cc_channel = mode_index;
+					mode_settings.knob_settings[knob_index].cc_channel = template_index;
 					mode_settings.knob_settings[knob_index].cc_id = knob_index;
 				}
 			}
@@ -56,14 +58,14 @@ void Settings_Init()
 				}
 				else
 				{
-					mode_settings.button_settings[button_index].cc_channel = mode_index;
+					mode_settings.button_settings[button_index].cc_channel = template_index;
 					mode_settings.button_settings[button_index].cc_id = 69 + button_index;
 					mode_settings.button_settings[button_index].val1 = 0;
 					mode_settings.button_settings[button_index].val2 = 127;
 				}
 			}
 			
-			settings.mode_settings[mode_index] = mode_settings;
+			settings.mode_settings[template_index] = mode_settings;
 		}
 		
 		eeprom_busy_wait();
