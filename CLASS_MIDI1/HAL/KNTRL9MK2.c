@@ -7,6 +7,30 @@
 
 #include "KNTRL9MK2.h"
 
+void HAL_Init_Serial()
+{
+	// TODO only if cable is connected?
+	
+	// Enable Serial, 
+	UCSR1B = 1 << TXEN1;
+	
+	// Set Baud rate to 31250
+	UBRR1H = (BRC >> 8);
+	UBRR1L = BRC;
+	
+	// Set to 8 bits (rest is default: no parity, one stop bit)
+	UCSR1C = (1 << UCSZ11) | (1 << UCSZ10);
+}
+
+void HAL_USART_Transmit(unsigned char data)
+{
+	/* Wait for empty transmit buffer */
+	while ( !( UCSR1A & (1 << UDRE1)) );
+	
+	/* Put data into buffer, sends the data */
+	UDR1 = ~data;
+}
+
 knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t input_index)
 {
 	uint8_t track_index = 0;
@@ -70,6 +94,7 @@ knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t inpu
 	
 	return &(ptrKntrl9->tracks[track_index].knobs[row_index]);
 }
+
 /*
 Selects the multiplexer with the given index.
 */
@@ -101,7 +126,7 @@ void HAL_SetMultiplexer(uint8_t multiplexer_index)
 		case MASTER_INDEX:
 			// Master
 			ADMUX = MUX_ADDR_MASTER;
-			ADCSRB = (ADCSRB & ~(1 << MUX5) | (MUX_ADDR_MASTER << MUX5));
+			ADCSRB = (ADCSRB & ~(1 << MUX5) | (MUX5_ADDR_MASTER << MUX5));
 			break;
 	}
 }
@@ -174,7 +199,7 @@ void HAL_SetMultiplexSelectInput(uint8_t track_index, uint8_t row_index)
 	PORTD = (PORTD & 0b11111000) | adc_address;
 }
 
-uint8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index)
+int8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index)
 {
 	switch(multiplexer_index)
 	{
@@ -184,7 +209,8 @@ uint8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index
 				case 0: return Y3;
 				case 1: return Y5;
 				case 2: return Y6;
-				default: return Y7;
+				case 3: return Y7;
+				default: return -1;
 			}
 			break;
 		default:
@@ -264,7 +290,7 @@ void HAL_InitKnobs(void)
 
 	// ACD bit in ACSR is 0 (comparator enable)
 	// Disable Analog Comparator Control
-	ACSR = 0 << ACD;
+	ACSR &= ~(1 << ACD);
 	
 	// MUX bits in ADMUX set properly
 	// correct AREF selected
@@ -274,45 +300,84 @@ void HAL_InitKnobs(void)
 
 void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
+	int8_t multiplexer_select;
+	
 	// there are 4 multiplexers
 	for (uint8_t mi = 0; mi < NUM_MULTIPLEXERS; mi++)
 	{
+		if (mi == MASTER_INDEX) break;
+
 		// Read from correct multiplexer chip
 		HAL_SetMultiplexer(mi);
-		
+	
 		// Go through each multiplexer input 
 		for (uint8_t si = 0; si < 8; si++)
 		{
-			// TEMP I only have one fader
-			if (mi == FADERS_INDEX && si >= 1) break;
+			multiplexer_select = HAL_GetMultiplexerSelect(mi, si);
 			
-			// TEMP Master does not have a fader yet
-			if (mi == MASTER_INDEX && si >= 3) break;
+			if(multiplexer_select >= 0)
+			{
+				HAL_SetMultiplexSelect(multiplexer_select);
 			
-			// Master only has 4 inputs
-			if (mi == MASTER_INDEX && si == 4) break;
-			
-			HAL_SetMultiplexSelect(HAL_GetMultiplexerSelect(mi, si));
-			
-			// Wait for the multiplexer...
-			//_delay_ms(0.3);
-			_delay_ms(0.3);
+				// Wait for the multiplexer...
+				//_delay_ms(0.3);
+				_delay_ms(0.4);
 	
-			// Start conversion
-			ADCSRA |= 1 << ADSC;
+				// Start conversion
+				ADCSRA |= 1 << ADSC;
 	
-			// TODO figure out waiting time > asm volatile ("nop");
-			// Wait for conversion to start
-			//_delay_ms(0.5);
-			_delay_ms(0.4);
+				// TODO figure out waiting time > asm volatile ("nop");
+				// Wait for conversion to start
+				//_delay_ms(0.5);
+				_delay_ms(0.5);
 	
-			// Wait for conversion to complete
-			while ((ADCSRA & (1 << ADSC)) == 1);
+				// Wait for conversion to complete
+				while ((ADCSRA & (1 << ADSC)) == 1);
 			
-			knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, si);
+				knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, si);
 			
-			// callback to handle knob value
-			callback(ptrKnob, ADC);
+				// TODO stuff down here should go elsewhere
+
+				// subtract the last reading:
+				ptrKnob->value_history_total -= ptrKnob->value_history[ptrKnob->history_index];
+
+				// read from the potentiometer:
+				uint16_t newValue = ADC;
+			
+				ptrKnob->value_history[ptrKnob->history_index] = newValue;
+
+				// add the reading to the total:
+				ptrKnob->value_history_total += ptrKnob->value_history[ptrKnob->history_index];
+	
+				// advance to the next position in the array:
+				ptrKnob->history_index++;
+
+				// if we're at the end of the array...
+				if (ptrKnob->history_index >= HISTORY_SIZE)
+				{
+					// ...wrap around to the beginning:
+					ptrKnob->history_index = 0;
+				}
+
+				// calculate the average:
+				ptrKnob->value_average = ptrKnob->value_history_total / HISTORY_SIZE;
+	
+				int16_t diff = ptrKnob->value_average - ptrKnob->previous_value_average;
+	
+				if(diff >= ADC_DIFF_THRESHOLD || diff <= -ADC_DIFF_THRESHOLD)
+				{
+					ptrKnob->has_changed = true;
+					// Update the previous average to compare with the next round
+					ptrKnob->previous_value_average = ptrKnob->value_average;
+				
+					// callback to handle knob value
+					callback(ptrKnob, ptrKnob->value_average);
+				}
+				else
+				{
+					ptrKnob->has_changed = false;
+				}
+			}
 		}
 	}
 }
@@ -338,4 +403,5 @@ void HAL_Init()
 	
 	HAL_InitKnobs();
 	HAL_InitButtons();
+	HAL_Init_Serial();
 }

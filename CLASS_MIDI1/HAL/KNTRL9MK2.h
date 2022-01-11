@@ -38,15 +38,15 @@
 // ADMUX: REFS1 REFS0 ADLAR MUX4 MUX3 MUX2 MUX1 MUX0
 // See table Table 24-4 of the ATMEGA32U4 data sheet
 // REFS1 REFS0 ADLAR MUX4 MUX3 MUX2 MUX1 MUX0
-#define MUX_ADDR_ROTARY_0 0b00000101 // ADC13/PB6
+#define MUX_ADDR_ROTARY_0 0b01000101 // ADC13/PB6
 #define MUX5_ADDR_ROTARY_0 1
-#define MUX_ADDR_ROTARY_1 0b00000011 // ADC11/PB4
+#define MUX_ADDR_ROTARY_1 0b01000011 // ADC11/PB4
 #define MUX5_ADDR_ROTARY_1 1
-#define MUX_ADDR_ROTARY_2 0b00000100 // ADC12/PB5
+#define MUX_ADDR_ROTARY_2 0b01000100 // ADC12/PB5
 #define MUX5_ADDR_ROTARY_2 1
-#define MUX_ADDR_FADERS 0b00000000 // ADC0/PF0
+#define MUX_ADDR_FADERS 0b01000000 // ADC0/PF0
 #define MUX5_ADDR_FADERS 0
-#define MUX_ADDR_MASTER 0b00000001 // ADC1/PF1
+#define MUX_ADDR_MASTER 0b01000001 // ADC1/PF1
 #define MUX5_ADDR_MASTER 0
 
 #define FADERS_INDEX 3
@@ -62,6 +62,10 @@
 #define Y6 0b110
 #define Y7 0b111
 
+// Serial stuff
+#define BAUD 31250
+#define BRC ((F_CPU/16/BAUD)-1)
+
 #include <stdint.h>
 #include <avr/builtins.h>
 #include <avr/io.h>
@@ -71,10 +75,17 @@
 #include <util/delay.h>
 #include "../KNTRL9.h"
 
+#define ADC_DIFF_THRESHOLD 5
+
 /**
  * Initializes the hardware layer. Sets up the ports etc.
  */
 void HAL_Init();
+
+/**
+ * Sends one single char to the USART buffer.
+ */
+void HAL_USART_Transmit(unsigned char data);
 
 /**
  * Reads all multiplexer values and calls the callback function with the read value

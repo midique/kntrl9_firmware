@@ -17,7 +17,7 @@ void Mode_ModeSelection_DisplaySelection(kntrl9_t *ptrKntrl9)
 	else
 	{
 		// Update LED
-		LedManager_Set_Color(0, ptrKntrl9->template_index, 128, 128, 0, true);
+		LedManager_Set_Color(0, ptrKntrl9->selected_template_index, 128, 128, 0, true);
 	}
 }
 
@@ -27,11 +27,11 @@ void Mode_Modeselection_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction)
 	// TODO This can be done smarter
 	if (ptrKntrl9->selected_mode == MODE_MANUAL_INIT)
 	{
-		ptrKntrl9->template_index += direction;
+		ptrKntrl9->selected_template_index += direction;
 		
-		if (ptrKntrl9->template_index >= NUM_TEMPLATES || ptrKntrl9->template_index < 0)
+		if (ptrKntrl9->selected_template_index >= NUM_TEMPLATES || ptrKntrl9->selected_template_index < 0)
 		{
-			ptrKntrl9->template_index = 0;
+			ptrKntrl9->selected_template_index = 0;
 			
 			if ((enabled_modes & MODE_ABLETON_INIT) == MODE_ABLETON_INIT)
 			{
@@ -44,11 +44,11 @@ void Mode_Modeselection_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction)
 		ptrKntrl9->selected_mode = MODE_MANUAL_INIT;
 		if (direction < 0)
 		{
-			ptrKntrl9->template_index = NUM_TEMPLATES - 1;
+			ptrKntrl9->selected_template_index = NUM_TEMPLATES - 1;
 		}
 		else
 		{
-			ptrKntrl9->template_index = 0;
+			ptrKntrl9->selected_template_index = 0;
 		}
 	}
 	
@@ -66,6 +66,7 @@ void mode_modeselection_button_release(kntrl9_t *ptrKntrl9, button_t button)
 	{
 		// Update the mode, using the new selected mode index.
 		ptrKntrl9->mode = ptrKntrl9->selected_mode;
+		ptrKntrl9->template_index = ptrKntrl9->selected_template_index;
 	}
 	else
 	{

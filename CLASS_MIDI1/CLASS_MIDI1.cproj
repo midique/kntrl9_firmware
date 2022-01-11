@@ -258,7 +258,7 @@
         </avrgcc.assembler.general.IncludePaths>
       </AvrGcc>
     </ToolchainSettings>
-    <PostBuildEvent>"C:\Program Files (x86)\Arduino\hardware\tools\avr/bin/avrdude" -C"C:\Program Files (x86)\Arduino\hardware\tools\avr/etc/avrdude.conf" -cusbasp -Pusb -patmega32u4 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i</PostBuildEvent>
+    <PostBuildEvent>avrdude -cflip1 -Pusb -patmega32u4 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>

@@ -66,6 +66,7 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 uint8_t PREFIX_TEMPLATE_SYSEX[9] = {240, 14, 11, 11, 4, 17, 119, 8, 0xF7};
 uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
 uint8_t SYSEX_IDENTITY_RESPONSE[10] = {0xF0, 0x7E, 0x00, 0x06, 0x02, 0x0E, 0x0B, 0x0B, 0x04, 0xF7};
+uint8_t SYSEX_GOODBYE_MESSAGE[7] = {240, 126, 1, 3, 3, 7, 247};
 	
 uint8_t sysex_message_length = 0;
 
@@ -109,11 +110,13 @@ ISR(TIMER0_OVF_vect)
 */
 int main(void)
 {
+	GlobalInterruptDisable();
+
 	// Setup ATMEGA hardware settings, like watchdog, I/O etc.
 	HAL_Init();
 	
 	USB_Init();
-
+	
 	// Initializes the LED library
 	Leds_Init();
 	
@@ -136,10 +139,36 @@ int main(void)
 
 	GlobalInterruptEnable();
 	
-	for(;;)
+	////for (;;)
+	////{
+		////LedManager_Set_Color(0, 1, 127, 127, 0, true);
+////
+		////HAL_USART_Transmit('W');
+		////Delay_MS(50);
+		////HAL_USART_Transmit(0);
+////
+		////LedManager_Set_Color(0, 1, 0, 0, 0, true);
+////
+		////Delay_MS(500);
+	////}
+////
+	////for (;;)
+	////{
+		////LedManager_Set_Color(0, 1, 127, 127, 0, true);
+////
+		////MIDI_SendCC(0, 1, 122, 0);
+		////
+		////Delay_MS(1000);
+////
+		////LedManager_Set_Color(0, 1, 0, 0, 0, true);
+////
+		////Delay_MS(1000);
+	////}
+	
+	for (;;)
 	{
 		// Uncomment to test the push buttons
-		//Button_Test(buttons);
+		//Button_Test();
 
 		// Plays the intro to indicate that the device was turned on or reset.
 		Leds_PlayIntro();
@@ -155,91 +184,10 @@ int main(void)
 			RunNormally(&kntrl9);
 		}
 		
-		// Obviously, reset was set, reset it to false
+		// Reset might be set, reset it to false
 		reset = false;
 		
 		if (shutdown) break;
-	}
-}
-
-/*
-Yes I know
-*/
-uint32_t GetColor(uint8_t index)
-{
-	switch (index)
-	{
-		case 0: return 0;
-		case 1: return 13013643;
-		case 2: return 16725558;
-		case 3: return 15597486;
-		case 4: return 14837594;
-		case 5: return 12026454;
-		case 6: return 16249980;
-		case 7: return 13872497;
-		case 8: return 10056267;
-		case 9: return 8912743;
-		case 10: return 8237133;
-		case 11: return 8754719;
-		case 12: return 2490280;
-		case 13: return 13958625;
-		case 14: return 6094824;
-		case 15: return 2319236;
-		case 16: return 32192;
-		case 17: return 11442405;
-		case 18: return 3101346;
-		case 19: return 1716118;
-		case 20: return 12558270;
-		case 21: return 11958214;
-		case 22: return 15029152;
-		case 23: return 13381230;
-		case 24: return 12349846;
-		case 25: return 5480241;
-		case 26: return 695438;
-		case 27: return 8623052;
-		case 28: return 6441901;
-		case 29: return 8092539;
-		case 30: return 3947580;
-		case 31: return 12565097;
-		case 32: return 10927616;
-		case 33: return 4047616;
-		case 34: return 49071;
-		case 35: return 1090798;
-		case 36: return 5538020;
-		case 37: return 8940772;
-		case 38: return 10701741;
-		case 39: return 16149507;
-		case 40: return 12581632;
-		case 41: return 1769263;
-		case 42: return 10208397;
-		case 43: return 1698303;
-		case 44: return 9611263;
-		case 45: return 10851765;
-		case 46: return 14183652;
-		case 47: return 16726484;
-		case 48: return 16753961;
-		case 49: return 16773172;
-		case 50: return 14402304;
-		case 51: return 13408551;
-		case 52: return 8962746;
-		case 53: return 8758722;
-		case 54: return 10204100;
-		case 55: return 10060650;
-		case 56: return 16749734;
-		case 57: return 16753524;
-		case 58: return 13821080;
-		case 59: return 12243060;
-		case 60: return 11119017;
-		case 61: return 13496824;
-		case 62: return 12173795;
-		case 63: return 13482980;
-		case 64: return 13684944;
-		case 65: return 15064289;
-		case 66: return 11481907;
-		case 67: return 7491393;
-		case 68: return 11096369;
-		case 69: return 16777215;
-		default: return 0;
 	}
 }
 
@@ -325,6 +273,16 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			StartDFUMode();
 			break;
 		default:
+			// Received an identity request from Ableton. This means we should send a response and start Ableton mode
+			if(memcmp(ptrBuffer, SYSEX_IDENTITY_REQUEST, sysex_message_length - 1) == 0)
+			{
+				if(MIDI_SendIdentityResponse())
+				{
+					// Add Ableton to the enabled modes
+					enabled_modes |= MODE_ABLETON_INIT;
+					ptrKntrl9->mode = MODE_ABLETON_INIT;
+				}
+			}
 			if (sysexHandler != NULL)
 			{
 				sysexHandler(ptrKntrl9, sysex_buffer);
@@ -337,44 +295,14 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 
 void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	switch (data2)
+	if (ccHandler != NULL)
 	{
-		case 0x00:
-		case 0x01:
-		case 0x02:
-		case 0x03:
-		case 0x04:
-		case 0x05:
-		case 0x06:
-		case 0x07:
-		case 0x08:
-			if (data3 >= 128)
-			{
-				LedManager_Set_Color(0, 4, 64, 0, 0, false);
-			}
-			else
-			{
-				// uint32_t color = ableton_rgb_colors[data3 % 128];
-				// TODO : use array (tried it but it crashes);
-				uint32_t color = GetColor(data3);
-				uint8_t r = (uint8_t)((color & 0xFF0000) >> 16);
-				uint8_t g = (uint8_t)((color & 0x00FF00) >> 8);
-				uint8_t b = (uint8_t)((color & 0x0000FF));
-			
-				LedManager_Set_Color(0, data2, r, g, b, false);
-			}
-			break;
-		default:
-			if (ccHandler != NULL)
-			{
-				ccHandler(ptrKntrl9, ev, data1, data2, data3);
-			}
+		ccHandler(ptrKntrl9, ev, data1, data2, data3);
 	}
 }
 
 void RunNormally(kntrl9_t *ptrKntrl9)
 {
-	// Handle mode independent stuff
 	switch (ptrKntrl9->mode)
 	{
 		case MODE_MANUAL_INIT:
@@ -412,18 +340,17 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 		case MODE_MANUAL:
 			CheckFaderMovement(ptrKntrl9, mode_manual_handle_knob);
 			CheckButtons(ptrKntrl9, mode_manual_handle_button_press, mode_manual_handle_button_release);
-			MIDI_HandleMIDI(ptrKntrl9, Handle_CC, Handle_Sysex);
 			break;
 		case MODE_ABLETON:
 			CheckFaderMovement(ptrKntrl9, mode_ableton_handle_knob);
 			CheckButtons(ptrKntrl9, mode_ableton_handle_button_press, mode_ableton_handle_button_release);
-			MIDI_HandleMIDI(ptrKntrl9, Handle_CC, Handle_Sysex);
 			break;
 		case MODE_SELECTION:
 			CheckButtons(ptrKntrl9, mode_modeselection_button_press, mode_modeselection_button_release);
-			MIDI_HandleMIDI(ptrKntrl9, Handle_CC, Handle_Sysex);
 			break;
 	}
+	
+	MIDI_HandleMIDI(ptrKntrl9, Handle_CC, Handle_Sysex);
 }
 
 void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_t), void (*OnButtonRelease)(kntrl9_t *, button_t))
@@ -482,7 +409,11 @@ void StartDFUMode()
 		
 	
 	LedManager_Blink(64, 64, 64, 2, 50);
-		
+	
+	// Set 1st LED to red to indicate DFU mode
+	LedManager_Set_Color(0, 0, 0, 128, 0, true);
+	
+	// Jump to DFU
 	asm volatile("jmp 0x7000");
 }
 

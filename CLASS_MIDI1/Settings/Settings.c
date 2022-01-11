@@ -33,7 +33,7 @@ void Settings_Init()
 			
 			for(uint8_t t = 0; t < NUM_TRACKS; t++)
 			{
-				mode_settings.led_color[t] = t + 1;
+				mode_settings.led_color[t] = template_index + 1;
 				
 				for(uint8_t r = 0; r < NUM_ROWS; r++)
 				{

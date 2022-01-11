@@ -10,8 +10,8 @@
 *.d
 
 # I keep these, since I prefer having the reference of the final build
-# *.eep
-# *.elf
-# *.hex
+ *.eep
+ *.elf
+ *.hex
 
 .vs

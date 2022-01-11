@@ -41,17 +41,6 @@ void mode_manual_handle_button_press(kntrl9_t *ptrKntrl9, button_t button)
 
 void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 {
-	// Received an identity request from Ableton. This means we should send a response and start Ableton mode
-	if(memcmp(ptrBuffer, SYSEX_IDENTITY_REQUEST, sysex_message_length - 1) == 0)
-	{
-		if(MIDI_SendIdentityResponse())
-		{
-			// Add Ableton to the enabled modes
-			enabled_modes |= MODE_ABLETON_INIT;
-			
-			ptrKntrl9->mode = MODE_ABLETON_INIT;
-		}
-	}
 }
 
 void mode_manual_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
@@ -67,13 +56,6 @@ void mode_manual_init(kntrl9_t *ptrKntrl9)
 	
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
-		// TODO : This will be removed when mode switch works
-		uint8_t red;
-		uint8_t green;
-		uint8_t blue;
-		
-		LedManager_Decompress(ptrKntrl9->mode_settings.led_color[i], &red, &green, &blue);
-		LedManager_Set_Color(0, i, red / 2, green / 2, blue / 2, false);
+		LedManager_Set_ColorIndex(0, i, ptrKntrl9->mode_settings.led_color[i], false);
 	}
 }

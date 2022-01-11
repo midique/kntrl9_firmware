@@ -17,6 +17,101 @@ void Leds_Init(void)
 	ws2812_setleds(led, NUM_LEDS);
 }
 
+
+/*
+Yes I know
+*/
+uint32_t LedManager_GetColor(uint8_t index)
+{
+	switch (index)
+	{
+		case 0: return 0;
+		case 1: return 13013643;
+		case 2: return 16725558;
+		case 3: return 15597486;
+		case 4: return 14837594;
+		case 5: return 12026454;
+		case 6: return 16249980;
+		case 7: return 13872497;
+		case 8: return 10056267;
+		case 9: return 8912743;
+		case 10: return 8237133;
+		case 11: return 8754719;
+		case 12: return 2490280;
+		case 13: return 13958625;
+		case 14: return 6094824;
+		case 15: return 2319236;
+		case 16: return 32192;
+		case 17: return 11442405;
+		case 18: return 3101346;
+		case 19: return 1716118;
+		case 20: return 12558270;
+		case 21: return 11958214;
+		case 22: return 15029152;
+		case 23: return 13381230;
+		case 24: return 12349846;
+		case 25: return 5480241;
+		case 26: return 695438;
+		case 27: return 8623052;
+		case 28: return 6441901;
+		case 29: return 8092539;
+		case 30: return 3947580;
+		case 31: return 12565097;
+		case 32: return 10927616;
+		case 33: return 4047616;
+		case 34: return 49071;
+		case 35: return 1090798;
+		case 36: return 5538020;
+		case 37: return 8940772;
+		case 38: return 10701741;
+		case 39: return 16149507;
+		case 40: return 12581632;
+		case 41: return 1769263;
+		case 42: return 10208397;
+		case 43: return 1698303;
+		case 44: return 9611263;
+		case 45: return 10851765;
+		case 46: return 14183652;
+		case 47: return 16726484;
+		case 48: return 16753961;
+		case 49: return 16773172;
+		case 50: return 14402304;
+		case 51: return 13408551;
+		case 52: return 8962746;
+		case 53: return 8758722;
+		case 54: return 10204100;
+		case 55: return 10060650;
+		case 56: return 16749734;
+		case 57: return 16753524;
+		case 58: return 13821080;
+		case 59: return 12243060;
+		case 60: return 11119017;
+		case 61: return 13496824;
+		case 62: return 12173795;
+		case 63: return 13482980;
+		case 64: return 13684944;
+		case 65: return 15064289;
+		case 66: return 11481907;
+		case 67: return 7491393;
+		case 68: return 11096369;
+		case 69: return 16777215;
+		case 70: return 9160191;
+		default: return 0;
+	}
+}
+
+void LedManager_Set_ColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest)
+{
+	// uint32_t color = ableton_rgb_colors[data3 % 128];
+	// TODO : use array (tried it but it crashes);
+	uint32_t color = LedManager_GetColor(color_index);
+	uint8_t r = (uint8_t)((color & 0xFF0000) >> 16);
+	uint8_t g = (uint8_t)((color & 0x00FF00) >> 8);
+	uint8_t b = (uint8_t)((color & 0x0000FF));
+	
+	LedManager_Set_Color(bank, ch, r / 2, g / 2, b / 2, disable_rest);
+}
+
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
 {
 	// Next thing to take into account is color ratio

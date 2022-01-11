@@ -13,10 +13,7 @@ void mode_ableton_identifying_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuff
 	if(memcmp(ptrBuffer, PREFIX_TEMPLATE_SYSEX, sysex_message_length - 1) == 0)
 	{
 		// Send template back for script to initialize
-		uint8_t error = SendSysex(LIVE_MIDI_CHANNEL, PREFIX_TEMPLATE_SYSEX, 9);
-		
-		//// Switch to Ableton mode
-		//Mode_Update(ptrKntrl9);
+		uint8_t error = MIDI_SendSysex(LIVE_MIDI_CHANNEL, PREFIX_TEMPLATE_SYSEX, 9);
 		
 		if(error != ENDPOINT_RWSTREAM_NoError)
 		{
