@@ -4,6 +4,14 @@ There are three different programmers that I use:
 - An arduino with the Arduino as ISP bootloader (-carduino -PCOM?)
 - The bootloader that comes with the atmega (-p m32u4 -cflip1 -Pusb)
 
+*ATMega bootloader*
+When using the ATMega bootloader, you can program the KNTRL9 over USB directly without the need for a programmer. Before programming, you need to enter the bootloader by 
+sending the following MIDI SYSEX command (using Pocket MIDI for instance):
+
+F0 60 F7
+
+When succesfull, the controller should blink and the first LED will be green. When the 
+
 OutputDirectory: "C:\Users\Koen\iCloudDrive\Documents\Midique\Code\CLASS_MIDI1\CLASS_MIDI1\Release"
  
 avrdude -v -patmega32u4 -carduino -PCOM5 -U flash:w:"$(OutputDirectory)\CLASS_MIDI1.hex":i -b19200
@@ -13,14 +21,11 @@ avrdude -v -patmega32u4 -carduino -PCOM9 -U flash:w:"$(OutputDirectory)\CLASS_MI
 avrdude -v -patmega32u4 -carduino -PCOM9 -U flash:w:"C:\Users\Koen\OneDrive\Documents\Midique\Code\kntrl9_c\CLASS_MIDI1\Release\CLASS_MIDI1.hex":i -b19200
 avrdude -v -p m32u4 -cflip1 -Pusb -U flash:w:"C:\Users\Koen\OneDrive\Documents\Midique\Code\kntrl9_c\CLASS_MIDI1\Release\CLASS_MIDI1.hex":i -b19200
 
-
 *avrdude write EEPROM*
 avrdude -v -patmega32u4 -carduino -PCOM9 -U eeprom:w:"$(OutputDirectory)\CLASS_MIDI1.eep":i -b19200
 
 *avrdude write bootloaders*
 avrdude -v -patmega32u4 -catmelice_isp -Pusb -Uflash:w:C:\Program Files (x86)\Arduino\hardware\arduino\avr/bootloaders/caterina/Caterina-Leonardo.hex:i -Ulock:w:0x2F:m avrdude -v -patmega32u4 -cusbasp -Pusb -Uflash:w:"C:\Users\Koen\OneDrive\Documents\Midique\Code\kntrl9_c\CLASS_MIDI1\bootloaders\ATMega32U4-usbdevice_dfu-1_0_0.hex":i 
- 
-
 avrdude: safemode: lfuse reads as FF
 avrdude: safemode: hfuse reads as D0
 avrdude: safemode: efuse reads as CB

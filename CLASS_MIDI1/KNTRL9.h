@@ -1,7 +1,7 @@
 #ifndef _KNTRL9_H_
 #define _KNTRL9_H_
 
-	#define HISTORY_SIZE 5
+	#define HISTORY_SIZE 1
 
 	#include "Settings/Settings.h"
 
@@ -25,8 +25,13 @@
 	{
 		uint8_t history_index;
 		
-		uint16_t last_read_value;
+		uint8_t last_read_value;
 	
+		uint16_t value_history[HISTORY_SIZE];
+		uint16_t value_history_total;
+		uint16_t value_average;
+		uint16_t previous_value_average;
+			
 		bool has_changed;
 		
 		// The last sent value

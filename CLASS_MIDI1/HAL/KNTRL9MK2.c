@@ -335,47 +335,63 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 				while ((ADCSRA & (1 << ADSC)) == 1);
 			
 				knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, si);
-			
+				ptrKnob->has_changed = false;
+							
 				// TODO stuff down here should go elsewhere
-
-				// subtract the last reading:
-				ptrKnob->value_history_total -= ptrKnob->value_history[ptrKnob->history_index];
-
 				// read from the potentiometer:
 				uint16_t newValue = ADC;
-			
-				ptrKnob->value_history[ptrKnob->history_index] = newValue;
-
-				// add the reading to the total:
-				ptrKnob->value_history_total += ptrKnob->value_history[ptrKnob->history_index];
-	
-				// advance to the next position in the array:
-				ptrKnob->history_index++;
-
-				// if we're at the end of the array...
-				if (ptrKnob->history_index >= HISTORY_SIZE)
-				{
-					// ...wrap around to the beginning:
-					ptrKnob->history_index = 0;
-				}
-
-				// calculate the average:
-				ptrKnob->value_average = ptrKnob->value_history_total / HISTORY_SIZE;
-	
-				int16_t diff = ptrKnob->value_average - ptrKnob->previous_value_average;
-	
-				if(diff >= ADC_DIFF_THRESHOLD || diff <= -ADC_DIFF_THRESHOLD)
-				{
-					ptrKnob->has_changed = true;
-					// Update the previous average to compare with the next round
-					ptrKnob->previous_value_average = ptrKnob->value_average;
 				
-					// callback to handle knob value
-					callback(ptrKnob, ptrKnob->value_average);
+				if(HISTORY_SIZE == 1)
+				{
+					// TODO either remove this 
+					int16_t diff = ptrKnob->last_read_value - newValue;
+					
+					if(diff >= ADC_DIFF_THRESHOLD || diff <= -ADC_DIFF_THRESHOLD)
+					{
+						ptrKnob->has_changed = true;
+	
+						// Update the previous value to compare with the next round
+						ptrKnob->last_read_value = newValue;
+											
+						// callback to handle knob value
+						callback(ptrKnob, newValue);
+					}
 				}
 				else
 				{
-					ptrKnob->has_changed = false;
+					// TODO Or this
+					// subtract the last reading:
+					ptrKnob->value_history_total -= ptrKnob->value_history[ptrKnob->history_index];
+
+					ptrKnob->value_history[ptrKnob->history_index] = newValue;
+
+					// add the reading to the total:
+					ptrKnob->value_history_total += ptrKnob->value_history[ptrKnob->history_index];
+
+					// advance to the next position in the array:
+					ptrKnob->history_index++;
+
+					// if we're at the end of the array...
+					if (ptrKnob->history_index >= HISTORY_SIZE)
+					{
+						// ...wrap around to the beginning:
+						ptrKnob->history_index = 0;
+					}
+
+					// calculate the average:
+					ptrKnob->value_average = ptrKnob->value_history_total / HISTORY_SIZE;
+					
+					int16_t diff = ptrKnob->value_average - ptrKnob->previous_value_average;
+
+					if(diff >= ADC_DIFF_THRESHOLD || diff <= -ADC_DIFF_THRESHOLD)
+					{
+						ptrKnob->has_changed = true;
+						// Update the previous average to compare with the next round
+						ptrKnob->previous_value_average = ptrKnob->value_average;
+						
+						// callback to handle knob value
+						callback(ptrKnob, ptrKnob->value_average);
+					}
 				}
 			}
 		}
