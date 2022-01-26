@@ -55,6 +55,15 @@ void Mode_Modeselection_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction)
 	Mode_ModeSelection_DisplaySelection(ptrKntrl9);
 }
 
+/** Sets the mode to the given index and moves to this mode */
+void Mode_Set_Template(kntrl9_t *ptrKntrl9, uint8_t template_index)
+{
+	// This always is a manual mode (cannot switch to Ableton mode using this method)
+	ptrKntrl9->selected_mode = MODE_MANUAL_INIT;
+	ptrKntrl9->selected_template_index = template_index % NUM_TEMPLATES;
+	ptrKntrl9->mode = ptrKntrl9->selected_mode;
+}
+
 void mode_modeselection_button_press(kntrl9_t *ptrKntrl9, button_t button)
 {
 	// Nothing

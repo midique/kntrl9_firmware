@@ -11,9 +11,9 @@
 
 eevars_t EEMEM eevars;
 
-void Settings_Init()
+void Settings_Init(bool reset_to_factory_defaults)
 {
-	if(!Settings_EEPROM_is_programmed() || ALWAYS_UPDATE_EEPROM)
+	if(!Settings_EEPROM_is_programmed() || reset_to_factory_defaults || ALWAYS_UPDATE_EEPROM)
 	{
 		// There are no settings in EEPROM (Or we always want to update EEPROM for some reason). New settings will be created.
 		
@@ -33,14 +33,15 @@ void Settings_Init()
 			
 			for(uint8_t t = 0; t < NUM_TRACKS; t++)
 			{
-				mode_settings.led_color[t] = template_index + 1;
+				// Pick a default color using the template index
+				mode_settings.led_color_index[t] = template_index;
 				
 				for(uint8_t r = 0; r < NUM_ROWS; r++)
 				{
 					uint8_t knob_index = t * NUM_ROWS + r;
 					
 					// Set the knob message type bit to CC
-					Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
+					Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
 					mode_settings.knob_settings[knob_index].cc_channel = template_index;
 					mode_settings.knob_settings[knob_index].cc_id = knob_index;
@@ -81,6 +82,7 @@ void Settings_Init()
 void Settings_Save_Mode_Settings(unsigned int mode_index, mode_settings_t mode_settings)
 {
 	eeprom_busy_wait();
+	
 	// BAM!! Save the whole shebang into the EEPROM
 	eeprom_update_block((const void *)&mode_settings, (void *)&eevars.settings.mode_settings[mode_index], sizeof(mode_settings));
 }
@@ -106,7 +108,7 @@ mode_settings_t Settings_GetAbletonModeSettings()
 			uint8_t knob_index = c * NUM_ROWS + k;
 					
 			// Set the knob message type bit to CC
-			Settings_SetBit(&mode_settings.knob_message_types, knob_index, MIDI_MESSAGE_TYPE_CC);
+			Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
 			mode_settings.knob_settings[knob_index].cc_channel = LIVE_MIDI_CHANNEL;
 			mode_settings.knob_settings[knob_index].cc_id = knob_index;
@@ -143,15 +145,35 @@ global_settings_t Settings_GetGlobalSettings()
 	return _global_settings;
 }
 
-bool Settings_GetBit(unsigned long source, uint8_t bit_index)
+/* Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit */
+void Settings_SetKnobType(mode_settings_t *settings, uint8_t knob_index, uint8_t value)
 {
-	return ((1 << bit_index) & source) >> bit_index;
+	if (knob_index < 32)
+	{
+		settings->knob_message_types_1 |= (value << (knob_index * 2)) & (3 << (knob_index * 2));
+	}
+	else
+	{
+		settings->knob_message_types_1 |= (value << ((knob_index - 32) * 2)) & (3 << ((knob_index - 32) * 2));
+	}
 }
 
-void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value)
+
+/* Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit */
+uint8_t Settings_GetKnobType(mode_settings_t *settings, uint8_t knob_index)
 {
-	*source |= (value << bit_index);
+	if (knob_index < 32)
+	{
+		// Shift the value into knob_message_types_1 using a shifted 3 (0b11) as mask
+		return (settings->knob_message_types_1 & (3 << (knob_index * 2))) >> (knob_index * 2);
+	}
+	else
+	{
+		// Shift the value into knob_message_types_2 using a shifted 3 (0b11) as mask
+		return (settings->knob_message_types_2 & (3 << ((knob_index - 32) * 2))) >> ((knob_index - 32) * 2);
+	}
 }
+
 
 bool Settings_EEPROM_is_programmed()
 {

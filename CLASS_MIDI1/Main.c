@@ -126,7 +126,7 @@ int main(void)
 	// For now, this actually just sets the current state to BOOTING.
 	State_Init();
 	
-	Settings_Init();
+	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
 	
 	ccHandler = NULL;
 	sysexHandler = NULL;
@@ -139,6 +139,7 @@ int main(void)
 
 	GlobalInterruptEnable();
 	
+	// This is a test to send data over USART for logging purposes 
 	////for (;;)
 	////{
 		////LedManager_Set_Color(0, 1, 127, 127, 0, true);
@@ -193,6 +194,7 @@ int main(void)
 
 /*
 Handles sysex commands. Handles mode-agnostic sysex commands first, then (also) calls the current mode's handle_sysex method.
+TODO Should maybe move elsewhere.
 */
 void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 {
@@ -234,37 +236,58 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 		case 0x50:
 		{
 			// Update template
-			// <0xF0 | virtcable> <0x20 | bank/template/mode> (<red> <green> <blue>) * 27 <0xF7>
-			// Example: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
-			ptrKntrl9->mode = ptrBuffer[1] & 0x0F;
+			// <0xF0 | virtcable> <0x50 | bank/template/mode> <led color code> * 9 (<cc channel> <cc id> <val1> <val2> <knob type> * 36) <0xF7>
+			// led color codes: see readme
+			// knob types: 
+			// 0 disabled
+			// 1 CC
+			// 2 CC 14 bit
+			// 3 NRPN
+			// Example to test: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
+			uint8_t template_index = (ptrBuffer[1] & 0x0F) % NUM_TEMPLATES;
+			
+			Mode_Set_Template(ptrKntrl9, template_index);
 			
 			// Get the current mode_settings using the channel as mode index
-			mode_settings_t ms = Settings_GetModeSettings(ptrKntrl9->mode);
+			mode_settings_t ms = Settings_GetModeSettings(template_index);
 			
 			// Read data from the MIDI SYSEX command
 			// The order should always be the same. The first NUM_LEDS chunks (of 3 bytes each) are for the LEDs
 			uint8_t offset = 2;
+			
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
 				// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
-				// TODO : This will be removed when mode switch works
-				uint8_t red = ptrBuffer[(i * 3) + offset] * 2;
-				uint8_t green = ptrBuffer[i * 3 + offset + 1] * 2;
-				uint8_t blue = ptrBuffer[i * 3 + offset + 2] * 2;
-				
-				// Compress each and save them into the mode settings
-				ms.led_color[i] = LedManager_Compress(red, green, blue);
+				// Save into the mode settings
+				ms.led_color_index[i] = ptrBuffer[i + offset];
 				
 				// Uncomment this to directly show the new color, not recommended but useful for testing.
-				LedManager_Set_Color(0, i, red, green, blue, false);
-				
-				LedManager_Display_Number(red, green, blue, i, 500);
+				LedManager_Set_ColorIndex(0, i, ms.led_color_index[i], false);
 			}
 			
-			// Write to EEPROM at location
-			Settings_Save_Mode_Settings(ptrKntrl9->mode, ms);
+			offset += NUM_LEDS;
 
+			for(uint8_t i = 0; i < NUM_ROWS * NUM_TRACKS; i++)
+			{
+				// knob settings are formed using 5 bytes: 
+				// CC_CHANNEL CC_ID VAL1 VAL2 TYPE (0-3)
+				ms.knob_settings[i].cc_channel = ptrBuffer[offset + (i * 5)];
+				ms.knob_settings[i].cc_id = ptrBuffer[offset + (i * 5) + 1];
+				ms.knob_settings[i].val1 = ptrBuffer[offset + (i * 5) + 2];
+				ms.knob_settings[i].val2 = ptrBuffer[offset + (i * 5) + 3];
+				
+				// Type is saved differently (to save EEPROM memory).
+				// Settings_SetKnobType(&ms, i, ptrBuffer[i * 4 + offset + 4]);
+				Settings_SetKnobType(&ms, i, MIDI_MESSAGE_TYPE_CC);
+			}
+
+			// Write to EEPROM at location
+			Settings_Save_Mode_Settings(template_index, ms);
+
+			// Blink to indicate that she settings have been saved successfully
 			LedManager_Blink(127, 127, 127, 2, 100);
+			
+			// Load the new template
 		}
 		break;
 		case 0x60:
@@ -307,8 +330,12 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 	{
 		case MODE_MANUAL_INIT:
 			mode_manual_init(ptrKntrl9);
+			
+			// TODO Move to mode_manual_init
+		
 			// Apply the settings for this mode to the tracks
 			Track_Apply_Settings(ptrKntrl9);
+		
 			// Apply the settings for this mode to the buttons
 			Button_Apply_Settings(ptrKntrl9);
 			

@@ -18,5 +18,6 @@ void mode_modeselection_button_release(kntrl9_t *ptrKntrl9, button_t button);
 void mode_modeselection_handle_sysex(kntrl9_t *, uint8_t*);
 void mode_modeselection_handle_cc(kntrl9_t *, uint8_t, uint8_t, uint8_t, uint8_t);
 void mode_modeselection_init(kntrl9_t *ptrKntrl9);
+void Mode_Set_Template(kntrl9_t *ptrKntrl9, uint8_t template_index);
 
 #endif /* MODE_MODESELECTION_H_ */

@@ -70,7 +70,7 @@ void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint
 			case 0x4E:
 				if (data3 < 128)
 				{
-					LedManager_Set_ColorIndex(0, data2 - 0x46, data3, false);
+					LedManager_Set_AbletonColorIndex(0, data2 - 0x46, data3, false);
 				}
 				break;
 		}

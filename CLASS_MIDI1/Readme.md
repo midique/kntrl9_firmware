@@ -2,7 +2,7 @@ There are three different programmers that I use:
 - The Atmel ICE (-catmelice_isp -Pusb)
 - USBasp (-cusbasp -Pusb) https://www.fischl.de/usbasp/
 - An arduino with the Arduino as ISP bootloader (-carduino -PCOM?)
-- The bootloader that comes with the atmega (-p m32u4 -cflip1 -Pusb)
+- The bootloader that comes with the atmega using Flip (-p m32u4 -cflip1 -Pusb)
 
 *ATMega bootloader*
 When using the ATMega bootloader, you can program the KNTRL9 over USB directly without the need for a programmer. Before programming, you need to enter the bootloader by 

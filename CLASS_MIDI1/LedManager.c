@@ -19,9 +19,9 @@ void Leds_Init(void)
 
 
 /*
-Yes I know
+TODO This should be an array but for some reason the controller crashed. For now use this switch.
 */
-uint32_t LedManager_GetColor(uint8_t index)
+uint32_t LedManager_GetAbletonColor(uint8_t index)
 {
 	switch (index)
 	{
@@ -100,11 +100,158 @@ uint32_t LedManager_GetColor(uint8_t index)
 	}
 }
 
+/*
+TODO This should be an array but for some reason the controller crashed. For now use this switch.
+*/
+uint32_t LedManager_GetColor(uint8_t index)
+{
+	switch (index)
+	{
+		case 0: return 8388608;
+		case 1: return 9109504;
+		case 2: return 10824234;
+		case 3: return 11674146;
+		case 4: return 14423100;
+		case 5: return 16711680;
+		case 6: return 16737095;
+		case 7: return 16744272;
+		case 8: return 13458524;
+		case 9: return 15761536;
+		case 10: return 15308410;
+		case 11: return 16416882;
+		case 12: return 16752762;
+		case 13: return 16729344;
+		case 14: return 16747520;
+		case 15: return 16753920;
+		case 16: return 16766720;
+		case 17: return 12092939;
+		case 18: return 14329120;
+		case 19: return 15657130;
+		case 20: return 12433259;
+		case 21: return 15787660;
+		case 22: return 8421376;
+		case 23: return 16776960;
+		case 24: return 10145074;
+		case 25: return 5597999;
+		case 26: return 7048739;
+		case 27: return 8190976;
+		case 28: return 8388352;
+		case 29: return 11403055;
+		case 30: return 25600;
+		case 31: return 32768;
+		case 32: return 2263842;
+		case 33: return 65280;
+		case 34: return 3329330;
+		case 35: return 9498256;
+		case 36: return 10025880;
+		case 37: return 9419919;
+		case 38: return 64154;
+		case 39: return 65407;
+		case 40: return 3050327;
+		case 41: return 6737322;
+		case 42: return 3978097;
+		case 43: return 2142890;
+		case 44: return 3100495;
+		case 45: return 32896;
+		case 46: return 35723;
+		case 47: return 65535;
+		case 48: return 65535;
+		case 49: return 14745599;
+		case 50: return 52945;
+		case 51: return 4251856;
+		case 52: return 4772300;
+		case 53: return 11529966;
+		case 54: return 8388564;
+		case 55: return 11591910;
+		case 56: return 6266528;
+		case 57: return 4620980;
+		case 58: return 6591981;
+		case 59: return 49151;
+		case 60: return 2003199;
+		case 61: return 11393254;
+		case 62: return 8900331;
+		case 63: return 8900346;
+		case 64: return 1644912;
+		case 65: return 128;
+		case 66: return 139;
+		case 67: return 205;
+		case 68: return 255;
+		case 69: return 267920;
+		case 70: return 9055202;
+		case 71: return 4915330;
+		case 72: return 4734347;
+		case 73: return 6970061;
+		case 74: return 8087790;
+		case 75: return 9662683;
+		case 76: return 9109643;
+		case 77: return 9699539;
+		case 78: return 10040012;
+		case 79: return 12211667;
+		case 80: return 8388736;
+		case 81: return 14204888;
+		case 82: return 14524637;
+		case 83: return 15631086;
+		case 84: return 16711935;
+		case 85: return 14315734;
+		case 86: return 13047173;
+		case 87: return 14381203;
+		case 88: return 16716947;
+		case 89: return 16738740;
+		case 90: return 16758465;
+		case 91: return 16761035;
+		case 92: return 16444375;
+		case 93: return 16119260;
+		case 94: return 16770244;
+		case 95: return 16772045;
+		case 96: return 16113331;
+		case 97: return 16775388;
+		case 98: return 16775885;
+		case 99: return 16448210;
+		case 100: return 16777184;
+		case 101: return 9127187;
+		case 102: return 10506797;
+		case 103: return 13789470;
+		case 104: return 13468991;
+		case 105: return 16032864;
+		case 106: return 14596231;
+		case 107: return 13808780;
+		case 108: return 12357519;
+		case 109: return 16770229;
+		case 110: return 16768685;
+		case 111: return 16767673;
+		case 112: return 16770273;
+		case 113: return 16773365;
+		case 114: return 16445670;
+		case 115: return 0;
+		case 116: return 6908265;
+		case 117: return 8421504;
+		case 118: return 11119017;
+		case 119: return 12632256;
+		case 120: return 13882323;
+		case 121: return 14474460;
+		case 122: return 16119285;
+		case 123: return 16777215;
+		default: return 16777215;
+	}
+}
+
 void LedManager_Set_ColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest)
 {
 	// uint32_t color = ableton_rgb_colors[data3 % 128];
 	// TODO : use array (tried it but it crashes);
 	uint32_t color = LedManager_GetColor(color_index);
+	uint8_t r = (uint8_t)((color & 0xFF0000) >> 16);
+	uint8_t g = (uint8_t)((color & 0x00FF00) >> 8);
+	uint8_t b = (uint8_t)((color & 0x0000FF));
+	
+	LedManager_Set_Color(bank, ch, r / 2, g / 2, b / 2, disable_rest);
+}
+
+void LedManager_Set_AbletonColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest)
+{
+	// uint32_t color = ableton_rgb_colors[data3 % 128];
+	// TODO : use array (tried it but it crashes);
+	uint32_t color = LedManager_GetAbletonColor(color_index);
 	uint8_t r = (uint8_t)((color & 0xFF0000) >> 16);
 	uint8_t g = (uint8_t)((color & 0x00FF00) >> 8);
 	uint8_t b = (uint8_t)((color & 0x0000FF));
@@ -392,9 +539,9 @@ void Leds_Play_Christmas()
 		// all off except i
 		for(uint8_t l = 0; l < 9; l++)
 		{
-				led[8-l].r = rand() % 128;
-				led[8-l].g = rand() % 128;
-				led[8-l].b = rand() % 128;
+			led[8-l].r = rand() % 128;
+			led[8-l].g = rand() % 128;
+			led[8-l].b = rand() % 128;
 		}
 
 		ws2812_setleds(led, 9);

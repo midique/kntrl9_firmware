@@ -9,16 +9,29 @@
 
 void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
-	// Value can range from 0 to 1024
-	switch(ptrKnob->midi_message_type)
-	{
-		case MIDI_MESSAGE_TYPE_CC:
-			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			break;
-		case MIDI_MESSAGE_TYPE_CC_14_BIT:
-			ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			break;
-	}
+	// Works
+	ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number % 16, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+	// Does not work 
+	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+	// TODO importang Figure out why!!! 
+
+
+	//// Value can range from 0 to 1024
+	//switch(ptrKnob->midi_message_type)
+	//{
+		//case MIDI_MESSAGE_TYPE_CC:
+			//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+			//break;
+		//case MIDI_MESSAGE_TYPE_CC_14_BIT:
+			//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+			//break;
+		//case MIDI_MESSAGE_TYPE_NRPN:
+			//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+			//break;
+		//default:
+			//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+			//break;
+	//}
 }
 
 void mode_manual_handle_button_release(kntrl9_t *ptrKntrl9, button_t button)
@@ -54,8 +67,9 @@ void mode_manual_init(kntrl9_t *ptrKntrl9)
 	
 	ptrKntrl9->mode_settings = Settings_GetModeSettings(ptrKntrl9->template_index);
 	
+	// Apply LEDs
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		LedManager_Set_ColorIndex(0, i, ptrKntrl9->mode_settings.led_color[i], false);
+		LedManager_Set_ColorIndex(0, i, ptrKntrl9->mode_settings.led_color_index[i], false);
 	}
 }

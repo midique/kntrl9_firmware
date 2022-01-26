@@ -1,7 +1,7 @@
 #ifndef _KNTRL9_H_
 #define _KNTRL9_H_
 
-	#define HISTORY_SIZE 1
+	#define HISTORY_SIZE 2
 
 	#include "Settings/Settings.h"
 
@@ -61,7 +61,7 @@
 		global_settings_t global_settings;
 		mode_settings_t mode_settings;
 		uint8_t selected_mode; //< The selected mode index (user selected, not active yet)
-		uint8_t mode; //< The currently active mode index
+		uint8_t mode; //< The currently active mode
 		int8_t template_index; //< The currently active template for manual mode
 		int8_t selected_template_index; //< The selected template for manual mode
 		uint8_t state;

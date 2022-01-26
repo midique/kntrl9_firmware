@@ -344,7 +344,7 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 				if(HISTORY_SIZE == 1)
 				{
 					// TODO either remove this 
-					int16_t diff = ptrKnob->last_read_value - newValue;
+					int16_t diff = newValue - ptrKnob->last_read_value;
 					
 					if(diff >= ADC_DIFF_THRESHOLD || diff <= -ADC_DIFF_THRESHOLD)
 					{
@@ -353,7 +353,7 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 						// Update the previous value to compare with the next round
 						ptrKnob->last_read_value = newValue;
 											
-						// callback to handle knob value
+						// callback to handle knob value 
 						callback(ptrKnob, newValue);
 					}
 				}

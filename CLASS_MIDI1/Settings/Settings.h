@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 21
+#define PROGD_FLAG 22
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of templates (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
@@ -22,7 +22,7 @@
 
 /* The number of tracks. A track is a unit containing an LED, three knobs and a fader. */
 #define NUM_TRACKS 9
-/* The number of rows (including knobs and faders) */
+/* The number of rows (including knobs and faders, excluding LEDs) */
 #define NUM_ROWS 4
 /* LED SETTINGS */
 #define NUM_LEDS 9
@@ -43,8 +43,10 @@
 #define MODE_MANUAL 32
 #define MODE_ABLETON 64
 
-#define MIDI_MESSAGE_TYPE_CC 0
-#define MIDI_MESSAGE_TYPE_CC_14_BIT 1
+#define MIDI_MESSAGE_TYPE_DISABLED 0
+#define MIDI_MESSAGE_TYPE_CC 1
+#define MIDI_MESSAGE_TYPE_CC_14_BIT 2
+#define MIDI_MESSAGE_TYPE_NRPN 3
 
 /* For debugging purposes. Set to false before release. */
 #define ENABLE_DEBUG_LIGHTS true
@@ -61,8 +63,9 @@ typedef struct {
 typedef struct {
 	knob_settings_t knob_settings[NUM_TRACKS * NUM_ROWS];
 	knob_settings_t button_settings[NUM_BUTTONS]; //< Settings for the two push buttons (except the shift button)
-	unsigned long knob_message_types; //< 32 bits to save 27 boolean modes (will be expanded later)
-	uint8_t led_color[NUM_LEDS]; //< Integer value indicating the color
+	uint64_t knob_message_types_1; //< 64 bits to save two bits for each of the first 32/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
+	uint8_t knob_message_types_2; //< 8 bits to save two bits for each of the last 4/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
+	uint8_t led_color_index[NUM_LEDS]; //< Integer value indicating the color
 } mode_settings_t;
 
 typedef struct {
@@ -76,7 +79,7 @@ typedef struct {
 } settings_t;
 
 typedef struct {
-	uint8_t dummy; // To occupy address 0
+	uint8_t dummy; //< To occupy address 0
 	settings_t settings;
 } eevars_t;
 
@@ -84,7 +87,7 @@ extern eevars_t EEMEM eevars;
 extern global_settings_t global_settings;
 extern mode_settings_t mode_settings;
 
-void Settings_Init();
+void Settings_Init(bool reset_to_factory_defaults);
 
 mode_settings_t Settings_GetModeSettings(uint8_t mode_index);
 mode_settings_t Settings_GetAbletonModeSettings();
@@ -92,8 +95,8 @@ mode_settings_t Settings_GetAbletonModeSettings();
 global_settings_t Settings_GetGlobalSettings();
 void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 
-bool Settings_GetBit(unsigned long source, uint8_t bit_index);
-void Settings_SetBit(unsigned long *source, uint8_t bit_index, bool value);
+uint8_t Settings_GetKnobType(mode_settings_t *settings, uint8_t knob_index);
+void Settings_SetKnobType(mode_settings_t *settings, uint8_t knob_index, uint8_t value);
 
 bool Settings_EEPROM_is_programmed();
 
