@@ -6,6 +6,7 @@
  */ 
 
 #include "KNTRL9MK2.h"
+#include <stdbool.h>
 
 void HAL_Init_Serial()
 {
@@ -31,6 +32,9 @@ void HAL_USART_Transmit(unsigned char data)
 	UDR1 = ~data;
 }
 
+/**
+ * Gets a reference to a knob by giving the current multiplexer/hardware address parameters
+ */
 knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t input_index)
 {
 	uint8_t track_index = 0;
@@ -40,15 +44,16 @@ knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t inpu
 	{
 		case MASTER_INDEX:
 			track_index = 8; // Master
+			
 			switch(input_index)
 			{
-				case Y3:
+				case Y5:
 				row_index = 0;
 				break;
-				case Y5:
+				case Y6:
 				row_index = 1;
 				break;
-				case Y6:
+				case Y3:
 				row_index = 2;
 				break;
 				case Y7:
@@ -298,21 +303,22 @@ void HAL_InitKnobs(void)
 	// internal pull up resistors are deselected
 }
 
+/* TODO This function does not belong here. Move back to the right file. */
 void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
 	int8_t multiplexer_select;
 	
-	// there are 4 multiplexers
+	// there are 5 multiplexers
 	for (uint8_t mi = 0; mi < NUM_MULTIPLEXERS; mi++)
 	{
-		if (mi == MASTER_INDEX) break;
-
 		// Read from correct multiplexer chip
 		HAL_SetMultiplexer(mi);
 	
 		// Go through each multiplexer input 
 		for (uint8_t si = 0; si < 8; si++)
 		{
+			if (mi == MASTER_INDEX && si > 3) break;
+
 			multiplexer_select = HAL_GetMultiplexerSelect(mi, si);
 			
 			if(multiplexer_select >= 0)
@@ -334,7 +340,7 @@ void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 				// Wait for conversion to complete
 				while ((ADCSRA & (1 << ADSC)) == 1);
 			
-				knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, si);
+				knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, multiplexer_select);
 				ptrKnob->has_changed = false;
 							
 				// TODO stuff down here should go elsewhere

@@ -139,33 +139,6 @@ int main(void)
 
 	GlobalInterruptEnable();
 	
-	// This is a test to send data over USART for logging purposes 
-	////for (;;)
-	////{
-		////LedManager_Set_Color(0, 1, 127, 127, 0, true);
-////
-		////HAL_USART_Transmit('W');
-		////Delay_MS(50);
-		////HAL_USART_Transmit(0);
-////
-		////LedManager_Set_Color(0, 1, 0, 0, 0, true);
-////
-		////Delay_MS(500);
-	////}
-////
-	////for (;;)
-	////{
-		////LedManager_Set_Color(0, 1, 127, 127, 0, true);
-////
-		////MIDI_SendCC(0, 1, 122, 0);
-		////
-		////Delay_MS(1000);
-////
-		////LedManager_Set_Color(0, 1, 0, 0, 0, true);
-////
-		////Delay_MS(1000);
-	////}
-	
 	for (;;)
 	{
 		// Uncomment to test the push buttons

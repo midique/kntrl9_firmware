@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 22
+#define PROGD_FLAG 23
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of templates (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
