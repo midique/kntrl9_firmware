@@ -75,8 +75,6 @@
 #include <util/delay.h>
 #include "../KNTRL9.h"
 
-#define ADC_DIFF_THRESHOLD 5
-
 /**
  * Initializes the hardware layer. Sets up the ports etc.
  */
@@ -88,13 +86,31 @@ void HAL_Init();
 void HAL_USART_Transmit(unsigned char data);
 
 /**
- * Reads all multiplexer values and calls the callback function with the read value
- */
-void HAL_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
-
-/**
  * Read the value from the given address (PORTD). This method should be reworked (caller should be address-agnostic)
  */
 bool HAL_ReadButton(uint8_t address);
+
+/**
+ * Returns the knob_t object for the given multiplexer and input index
+ */
+knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t input_index);
+
+/*
+ * Reads a value from the ADC on port D given the index of the pin
+ */
+uint16_t HAL_AnalogReadD(uint8_t select_index);
+
+/*
+ * Gets the Select address of the multiplexer given the multiplexer index and the select index. This is only different for the 
+ * master channel. Usually this is select_index.
+ */
+int8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index);
+
+
+/*
+ * Sets the correct multiplexer to read from.
+ */
+void HAL_SetMultiplexer(uint8_t multiplexer_index);
+
 
 #endif /* HAL_H_ */

@@ -11,8 +11,11 @@
 #define MAX_VALUE   127
 #define LED_PIN     6
 
+#define FADERS_INDEX 3
+#define MASTER_INDEX 4
+
 // The diff that triggers a knob change (+/-)
-#define DIFF_THRESHOLD 2
+#define KNOB_DIFF_THRESHOLD 5
 
 #include <stdint.h>
 #include <avr/builtins.h>
@@ -23,11 +26,12 @@
 #include <util/delay.h>
 #include <stdbool.h>
 #include "KNTRL9.h"
+#include "HAL/KNTRL9MK2.h"
 
 void Knobs_Init(void);
 uint16_t knob_read();
 void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number);
-uint16_t UpdateKnobValue(knob_t *knob, uint16_t value, uint16_t max);
-uint16_t GetLinearValue(uint16_t logaritmic_value, uint16_t max);
+void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
+
 
 #endif /* KNOBS_H_ */

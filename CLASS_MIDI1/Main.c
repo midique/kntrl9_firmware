@@ -416,39 +416,39 @@ void StartDFUMode()
 	// Jump to DFU
 	asm volatile("jmp 0x7000");
 }
-
-/** This method has a nasty bug that resets the whole device. Do not use unless you fix this. */
-void LogMessage(char* string)
-{
-	if(PRINTDEBUGSHIZZLE)
-	{
-		int length = 0;
-		for (int i = 1; string[i] != '\0'; i++)
-		{
-			// TODO there must be a better way but screw it
-			length = i;
-		}
-		
-		uint8_t message[2 + (length * 2) + 1];
-		message[0] = 0xF0; //< SYSEX start
-		message[1] = 0x78; //< Indicates a log message
-		
-		for (int i = 0; i <= length; i++)
-		{
-			// Split byte into two (LSB, MSB) to fit it into MIDI messages
-			message[(i*2)+2] = (string[i] & 0xF0) >> 4;
-			message[(i*2)+3] = (string[i] & 0x0F);
-		}
-
-		message[2 + (length * 2)] = 0xF7; //< SYSEX end
-		
-		SendSysex(0, message, sizeof(message)/sizeof(uint8_t));
-	}
-}
+////
+/////** This method has a nasty bug that resets the whole device. Do not use unless you fix this. */
+////void LogMessage(char* string)
+////{
+	////if(PRINTDEBUGSHIZZLE)
+	////{
+		////int length = 0;
+		////for (int i = 1; string[i] != '\0'; i++)
+		////{
+			////// TODO there must be a better way but screw it
+			////length = i;
+		////}
+		////
+		////uint8_t message[2 + (length * 2) + 1];
+		////message[0] = 0xF0; //< SYSEX start
+		////message[1] = 0x78; //< Indicates a log message
+		////
+		////for (int i = 0; i <= length; i++)
+		////{
+			////// Split byte into two (LSB, MSB) to fit it into MIDI messages
+			////message[(i*2)+2] = (string[i] & 0xF0) >> 4;
+			////message[(i*2)+3] = (string[i] & 0x0F);
+		////}
+////
+		////message[2 + (length * 2)] = 0xF7; //< SYSEX end
+		////
+		////SendSysex(0, message, sizeof(message)/sizeof(uint8_t));
+	////}
+////}
 
 void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
-	HAL_ReadValues(ptrKntrl9, callback);
+	Knob_ReadValues(ptrKntrl9, callback);
 }
 
 /** Event handler for the library USB Connection event. */

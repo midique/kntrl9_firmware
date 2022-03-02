@@ -13,7 +13,7 @@ void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 	ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number % 16, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 	// Does not work 
 	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-	// TODO importang Figure out why!!! 
+	// TODO important Figure out why!!! 
 
 
 	//// Value can range from 0 to 1024

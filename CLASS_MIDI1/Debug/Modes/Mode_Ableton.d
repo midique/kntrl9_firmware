@@ -6,7 +6,7 @@ Modes/Mode_Ableton.d Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\inttypes.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\gcc\avr\5.4.0\include\stdint.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\stdint.h \
- C:\Program\ Files\ (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include/avr/iom32u4.h \
+ C:\Program\ Files\ (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include/avr/iom32u4.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\portpins.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\common.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\version.h \
@@ -125,13 +125,12 @@ Modes/Mode_Ableton.d Modes/Mode_Ableton.o: ../Modes/Mode_Ableton.c \
  ../Modes/../Modes/../LedManager.h \
  ../Modes/../Modes/../Settings/Settings.h ../Modes/../Modes/../Knobs.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- ../Modes/../Modes/../KNTRL9.h ../Modes/../Modes/../Button.h \
+ ../Modes/../Modes/../KNTRL9.h ../Modes/../Modes/../HAL/KNTRL9MK2.h \
+ ../Modes/../Modes/../HAL/../KNTRL9.h ../Modes/../Modes/../Button.h \
  ../Modes/../Modes/../Main.h ../Modes/../Modes/../MIDI.h \
  ../Modes/../Modes/../Descriptors.h ../Modes/../Modes/../Track.h \
  ../Modes/../Modes/../State.h ../Modes/../Modes/../functions.h \
- ../Modes/../Modes/../Modes/Modes.h ../Modes/../Modes/../HAL/KNTRL9MK2.h \
- ../Modes/../Modes/../HAL/../KNTRL9.h \
- ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
+ ../Modes/../Modes/../Modes/Modes.h ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
  ../src/LUFA/LUFA/Drivers/Board/Buttons.h ../Modes/../Modes/../Knobs.h \
@@ -159,7 +158,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\stdint.h:
 
-C:\Program\ Files\ (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include/avr/iom32u4.h:
+C:\Program\ Files\ (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include/avr/iom32u4.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\portpins.h:
 
@@ -405,6 +404,10 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 ../Modes/../Modes/../KNTRL9.h:
 
+../Modes/../Modes/../HAL/KNTRL9MK2.h:
+
+../Modes/../Modes/../HAL/../KNTRL9.h:
+
 ../Modes/../Modes/../Button.h:
 
 ../Modes/../Modes/../Main.h:
@@ -420,10 +423,6 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 ../Modes/../Modes/../functions.h:
 
 ../Modes/../Modes/../Modes/Modes.h:
-
-../Modes/../Modes/../HAL/KNTRL9MK2.h:
-
-../Modes/../Modes/../HAL/../KNTRL9.h:
 
 ../src/LUFA/LUFA/Drivers/Board/LEDs.h:
 
