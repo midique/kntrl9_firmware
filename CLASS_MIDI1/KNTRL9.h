@@ -1,7 +1,7 @@
 #ifndef _KNTRL9_H_
 #define _KNTRL9_H_
 
-	#define HISTORY_SIZE 2
+	#define HISTORY_SIZE 1
 
 	#include "Settings/Settings.h"
 
@@ -23,19 +23,19 @@
 
 	typedef struct
 	{
-		uint8_t history_index;
-		
-		uint8_t last_read_value;
+
+		uint16_t last_read_value; /**< The last read (raw) value from the ADC */
 	
+		uint8_t value_history_index;
 		uint16_t value_history[HISTORY_SIZE];
-		uint16_t value_history_total;
+		uint16_t value_history_sum; /**< The sum of all values in the array */
+		uint8_t value_history_size; /**< The active size of the array. 0 means there are no (current) values in the array (for instance when the device is reset) */
 		uint16_t value_average;
 		uint16_t previous_value_average;
 			
 		bool has_changed;
 		
-		// The last sent value
-		uint16_t last_sent_value;
+		uint16_t last_sent_value; /**< The last sent value */
 	
 		// The MIDI channel number (0-15 = 1-16)
 		uint8_t midi_channel_number;

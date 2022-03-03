@@ -17,6 +17,9 @@
 // The diff that triggers a knob change (+/-)
 #define KNOB_DIFF_THRESHOLD 5
 
+// The diff that is considered an outlier
+#define KNOB_DIFF_OUTLIER 20
+
 #include <stdint.h>
 #include <avr/builtins.h>
 #include <avr/io.h>

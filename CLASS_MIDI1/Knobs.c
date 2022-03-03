@@ -13,6 +13,28 @@ void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_numb
 	knob->midi_control_number = control_number;
 }
 
+void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
+{
+	// The size of the array is now 1
+	ptrKnob->value_history_size = 1;
+	
+	// Point to the first item
+	ptrKnob->value_history_index = 0;
+	
+	ptrKnob->value_history[ptrKnob->value_history_index] = newValue;
+
+	// Fill the array with the new values
+	//for (uint8_t i = 0; i < HISTORY_SIZE; i++)
+	//{
+		//ptrKnob->value_history[i] = newValue;
+	//}
+	
+	ptrKnob->last_read_value = newValue;
+	ptrKnob->value_history_sum = HISTORY_SIZE * newValue;
+	ptrKnob->previous_value_average = newValue;
+	ptrKnob->value_average = newValue;
+}
+
 void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
 	int8_t multiplexer_select;
@@ -39,7 +61,6 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 				
 				if(HISTORY_SIZE == 1)
 				{
-					// TODO either remove this
 					int16_t diff = newValue - ptrKnob->last_read_value;
 					
 					if(diff >= KNOB_DIFF_THRESHOLD || diff <= -KNOB_DIFF_THRESHOLD)
@@ -55,38 +76,72 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 				}
 				else
 				{
-					// TODO Or this
-					// subtract the last reading:
-					ptrKnob->value_history_total -= ptrKnob->value_history[ptrKnob->history_index];
-
-					ptrKnob->value_history[ptrKnob->history_index] = newValue;
-
-					// add the reading to the total:
-					ptrKnob->value_history_total += ptrKnob->value_history[ptrKnob->history_index];
-
-					// advance to the next position in the array:
-					ptrKnob->history_index++;
-
-					// if we're at the end of the array...
-					if (ptrKnob->history_index >= HISTORY_SIZE)
+					// If this is the very first read. Just add it to the list and return (no callback)
+					if (ptrKnob->value_history_size == 0)
 					{
-						// ...wrap around to the beginning:
-						ptrKnob->history_index = 0;
+						// Reset history
+						ptrKnob->value_history_index = 0;
+						
+						Knob_ResetReadings(ptrKnob, newValue);
+						
+						return;
 					}
-
-					// calculate the average:
-					ptrKnob->value_average = ptrKnob->value_history_total / HISTORY_SIZE;
 					
-					int16_t diff = ptrKnob->value_average - ptrKnob->previous_value_average;
+					int16_t diff_with_last = ptrKnob->last_read_value - newValue;
 
-					if(diff >= KNOB_DIFF_THRESHOLD || diff <= -KNOB_DIFF_THRESHOLD)
+					// If the new value is an outlier (a big difference with the last value), immediately use value and reset the array.
+					if(diff_with_last >= KNOB_DIFF_OUTLIER || diff_with_last <= -KNOB_DIFF_OUTLIER)
 					{
 						ptrKnob->has_changed = true;
-						// Update the previous average to compare with the next round
-						ptrKnob->previous_value_average = ptrKnob->value_average;
 						
-						// callback to handle knob value
-						callback(ptrKnob, ptrKnob->value_average);
+						// Callback with the new value
+						callback(ptrKnob, newValue);
+						
+						// Reset the reading so we don't screw up the average
+						Knob_ResetReadings(ptrKnob, newValue);
+					}
+					else
+					{
+						// Otherwise use smooth operation moving average
+						
+						// subtract the last reading:
+						ptrKnob->value_history_sum -= ptrKnob->value_history[ptrKnob->value_history_index];
+
+						ptrKnob->value_history[ptrKnob->value_history_index] = newValue;
+
+						// add the reading to the total:
+						ptrKnob->value_history_sum += ptrKnob->value_history[ptrKnob->value_history_index];
+
+						// advance to the next position in the array:
+						ptrKnob->value_history_index++;
+
+						// if we're at the end of the array...
+						if (ptrKnob->value_history_index >= HISTORY_SIZE)
+						{
+							// ...wrap around to the beginning:
+							ptrKnob->value_history_index = 0;
+						}
+
+						// calculate the average:
+						ptrKnob->value_average = ptrKnob->value_history_sum / HISTORY_SIZE;
+					
+						int16_t diff_with_average = ptrKnob->value_average - ptrKnob->previous_value_average;
+
+						if(diff_with_average >= KNOB_DIFF_THRESHOLD || diff_with_average <= -KNOB_DIFF_THRESHOLD)
+						{
+							ptrKnob->has_changed = true;
+							// Update the previous average to compare with the next round
+							ptrKnob->previous_value_average = ptrKnob->value_average;
+						
+							// callback to handle knob value
+							callback(ptrKnob, ptrKnob->value_average);
+						}
+						
+						// Now that we added a new value to the array, increment the size if we haven't reached the max size yet
+						if (ptrKnob->value_history_size < HISTORY_SIZE)
+						{
+							ptrKnob->value_history_size++;
+						}
 					}
 				}
 			}

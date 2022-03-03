@@ -34,7 +34,7 @@ void Track_Apply_Settings(kntrl9_t *ptrKntrl9)
 			ptrKntrl9->tracks[track_index].knobs[b].midi_control_number = ptrKntrl9->mode_settings.knob_settings[button_index].cc_id;
 			ptrKntrl9->tracks[track_index].knobs[b].midi_channel_number = ptrKntrl9->mode_settings.knob_settings[button_index].cc_channel;
 			ptrKntrl9->tracks[track_index].knobs[b].midi_message_type = Settings_GetKnobType(&(ptrKntrl9->mode_settings), button_index);
-			ptrKntrl9->tracks[track_index].knobs[b].history_index = 0;
+			ptrKntrl9->tracks[track_index].knobs[b].value_history_index = 0;
 			
 			for(int j = 0; j < HISTORY_SIZE; j++)
 			{
