@@ -43,8 +43,8 @@ void Button_Apply_Settings(kntrl9_t *ptrKntrl9)
 	// TODO The idea was to use a pointer to settings (see above). That somehow doesn't work. See if that can be fixed and remove this.
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{
-		ptrKntrl9->buttons[button_index].midi_channel = ptrKntrl9->mode_settings.button_settings[button_index].cc_channel;
-		ptrKntrl9->buttons[button_index].midi_cc_identifier = ptrKntrl9->mode_settings.button_settings[button_index].cc_id;
+		ptrKntrl9->buttons[button_index].midi_channel = ptrKntrl9->mode_settings.button_settings[button_index].val4;
+		ptrKntrl9->buttons[button_index].midi_cc_identifier = ptrKntrl9->mode_settings.button_settings[button_index].val1;
 	}
 }
 

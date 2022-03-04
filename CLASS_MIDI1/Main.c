@@ -126,6 +126,7 @@ int main(void)
 	// For now, this actually just sets the current state to BOOTING.
 	State_Init();
 	
+	// Loads the settings from the EEPROM. If the argument is true, will first overwrite the settings with the factory defaults.
 	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
 	
 	ccHandler = NULL;
@@ -148,6 +149,7 @@ int main(void)
 		Leds_PlayIntro();
 		
 		kntrl9.global_settings = Settings_GetGlobalSettings();
+		kntrl9.mode_settings = Settings_GetModeSettings(kntrl9.mode);
 		kntrl9.state = STATE_NORMAL;
 
 		// Initializes the tracks (will set the correct MIDI CC channels etc.)
@@ -176,12 +178,6 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 	
 	switch(command)
 	{
-		case 0x10:
-		// Update knob address
-		//  SYSEX  VIRTCABLE COMMAND  COLUMN   ROW   ADDRESS
-		// <0xF0 | virtcable> <0x10 | column> <row> <address>
-		Knob_Set_Address(&ptrKntrl9->tracks[ptrBuffer[2]-1].knobs[ptrBuffer[1]-1], ptrBuffer[3], ptrBuffer[4]);
-		break;
 		case 0x20:
 		// Set channel color
 		// <0xF0 | virtcable> <0x20 | column> <red> <green> <blue>
@@ -243,24 +239,25 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			for(uint8_t i = 0; i < NUM_ROWS * NUM_TRACKS; i++)
 			{
 				// knob settings are formed using 5 bytes: 
-				// CC_CHANNEL CC_ID VAL1 VAL2 TYPE (0-3)
-				ms.knob_settings[i].cc_channel = ptrBuffer[offset + (i * 5)];
-				ms.knob_settings[i].cc_id = ptrBuffer[offset + (i * 5) + 1];
-				ms.knob_settings[i].val1 = ptrBuffer[offset + (i * 5) + 2];
-				ms.knob_settings[i].val2 = ptrBuffer[offset + (i * 5) + 3];
+				ms.knob_settings[i].val1 = ptrBuffer[offset + (i * 5)];
+				ms.knob_settings[i].val2 = ptrBuffer[offset + (i * 5) + 1];
+				ms.knob_settings[i].val3 = ptrBuffer[offset + (i * 5) + 2];
+				ms.knob_settings[i].val4 = ptrBuffer[offset + (i * 5) + 3];
 				
 				// Type is saved differently (to save EEPROM memory).
-				// Settings_SetKnobType(&ms, i, ptrBuffer[i * 4 + offset + 4]);
-				Settings_SetKnobType(&ms, i, MIDI_MESSAGE_TYPE_CC);
+				uint8_t message_type = ptrBuffer[offset + (i * 5) + 4];
+				Settings_SetKnobType(&ms, i, message_type);
 			}
 
 			// Write to EEPROM at location
 			Settings_Save_Mode_Settings(template_index, ms);
 
+			// Load the new template by resetting the mode
+			if(ptrKntrl9->mode == MODE_ABLETON) ptrKntrl9->mode = MODE_ABLETON_INIT;
+			if(ptrKntrl9->mode == MODE_MANUAL) ptrKntrl9->mode = MODE_MANUAL_INIT;
+
 			// Blink to indicate that she settings have been saved successfully
 			LedManager_Blink(127, 127, 127, 2, 100);
-			
-			// Load the new template
 		}
 		break;
 		case 0x60:

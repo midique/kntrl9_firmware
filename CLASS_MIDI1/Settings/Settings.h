@@ -53,10 +53,10 @@
 
 /* Knob settings contain the CC options for a knob */
 typedef struct {
-	uint8_t cc_id;
-	uint8_t cc_channel;
 	uint8_t val1;
 	uint8_t val2;
+	uint8_t val3;
+	uint8_t val4;
 } knob_settings_t;
 
 // TODO: Channel number can be cut in half when using nibbles

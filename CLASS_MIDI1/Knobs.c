@@ -7,11 +7,11 @@
 
 #include "Knobs.h"
 
-void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number)
-{
-	knob->midi_channel_number = channel_number;
-	knob->midi_control_number = control_number;
-}
+//void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number)
+//{
+	//knob->midi_channel_number = channel_number;
+	//knob->midi_control_number = control_number;
+//}
 
 void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
 {

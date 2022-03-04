@@ -10,7 +10,7 @@
 void mode_ableton_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
 	// 14 bits expects a value between 0-1024.
-	ptrKnob->last_sent_value = MIDI_Send14BitsCC(LIVE_MIDI_CHANNEL, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+	ptrKnob->last_sent_value = MIDI_Send14BitsCC(LIVE_MIDI_CHANNEL, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 }
 
 void mode_ableton_handle_button_release(kntrl9_t *ptrKntrl9, button_t button)

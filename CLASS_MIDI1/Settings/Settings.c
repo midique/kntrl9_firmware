@@ -43,8 +43,8 @@ void Settings_Init(bool reset_to_factory_defaults)
 					// Set the knob message type bit to CC
 					Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
-					mode_settings.knob_settings[knob_index].cc_channel = template_index;
-					mode_settings.knob_settings[knob_index].cc_id = knob_index;
+					mode_settings.knob_settings[knob_index].val4 = template_index;
+					mode_settings.knob_settings[knob_index].val1 = knob_index;
 				}
 			}
 			
@@ -52,17 +52,17 @@ void Settings_Init(bool reset_to_factory_defaults)
 			{
 				if(button_index == SHIFT_BUTTON_INDEX)
 				{
-					mode_settings.button_settings[button_index].cc_channel = -1;
-					mode_settings.button_settings[button_index].cc_id = -1;
-					mode_settings.button_settings[button_index].val1 = 0;
+					mode_settings.button_settings[button_index].val4 = -1;
+					mode_settings.button_settings[button_index].val1 = -1;
 					mode_settings.button_settings[button_index].val2 = 0;
+					mode_settings.button_settings[button_index].val3 = 0;
 				}
 				else
 				{
-					mode_settings.button_settings[button_index].cc_channel = template_index;
-					mode_settings.button_settings[button_index].cc_id = 69 + button_index;
-					mode_settings.button_settings[button_index].val1 = 0;
-					mode_settings.button_settings[button_index].val2 = 127;
+					mode_settings.button_settings[button_index].val4 = template_index;
+					mode_settings.button_settings[button_index].val1 = 69 + button_index;
+					mode_settings.button_settings[button_index].val2 = 0;
+					mode_settings.button_settings[button_index].val3 = 127;
 				}
 			}
 			
@@ -110,8 +110,8 @@ mode_settings_t Settings_GetAbletonModeSettings()
 			// Set the knob message type bit to CC
 			Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
-			mode_settings.knob_settings[knob_index].cc_channel = LIVE_MIDI_CHANNEL;
-			mode_settings.knob_settings[knob_index].cc_id = knob_index;
+			mode_settings.knob_settings[knob_index].val1 = knob_index;
+			mode_settings.knob_settings[knob_index].val4 = LIVE_MIDI_CHANNEL;
 		}
 	}
 			
@@ -119,17 +119,17 @@ mode_settings_t Settings_GetAbletonModeSettings()
 	{
 		if(button_index == SHIFT_BUTTON_INDEX)
 		{
-			mode_settings.button_settings[button_index].cc_channel = -1;
-			mode_settings.button_settings[button_index].cc_id = -1;
-			mode_settings.button_settings[button_index].val1 = 0;
+			mode_settings.button_settings[button_index].val1 = -1;
 			mode_settings.button_settings[button_index].val2 = 0;
+			mode_settings.button_settings[button_index].val3 = 0;
+			mode_settings.button_settings[button_index].val4 = -1;
 		}
 		else
 		{
-			mode_settings.button_settings[button_index].cc_channel = LIVE_MIDI_CHANNEL;
-			mode_settings.button_settings[button_index].cc_id = 69 + button_index;
-			mode_settings.button_settings[button_index].val1 = 0;
-			mode_settings.button_settings[button_index].val2 = 127;
+			mode_settings.button_settings[button_index].val1 = 69 + button_index;
+			mode_settings.button_settings[button_index].val2 = 0;
+			mode_settings.button_settings[button_index].val3 = 127;
+			mode_settings.button_settings[button_index].val4 = LIVE_MIDI_CHANNEL;
 		}
 	}
 	
@@ -150,11 +150,12 @@ void Settings_SetKnobType(mode_settings_t *settings, uint8_t knob_index, uint8_t
 {
 	if (knob_index < 32)
 	{
-		settings->knob_message_types_1 |= (value << (knob_index * 2)) & (3 << (knob_index * 2));
+		uint64_t bit_mask = (3 << (knob_index * 2));
+		settings->knob_message_types_1 = (settings->knob_message_types_1 & (~bit_mask)) | (value << (knob_index * 2));
 	}
 	else
 	{
-		settings->knob_message_types_1 |= (value << ((knob_index - 32) * 2)) & (3 << ((knob_index - 32) * 2));
+		settings->knob_message_types_2 |= (value << ((knob_index - 32) * 2)) & (3 << ((knob_index - 32) * 2));
 	}
 }
 
@@ -164,8 +165,10 @@ uint8_t Settings_GetKnobType(mode_settings_t *settings, uint8_t knob_index)
 {
 	if (knob_index < 32)
 	{
+		uint64_t bit_mask = (3 << (knob_index * 2));
+
 		// Shift the value into knob_message_types_1 using a shifted 3 (0b11) as mask
-		return (settings->knob_message_types_1 & (3 << (knob_index * 2))) >> (knob_index * 2);
+		return (settings->knob_message_types_1 & bit_mask) >> (knob_index * 2);
 	}
 	else
 	{

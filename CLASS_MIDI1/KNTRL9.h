@@ -23,7 +23,6 @@
 
 	typedef struct
 	{
-
 		uint16_t last_read_value; /**< The last read (raw) value from the ADC */
 	
 		uint8_t value_history_index;
@@ -32,16 +31,18 @@
 		uint8_t value_history_size; /**< The active size of the array. 0 means there are no (current) values in the array (for instance when the device is reset) */
 		uint16_t value_average;
 		uint16_t previous_value_average;
+		
+		knob_settings_t *ptrKnobSettings;
 			
 		bool has_changed;
 		
 		uint16_t last_sent_value; /**< The last sent value */
 	
 		// The MIDI channel number (0-15 = 1-16)
-		uint8_t midi_channel_number;
+		// uint8_t midi_channel_number;
 	
 		// The MIDI control number for CC (0-127)
-		uint8_t midi_control_number;
+		//uint8_t midi_control_number;
 	
 		uint8_t midi_message_type;
 	} knob_t;

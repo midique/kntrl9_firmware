@@ -10,28 +10,32 @@
 void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
 	// Works
-	ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number % 16, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
+	
 	// Does not work 
 	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 	// TODO important Figure out why!!! 
 
-
-	//// Value can range from 0 to 1024
-	//switch(ptrKnob->midi_message_type)
-	//{
-		//case MIDI_MESSAGE_TYPE_CC:
-			//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			//break;
-		//case MIDI_MESSAGE_TYPE_CC_14_BIT:
-			//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			//break;
-		//case MIDI_MESSAGE_TYPE_NRPN:
-			//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			//break;
-		//default:
-			//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-			//break;
-	//}
+	// Value can range from 0 to 1024
+	switch(ptrKnob->midi_message_type)
+	{
+		case MIDI_MESSAGE_TYPE_CC:
+			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			break;
+		case MIDI_MESSAGE_TYPE_CC_14_BIT:
+			ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			break;
+		case MIDI_MESSAGE_TYPE_NRPN:
+			if (ptrKnob->ptrKnobSettings->val2 != 0 || ptrKnob->ptrKnobSettings->val3 != 0)
+			{
+				val = ptrKnob->ptrKnobSettings->val2 + (((ptrKnob->ptrKnobSettings->val3 - ptrKnob->ptrKnobSettings->val2) / 1024.0) * val);
+			}
+			
+			ptrKnob->last_sent_value = MIDI_SendNRPN(0, ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			break;
+		default:
+			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			break;
+	}
 }
 
 void mode_manual_handle_button_release(kntrl9_t *ptrKntrl9, button_t button)
