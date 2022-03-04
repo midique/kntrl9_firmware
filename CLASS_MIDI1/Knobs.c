@@ -1,17 +1,16 @@
 /*
- * Knobs.cpp
- *
- * Created: 20/04/2020 15:34:28
- *  Author: Koen
- */ 
+* Knobs.cpp
+*
+* Created: 20/04/2020 15:34:28
+*  Author: Koen
+*/
 
 #include "Knobs.h"
 
-//void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number)
-//{
-	//knob->midi_channel_number = channel_number;
-	//knob->midi_control_number = control_number;
-//}
+void Knobs_Init(kntrl9_t *ptrKntrl9)
+{
+	Knobs_Apply_Settings(ptrKntrl9);
+}
 
 void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
 {
@@ -26,7 +25,7 @@ void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
 	// Fill the array with the new values
 	//for (uint8_t i = 0; i < HISTORY_SIZE; i++)
 	//{
-		//ptrKnob->value_history[i] = newValue;
+	//ptrKnob->value_history[i] = newValue;
 	//}
 	
 	ptrKnob->last_read_value = newValue;
@@ -35,7 +34,7 @@ void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
 	ptrKnob->value_average = newValue;
 }
 
-void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
+void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
 	int8_t multiplexer_select;
 	
@@ -56,6 +55,7 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 			{
 				uint16_t newValue = HAL_AnalogReadD(multiplexer_select);
 				
+				// Get the corresponding knob for this hardware address
 				knob_t *ptrKnob = HAL_GetKnob(ptrKntrl9, mi, multiplexer_select);
 				ptrKnob->has_changed = false;
 				
@@ -124,7 +124,7 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 
 						// calculate the average:
 						ptrKnob->value_average = ptrKnob->value_history_sum / HISTORY_SIZE;
-					
+						
 						int16_t diff_with_average = ptrKnob->value_average - ptrKnob->previous_value_average;
 
 						if(diff_with_average >= KNOB_DIFF_THRESHOLD || diff_with_average <= -KNOB_DIFF_THRESHOLD)
@@ -132,7 +132,7 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 							ptrKnob->has_changed = true;
 							// Update the previous average to compare with the next round
 							ptrKnob->previous_value_average = ptrKnob->value_average;
-						
+							
 							// callback to handle knob value
 							callback(ptrKnob, ptrKnob->value_average);
 						}
@@ -145,6 +145,23 @@ void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 					}
 				}
 			}
+		}
+	}
+}
+
+void Knobs_Apply_Settings(kntrl9_t *ptrKntrl9)
+{
+	for (uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
+	{
+		// Load the knob settings from the current mode settings into the knobs
+		// TODO : Save memory by retrieving the settings on value change instead of assigning them on mode update (but test performance first).
+		ptrKntrl9->knobs[knob_index].ptrKnobSettings = &(ptrKntrl9->mode_settings.knob_settings[knob_index]);
+		ptrKntrl9->knobs[knob_index].midi_message_type = Settings_GetKnobType(&(ptrKntrl9->mode_settings), knob_index);
+		ptrKntrl9->knobs[knob_index].value_history_index = 0;
+		
+		for(int j = 0; j < HISTORY_SIZE; j++)
+		{
+			ptrKntrl9->knobs[knob_index].value_history[j] = 0;
 		}
 	}
 }

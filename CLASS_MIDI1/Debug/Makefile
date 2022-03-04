@@ -69,7 +69,6 @@ C_SRCS +=  \
 ../Settings/Flash.c \
 ../Settings/Settings.c \
 ../Settings/Settings_EEPROM.c \
-../Track.c \
 ../Descriptors.c \
 ../functions.c \
 ../Knobs.c \
@@ -130,7 +129,6 @@ Modes/Mode_ModeSelection.o \
 Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
-Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
@@ -184,7 +182,6 @@ Modes/Mode_ModeSelection.o \
 Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
-Track.o \
 Descriptors.o \
 functions.o \
 Knobs.o \
@@ -238,7 +235,6 @@ Modes/Mode_ModeSelection.d \
 Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
-Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
@@ -292,7 +288,6 @@ Modes/Mode_ModeSelection.d \
 Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
-Track.d \
 Descriptors.d \
 functions.d \
 Knobs.d \
@@ -401,13 +396,6 @@ Settings/Settings.o: ../Settings/Settings.c
 	
 
 Settings/Settings_EEPROM.o: ../Settings/Settings_EEPROM.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"../src/Light_WS2812" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include"  -Og -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-./Track.o: .././Track.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"../src/Light_WS2812" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include"  -Og -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

@@ -319,7 +319,7 @@ void LedManager_Set_Progress(uint8_t progress, uint8_t channel)
 	//
 	//_Leds_Add_Task(&task);
 	
-	for (uint8_t i = 0; i < NUM_TRACKS; i++)
+	for (uint8_t i = 0; i < NUM_LEDS; i++)
 	{
 		if(progress >= i)
 		{

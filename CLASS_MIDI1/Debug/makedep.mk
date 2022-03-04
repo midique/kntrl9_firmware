@@ -18,8 +18,6 @@ Settings\Settings.c
 
 Settings\Settings_EEPROM.c
 
-Track.c
-
 Descriptors.c
 
 functions.c

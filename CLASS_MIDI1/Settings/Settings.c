@@ -31,51 +31,49 @@ void Settings_Init(bool reset_to_factory_defaults)
 		{
 			mode_settings_t mode_settings;
 			
-			for(uint8_t t = 0; t < NUM_TRACKS; t++)
+			for(uint8_t t = 0; t < NUM_LEDS; t++)
 			{
 				// Pick a default color using the template index
 				mode_settings.led_color_index[t] = template_index;
 				
-				for(uint8_t r = 0; r < NUM_ROWS; r++)
+				for(uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
 				{
-					uint8_t knob_index = t * NUM_ROWS + r;
-					
 					// Set the knob message type bit to CC
 					Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
 					mode_settings.knob_settings[knob_index].val4 = template_index;
 					mode_settings.knob_settings[knob_index].val1 = knob_index;
 				}
+				
+				for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+				{
+					if(button_index == SHIFT_BUTTON_INDEX)
+					{
+						mode_settings.button_settings[button_index].val4 = -1;
+						mode_settings.button_settings[button_index].val1 = -1;
+						mode_settings.button_settings[button_index].val2 = 0;
+						mode_settings.button_settings[button_index].val3 = 0;
+					}
+					else
+					{
+						mode_settings.button_settings[button_index].val4 = template_index;
+						mode_settings.button_settings[button_index].val1 = 69 + button_index;
+						mode_settings.button_settings[button_index].val2 = 0;
+						mode_settings.button_settings[button_index].val3 = 127;
+					}
+				}
+				
+				settings.mode_settings[template_index] = mode_settings;
 			}
 			
-			for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
-			{
-				if(button_index == SHIFT_BUTTON_INDEX)
-				{
-					mode_settings.button_settings[button_index].val4 = -1;
-					mode_settings.button_settings[button_index].val1 = -1;
-					mode_settings.button_settings[button_index].val2 = 0;
-					mode_settings.button_settings[button_index].val3 = 0;
-				}
-				else
-				{
-					mode_settings.button_settings[button_index].val4 = template_index;
-					mode_settings.button_settings[button_index].val1 = 69 + button_index;
-					mode_settings.button_settings[button_index].val2 = 0;
-					mode_settings.button_settings[button_index].val3 = 127;
-				}
-			}
+			eeprom_busy_wait();
 			
-			settings.mode_settings[template_index] = mode_settings;
-		}
-		
-		eeprom_busy_wait();
-		
-		// BAM!! Save the whole shebang into the EEPROM
-		eeprom_update_block((const void *)&settings, (void *)&eevars.settings, sizeof(eevars));
+			// BAM!! Save the whole shebang into the EEPROM
+			eeprom_update_block((const void *)&settings, (void *)&eevars.settings, sizeof(eevars));
 
-		LedManager_Blink(64, 0, 0, 2, 50);
-		// TODO Disable asynchronous blinking
+			LedManager_Blink(64, 0, 0, 2, 50);
+			// TODO Disable asynchronous blinking
+		}
 	}
 }
 
@@ -100,21 +98,16 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 mode_settings_t Settings_GetAbletonModeSettings()
 {
 	mode_settings_t mode_settings;
-			
-	for(uint8_t c = 0; c < NUM_TRACKS; c++)
+	
+	for(uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
 	{
-		for(uint8_t k = 0; k < NUM_ROWS; k++)
-		{
-			uint8_t knob_index = c * NUM_ROWS + k;
-					
-			// Set the knob message type bit to CC
-			Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
-					
-			mode_settings.knob_settings[knob_index].val1 = knob_index;
-			mode_settings.knob_settings[knob_index].val4 = LIVE_MIDI_CHANNEL;
-		}
+		// Set the knob message type bit to CC
+		Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
+		
+		mode_settings.knob_settings[knob_index].val1 = knob_index;
+		mode_settings.knob_settings[knob_index].val4 = LIVE_MIDI_CHANNEL;
 	}
-			
+	
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{
 		if(button_index == SHIFT_BUTTON_INDEX)

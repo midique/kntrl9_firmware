@@ -37,67 +37,60 @@ void HAL_USART_Transmit(unsigned char data)
 */
 knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t input_index)
 {
-	uint8_t track_index = 0;
-	uint8_t row_index = 0;
+	uint8_t knob_index = 0;
 	
 	switch(multiplexer_index)
 	{
 		case MASTER_INDEX:
-		track_index = 8; // Master
-		
-		switch(input_index)
-		{
-			case Y5:
-			row_index = 0;
+			switch(input_index)
+			{
+				case Y5:
+				knob_index = 8;
+				break;
+				case Y6:
+				knob_index = 17;
+				break;
+				case Y3:
+				knob_index = 26;
+				break;
+				case Y7:
+				knob_index = 35;
+				break;
+			}
 			break;
-			case Y6:
-			row_index = 1;
-			break;
-			case Y3:
-			row_index = 2;
-			break;
-			case Y7:
-			row_index = 3;
-			break;
-			default:
-			row_index = 0;
-			break;
-		}
-		break;
 
 		default:
-		row_index = multiplexer_index;
-		switch(input_index)
-		{
-			case Y0:
-			track_index = 1;
+			switch(input_index)
+			{
+				case Y0:
+				knob_index = (multiplexer_index * 9) + 1;
+				break;
+				case Y1:
+				knob_index = (multiplexer_index * 9) + 2;
+				break;
+				case Y2:
+				knob_index = (multiplexer_index * 9) + 3;
+				break;
+				case Y3:
+				knob_index = (multiplexer_index * 9) + 0;
+				break;
+				case Y4:
+				knob_index = (multiplexer_index * 9) + 4;
+				break;
+				case Y5:
+				knob_index = (multiplexer_index * 9) + 7;
+				break;
+				case Y6:
+				knob_index = (multiplexer_index * 9) + 5;
+				break;
+				case Y7:
+				knob_index = (multiplexer_index * 9) + 6;
+				break;
+			}
 			break;
-			case Y1:
-			track_index = 2;
-			break;
-			case Y2:
-			track_index = 3;
-			break;
-			case Y3:
-			track_index = 0;
-			break;
-			case Y4:
-			track_index = 4;
-			break;
-			case Y5:
-			track_index = 7;
-			break;
-			case Y6:
-			track_index = 5;
-			break;
-			case Y7:
-			track_index = 6;
-			break;
-		}
-		break;
 	}
 	
-	return &(ptrKntrl9->tracks[track_index].knobs[row_index]);
+	return &(ptrKntrl9->knobs[knob_index]);
 }
 
 /*

@@ -48,7 +48,6 @@
 		#include "MIDI.h"
 		#include "Descriptors.h"
 		#include "Knobs.h"
-		#include "Track.h"
 		#include "Button.h"
 		#include "Settings/Settings.h"
 		#include "State.h"

@@ -49,15 +49,7 @@
 
 	typedef struct
 	{
-		// The number of the track (0-NUM_TRACKS-1)
-		uint8_t track_number;
-		// The knobs on this track
-		knob_t knobs[NUM_ROWS];
-	} track_t;
-
-	typedef struct
-	{
-		track_t tracks[NUM_TRACKS];
+		knob_t knobs[NUM_KNOBS];
 		button_t buttons[NUM_BUTTONS];
 		global_settings_t global_settings;
 		mode_settings_t mode_settings;

@@ -16,7 +16,6 @@
 #define MODE_INDEX_MANUAL_4 4
 #define MODE_INDEX_ABLETON 5
 
-#include "../Track.h"
 #include "../Main.h"
 #include "../Knobs.h"
 #include "../Button.h"

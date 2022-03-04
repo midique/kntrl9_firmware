@@ -31,10 +31,9 @@
 #include "KNTRL9.h"
 #include "HAL/KNTRL9MK2.h"
 
-void Knobs_Init(void);
-uint16_t knob_read();
-void Knob_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number);
-void Knob_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
-
+void Knobs_Init(kntrl9_t *ptrKntrl9);
+void Knobs_Set_Address(knob_t *knob, uint8_t channel_number, uint8_t control_number);
+void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
+void Knobs_Apply_Settings(kntrl9_t *ptrKntrl9);
 
 #endif /* KNOBS_H_ */

@@ -407,12 +407,6 @@
     <Compile Include="Settings\Settings_EEPROM.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Track.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Track.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Descriptors.c">
       <SubType>compile</SubType>
     </Compile>

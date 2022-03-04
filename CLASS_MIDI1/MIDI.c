@@ -6,7 +6,6 @@
 */
 
 #include "MIDI.h"
-#include "Track.h"
 #include "LedManager.h"
 
 void MIDI_Init()

@@ -153,7 +153,7 @@ int main(void)
 		kntrl9.state = STATE_NORMAL;
 
 		// Initializes the tracks (will set the correct MIDI CC channels etc.)
-		Track_Init(&kntrl9);
+		Knobs_Init(&kntrl9);
 		
 		while(!reset && !shutdown)
 		{
@@ -236,7 +236,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			
 			offset += NUM_LEDS;
 
-			for(uint8_t i = 0; i < NUM_ROWS * NUM_TRACKS; i++)
+			for(uint8_t i = 0; i < NUM_KNOBS; i++)
 			{
 				// knob settings are formed using 5 bytes: 
 				ms.knob_settings[i].val1 = ptrBuffer[offset + (i * 5)];
@@ -303,8 +303,8 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			
 			// TODO Move to mode_manual_init
 		
-			// Apply the settings for this mode to the tracks
-			Track_Apply_Settings(ptrKntrl9);
+			// Apply the settings for this mode to the knobs
+			Knobs_Apply_Settings(ptrKntrl9);
 		
 			// Apply the settings for this mode to the buttons
 			Button_Apply_Settings(ptrKntrl9);
@@ -445,7 +445,7 @@ void StartDFUMode()
 
 void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
 {
-	Knob_ReadValues(ptrKntrl9, callback);
+	Knobs_ReadValues(ptrKntrl9, callback);
 }
 
 /** Event handler for the library USB Connection event. */

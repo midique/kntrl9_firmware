@@ -20,10 +20,8 @@
 /* The amount of user selectable modes */
 #define NUM_SELECTABLE_MODES 2
 
-/* The number of tracks. A track is a unit containing an LED, three knobs and a fader. */
-#define NUM_TRACKS 9
-/* The number of rows (including knobs and faders, excluding LEDs) */
-#define NUM_ROWS 4
+/* The number of knobs and faders. */
+#define NUM_KNOBS 9*4
 /* LED SETTINGS */
 #define NUM_LEDS 9
 /* The number of push buttons */
@@ -61,7 +59,7 @@ typedef struct {
 
 // TODO: Channel number can be cut in half when using nibbles
 typedef struct {
-	knob_settings_t knob_settings[NUM_TRACKS * NUM_ROWS];
+	knob_settings_t knob_settings[NUM_KNOBS];
 	knob_settings_t button_settings[NUM_BUTTONS]; //< Settings for the two push buttons (except the shift button)
 	uint64_t knob_message_types_1; //< 64 bits to save two bits for each of the first 32/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
 	uint8_t knob_message_types_2; //< 8 bits to save two bits for each of the last 4/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)

@@ -118,24 +118,22 @@ MIDI.d MIDI.o: .././MIDI.c .././MIDI.h .././LedManager.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/RNDISClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/Device/../Common/CDCClassCommon.h \
  ../src/LUFA/LUFA/Drivers/USB/Class/StillImageClass.h .././Modes/Modes.h \
- .././Modes/../Track.h \
- c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h \
- c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h \
- .././Modes/../LedManager.h .././Modes/../Settings/Settings.h \
- .././Modes/../Knobs.h \
+ .././Modes/../Main.h \
  c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h \
- .././Modes/../KNTRL9.h .././Modes/../HAL/KNTRL9MK2.h \
- .././Modes/../HAL/../KNTRL9.h .././Modes/../Button.h \
- .././Modes/../Main.h .././Modes/../MIDI.h .././Modes/../Descriptors.h \
- .././Modes/../Track.h .././Modes/../State.h .././Modes/../functions.h \
- .././Modes/../Modes/Modes.h ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
+ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h \
+ .././Modes/../KNTRL9.h .././Modes/../Settings/Settings.h \
+ .././Modes/../MIDI.h .././Modes/../Descriptors.h .././Modes/../Knobs.h \
+ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h \
+ .././Modes/../HAL/KNTRL9MK2.h .././Modes/../HAL/../KNTRL9.h \
+ .././Modes/../Button.h .././Modes/../LedManager.h .././Modes/../State.h \
+ .././Modes/../functions.h .././Modes/../Modes/Modes.h \
+ ../src/LUFA/LUFA/Drivers/Board/LEDs.h \
  ../src/LUFA/LUFA/Drivers/Board/../../Common/Common.h \
  ../src/LUFA/LUFA/Drivers/Board/Joystick.h \
  ../src/LUFA/LUFA/Drivers/Board/Buttons.h .././Modes/../Knobs.h \
  .././Modes/../Button.h .././Modes/../Settings/Settings.h \
  .././Modes/Mode_Ableton.h .././Modes/../MIDI.h .././Modes/Mode_Manual.h \
- .././Modes/Mode_Ableton_Identifying.h .././Modes/Mode_ModeSelection.h \
- .././Track.h
+ .././Modes/Mode_Ableton_Identifying.h .././Modes/Mode_ModeSelection.h
 
 .././MIDI.h:
 
@@ -383,21 +381,23 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\lib\
 
 .././Modes/Modes.h:
 
-.././Modes/../Track.h:
-
-c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h:
-
-c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h:
-
-.././Modes/../LedManager.h:
-
-.././Modes/../Settings/Settings.h:
-
-.././Modes/../Knobs.h:
+.././Modes/../Main.h:
 
 c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\wdt.h:
 
+c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\power.h:
+
 .././Modes/../KNTRL9.h:
+
+.././Modes/../Settings/Settings.h:
+
+.././Modes/../MIDI.h:
+
+.././Modes/../Descriptors.h:
+
+.././Modes/../Knobs.h:
+
+c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\include\avr\builtins.h:
 
 .././Modes/../HAL/KNTRL9MK2.h:
 
@@ -405,13 +405,7 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 
 .././Modes/../Button.h:
 
-.././Modes/../Main.h:
-
-.././Modes/../MIDI.h:
-
-.././Modes/../Descriptors.h:
-
-.././Modes/../Track.h:
+.././Modes/../LedManager.h:
 
 .././Modes/../State.h:
 
@@ -442,5 +436,3 @@ c:\program\ files\ (x86)\atmel\studio\7.0\toolchain\avr8\avr8-gnu-toolchain\avr\
 .././Modes/Mode_Ableton_Identifying.h:
 
 .././Modes/Mode_ModeSelection.h:
-
-.././Track.h:
