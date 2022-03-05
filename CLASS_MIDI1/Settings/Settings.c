@@ -171,7 +171,7 @@ uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index)
 	}
 	else if (knob_index >= 16 && knob_index < 32)
 	{
-		uint32_t bit_mask = ((uint32_t)3 << (knob_index * (uint32_t)2));
+		uint32_t bit_mask = ((uint32_t)3 << ((knob_index - 16) * (uint32_t)2));
 
 		// Shift the value into knob_message_types_2 using a shifted 3 (0b11) as mask
 		return (settings->knob_message_types_2 & bit_mask) >> ((uint32_t)(knob_index - 16) * (uint32_t)2);
