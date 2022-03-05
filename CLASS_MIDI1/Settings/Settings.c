@@ -139,34 +139,49 @@ global_settings_t Settings_GetGlobalSettings()
 }
 
 /* Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit */
-void Settings_SetKnobType(mode_settings_t *settings, uint8_t knob_index, uint8_t value)
+void Settings_SetKnobType(mode_settings_t *settings, uint32_t knob_index, uint32_t value)
 {
-	if (knob_index < 32)
+	if (knob_index < 16)
 	{
-		uint64_t bit_mask = (3 << (knob_index * 2));
-		settings->knob_message_types_1 = (settings->knob_message_types_1 & (~bit_mask)) | (value << (knob_index * 2));
+		uint32_t bit_mask = ((uint32_t)3 << (knob_index * (uint32_t)2));
+		settings->knob_message_types_1 = (settings->knob_message_types_1 & (~bit_mask)) | (value << ((uint32_t)knob_index * (uint32_t)2));
+	}
+	else if (knob_index >= 16 && knob_index < 32)
+	{
+		uint32_t bit_mask = ((uint32_t)3 << ((knob_index - 16) * (uint32_t)2));
+		settings->knob_message_types_2 = (settings->knob_message_types_2 & (~bit_mask)) | (value << ((knob_index - 16) * 2));
 	}
 	else
 	{
-		settings->knob_message_types_2 |= (value << ((knob_index - 32) * 2)) & (3 << ((knob_index - 32) * 2));
+		uint8_t bit_mask = (3 << ((knob_index - 32) * 2));
+		settings->knob_message_types_3 = (settings->knob_message_types_3 & (~bit_mask)) | (value << ((knob_index - 32) * 2));
 	}
 }
 
 
 /* Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit */
-uint8_t Settings_GetKnobType(mode_settings_t *settings, uint8_t knob_index)
+uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index)
 {
-	if (knob_index < 32)
+	if (knob_index < 16)
 	{
-		uint64_t bit_mask = (3 << (knob_index * 2));
+		uint32_t bit_mask = ((uint32_t)3 << (knob_index * (uint32_t)2));
 
 		// Shift the value into knob_message_types_1 using a shifted 3 (0b11) as mask
-		return (settings->knob_message_types_1 & bit_mask) >> (knob_index * 2);
+		return (settings->knob_message_types_1 & bit_mask) >> ((uint32_t)knob_index * (uint32_t)2);
+	}
+	else if (knob_index >= 16 && knob_index < 32)
+	{
+		uint32_t bit_mask = ((uint32_t)3 << (knob_index * (uint32_t)2));
+
+		// Shift the value into knob_message_types_2 using a shifted 3 (0b11) as mask
+		return (settings->knob_message_types_2 & bit_mask) >> ((uint32_t)(knob_index - 16) * (uint32_t)2);
 	}
 	else
 	{
-		// Shift the value into knob_message_types_2 using a shifted 3 (0b11) as mask
-		return (settings->knob_message_types_2 & (3 << ((knob_index - 32) * 2))) >> ((knob_index - 32) * 2);
+		uint8_t bit_mask = (3 << ((knob_index - 32) * 2));
+
+		// Shift the value into knob_message_types_3 using a shifted 3 (0b11) as mask
+		return (settings->knob_message_types_3 & bit_mask) >> ((knob_index - 32) * 2);
 	}
 }
 

@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 23
+#define PROGD_FLAG 24
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of templates (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
@@ -61,8 +61,9 @@ typedef struct {
 typedef struct {
 	knob_settings_t knob_settings[NUM_KNOBS];
 	knob_settings_t button_settings[NUM_BUTTONS]; //< Settings for the two push buttons (except the shift button)
-	uint64_t knob_message_types_1; //< 64 bits to save two bits for each of the first 32/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
-	uint8_t knob_message_types_2; //< 8 bits to save two bits for each of the last 4/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
+	uint32_t knob_message_types_1; //< 32 bits to save two bits for each of the first 16/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
+	uint32_t knob_message_types_2; //< 32 bits to save two bits for each of the following 16 knob types (17-32/36) (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
+	uint8_t knob_message_types_3; //< 8 bits to save two bits for each of the last 4/36 knob types (00: disabled, 01: CC, 10: 14 bits, 11: NRPN)
 	uint8_t led_color_index[NUM_LEDS]; //< Integer value indicating the color
 } mode_settings_t;
 
@@ -93,8 +94,8 @@ mode_settings_t Settings_GetAbletonModeSettings();
 global_settings_t Settings_GetGlobalSettings();
 void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 
-uint8_t Settings_GetKnobType(mode_settings_t *settings, uint8_t knob_index);
-void Settings_SetKnobType(mode_settings_t *settings, uint8_t knob_index, uint8_t value);
+uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index);
+void Settings_SetKnobType(mode_settings_t *settings, uint32_t knob_index, uint32_t value);
 
 bool Settings_EEPROM_is_programmed();
 
