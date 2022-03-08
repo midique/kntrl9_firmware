@@ -158,7 +158,6 @@ void Settings_SetKnobType(mode_settings_t *settings, uint32_t knob_index, uint32
 	}
 }
 
-
 /* Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit */
 uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index)
 {
