@@ -15,7 +15,7 @@
 #define MASTER_INDEX 4
 
 // The diff that triggers a knob change (+/-)
-#define KNOB_DIFF_THRESHOLD 5
+#define KNOB_DIFF_THRESHOLD 3
 
 // The diff that is considered an outlier
 #define KNOB_DIFF_OUTLIER 20

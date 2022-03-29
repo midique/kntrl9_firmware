@@ -10,12 +10,24 @@
 void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 {
 	// Works
-	
+	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number % 16, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 	// Does not work 
 	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
 	// TODO important Figure out why!!! 
 
+    //          NRPN:        CC:
+    // VAL1     MSB          Value
+    // VAL2     MinRange	 MinRange
+    // VAL3     MaxRange	 MaxRange
+    // VAL4     LSB          Channel
+
 	// Value can range from 0 to 1024
+
+	if (ptrKnob->ptrKnobSettings->val2 != 0 || ptrKnob->ptrKnobSettings->val3 != 0)
+	{
+		val = (ptrKnob->ptrKnobSettings->val2 * 8) + ((((ptrKnob->ptrKnobSettings->val3 * 8) - (ptrKnob->ptrKnobSettings->val2 * 8)) / 1023.0) * val);
+	}
+
 	switch(ptrKnob->midi_message_type)
 	{
 		case MIDI_MESSAGE_TYPE_CC:
@@ -25,15 +37,7 @@ void mode_manual_handle_knob(knob_t *ptrKnob, uint16_t val)
 			ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 			break;
 		case MIDI_MESSAGE_TYPE_NRPN:
-			if (ptrKnob->ptrKnobSettings->val2 != 0 || ptrKnob->ptrKnobSettings->val3 != 0)
-			{
-				val = ptrKnob->ptrKnobSettings->val2 + (((ptrKnob->ptrKnobSettings->val3 - ptrKnob->ptrKnobSettings->val2) / 1024.0) * val);
-			}
-			
 			ptrKnob->last_sent_value = MIDI_SendNRPN(0, ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
-			break;
-		default:
-			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 			break;
 	}
 }
@@ -42,7 +46,6 @@ void mode_manual_handle_button_release(kntrl9_t *ptrKntrl9, button_t button)
 {
 	if(button.midi_cc_identifier >= 0)
 	{
-		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val1);
 		button.last_sent_value = MIDI_SendCC(button.midi_channel, button.midi_cc_identifier, 0, button.last_sent_value);
 	}
 }
@@ -51,7 +54,6 @@ void mode_manual_handle_button_press(kntrl9_t *ptrKntrl9, button_t button)
 {
 	if(button.midi_cc_identifier >= 0)
 	{
-		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
 		button.last_sent_value = MIDI_SendCC(button.midi_channel, button.midi_cc_identifier, 127, button.last_sent_value);
 	}
 }

@@ -63,10 +63,10 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	},
 };
 
-uint8_t PREFIX_TEMPLATE_SYSEX[9] = {240, 14, 11, 11, 4, 17, 119, 8, 0xF7};
-uint8_t SYSEX_IDENTITY_REQUEST[6] = {240, 126, 0, 6, 1, 247};
-uint8_t SYSEX_IDENTITY_RESPONSE[10] = {0xF0, 0x7E, 0x00, 0x06, 0x02, 0x0E, 0x0B, 0x0B, 0x04, 0xF7};
-uint8_t SYSEX_GOODBYE_MESSAGE[7] = {240, 126, 1, 3, 3, 7, 247};
+uint8_t PREFIX_TEMPLATE_SYSEX[12] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, 14, 11, 11, 4, 17, 119, 8, 0xF7};
+uint8_t SYSEX_IDENTITY_REQUEST[9] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, 126, 0, 6, 1, 247};
+uint8_t SYSEX_IDENTITY_RESPONSE[13] = {0xF0, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, 0x7E, 0x00, 0x06, 0x02, 0x0E, 0x0B, 0x0B, 0x04, 0xF7};
+uint8_t SYSEX_GOODBYE_MESSAGE[10] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, 126, 1, 3, 3, 7, 247};
 	
 uint8_t sysex_message_length = 0;
 
@@ -174,7 +174,10 @@ TODO Should maybe move elsewhere.
 void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 {
 	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
-	uint8_t command = ptrBuffer[1] & 0xF0;
+
+	if (ptrBuffer[1] != SYSEX_MANUFACTURER_ID_0 || ptrBuffer[2] != SYSEX_MANUFACTURER_ID_1 || ptrBuffer[3] != SYSEX_MANUFACTURER_ID_2) return;
+	
+	uint8_t command = ptrBuffer[4] & 0xF0;
 	
 	switch(command)
 	{
@@ -183,7 +186,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 		// <0xF0 | virtcable> <0x20 | column> <red> <green> <blue>
 		// Example: Set 1 to green a bit: F0 21 00 22 00 F7
 		// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-		LedManager_Set_Color(virtual_cable, ptrBuffer[1] & 0x0F, ptrBuffer[2] * 2, ptrBuffer[3] * 2, ptrBuffer[4] * 2, false);
+		LedManager_Set_Color(virtual_cable, ptrBuffer[4] & 0x0F, ptrBuffer[5] * 2, ptrBuffer[6] * 2, ptrBuffer[7] * 2, false);
 		break;
 		case 0x30:
 		// Reset LEDs
@@ -192,7 +195,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 		case 0x40:
 		{
 			// Reset all LEDs
-			uint8_t offset = 2;
+			uint8_t offset = 5;
 			
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
@@ -205,7 +208,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 		case 0x50:
 		{
 			// Update template
-			// <0xF0 | virtcable> <0x50 | bank/template/mode> <led color code> * 9 (<cc channel> <cc id> <val1> <val2> <knob type> * 36) <0xF7>
+			// <0xF0 | virtcable> <manufacturer code> * 3 <0x50 | bank/template/mode> <led color code> * 9 (<cc channel> <cc id> <val1> <val2> <knob type> * 36) <0xF7>
 			// led color codes: see readme
 			// knob types: 
 			// 0 disabled
@@ -213,7 +216,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			// 2 CC 14 bit
 			// 3 NRPN
 			// Example to test: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
-			uint8_t template_index = (ptrBuffer[1] & 0x0F) % NUM_TEMPLATES;
+			uint8_t template_index = (ptrBuffer[4] & 0x0F) % NUM_TEMPLATES;
 			
 			Mode_Set_Template(ptrKntrl9, template_index);
 			
@@ -222,7 +225,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
 			
 			// Read data from the MIDI SYSEX command
 			// The order should always be the same. The first NUM_LEDS chunks (of 3 bytes each) are for the LEDs
-			uint8_t offset = 2;
+			uint8_t offset = 5;
 			
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
@@ -411,6 +414,8 @@ void StartDFUMode()
 	LedManager_Set_Color(0, 0, 0, 128, 0, true);
 	
 	// Jump to DFU
+	// 0x3F00
+	//asm volatile("jmp 0x7000");
 	asm volatile("jmp 0x7000");
 }
 ////

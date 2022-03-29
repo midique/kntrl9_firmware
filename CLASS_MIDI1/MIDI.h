@@ -11,6 +11,10 @@
 
 #define MAX_CC_VALUE 0b11111111111111
 
+#define SYSEX_MANUFACTURER_ID_0 0x00
+#define SYSEX_MANUFACTURER_ID_1 0x50
+#define SYSEX_MANUFACTURER_ID_2 0x01
+
 #include "LedManager.h"
 #include "Descriptors.h"
 #include "Modes/Modes.h"
@@ -26,10 +30,10 @@ uint8_t sysex_buffer[SYSEX_BUFFER_SIZE];
 extern uint8_t sysex_message_length;
 
 /* Constants: */
-extern uint8_t PREFIX_TEMPLATE_SYSEX[9];
-extern uint8_t SYSEX_IDENTITY_REQUEST[6];
-extern uint8_t SYSEX_IDENTITY_RESPONSE[10];
-extern uint8_t SYSEX_GOODBYE_MESSAGE[7];
+extern uint8_t PREFIX_TEMPLATE_SYSEX[12];
+extern uint8_t SYSEX_IDENTITY_REQUEST[9];
+extern uint8_t SYSEX_IDENTITY_RESPONSE[13];
+extern uint8_t SYSEX_GOODBYE_MESSAGE[10];
 
 extern USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface;
 
