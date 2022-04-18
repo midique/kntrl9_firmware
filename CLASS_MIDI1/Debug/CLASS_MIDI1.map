@@ -5449,7 +5449,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000     0x3f56
+.text           0x00000000     0x3f76
  *(.vectors)
  .vectors       0x00000000       0xac C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5/crtatmega32u4.o
                 0x00000000                __vector_default
@@ -5625,364 +5625,364 @@ END GROUP
                 0x000007e4       0xb2 Main.o
                 0x000007e4                StartDFUMode
  .text.Handle_Sysex
-                0x00000896      0x25c Main.o
+                0x00000896      0x260 Main.o
                 0x00000896                Handle_Sysex
  .text.CheckFaderMovement
-                0x00000af2        0x4 Main.o
-                0x00000af2                CheckFaderMovement
+                0x00000af6        0x4 Main.o
+                0x00000af6                CheckFaderMovement
  .text.RunNormally
-                0x00000af6      0x104 Main.o
-                0x00000af6                RunNormally
- .text.main     0x00000bfa       0xc6 Main.o
-                0x00000bfa                main
+                0x00000afa      0x104 Main.o
+                0x00000afa                RunNormally
+ .text.main     0x00000bfe       0xc6 Main.o
+                0x00000bfe                main
  .text.EVENT_USB_Device_Connect
-                0x00000cc0        0x2 Main.o
-                0x00000cc0                EVENT_USB_Device_Connect
+                0x00000cc4        0x2 Main.o
+                0x00000cc4                EVENT_USB_Device_Connect
  .text.EVENT_USB_Device_Disconnect
-                0x00000cc2        0x2 Main.o
-                0x00000cc2                EVENT_USB_Device_Disconnect
+                0x00000cc6        0x2 Main.o
+                0x00000cc6                EVENT_USB_Device_Disconnect
  .text.EVENT_USB_Device_ConfigurationChanged
-                0x00000cc4        0xa Main.o
-                0x00000cc4                EVENT_USB_Device_ConfigurationChanged
+                0x00000cc8        0xa Main.o
+                0x00000cc8                EVENT_USB_Device_ConfigurationChanged
  .text.EVENT_USB_Device_ControlRequest
-                0x00000cce        0x2 Main.o
-                0x00000cce                EVENT_USB_Device_ControlRequest
+                0x00000cd2        0x2 Main.o
+                0x00000cd2                EVENT_USB_Device_ControlRequest
  .text.Mode_ModeSelection_DisplaySelection
-                0x00000cd0       0x42 Modes/Mode_ModeSelection.o
-                0x00000cd0                Mode_ModeSelection_DisplaySelection
+                0x00000cd4       0x42 Modes/Mode_ModeSelection.o
+                0x00000cd4                Mode_ModeSelection_DisplaySelection
  .text.Mode_Modeselection_Move_Index
-                0x00000d12       0x4c Modes/Mode_ModeSelection.o
-                0x00000d12                Mode_Modeselection_Move_Index
+                0x00000d16       0x4c Modes/Mode_ModeSelection.o
+                0x00000d16                Mode_Modeselection_Move_Index
  .text.Mode_Set_Template
-                0x00000d5e       0x2a Modes/Mode_ModeSelection.o
-                0x00000d5e                Mode_Set_Template
+                0x00000d62       0x2a Modes/Mode_ModeSelection.o
+                0x00000d62                Mode_Set_Template
  .text.mode_modeselection_button_press
-                0x00000d88       0x3e Modes/Mode_ModeSelection.o
-                0x00000d88                mode_modeselection_button_press
+                0x00000d8c       0x3e Modes/Mode_ModeSelection.o
+                0x00000d8c                mode_modeselection_button_press
  .text.mode_modeselection_button_release
-                0x00000dc6       0x6c Modes/Mode_ModeSelection.o
-                0x00000dc6                mode_modeselection_button_release
+                0x00000dca       0x6c Modes/Mode_ModeSelection.o
+                0x00000dca                mode_modeselection_button_release
  .text.mode_modeselection_handle_sysex
-                0x00000e32       0x2c Modes/Mode_ModeSelection.o
-                0x00000e32                mode_modeselection_handle_sysex
+                0x00000e36       0x2c Modes/Mode_ModeSelection.o
+                0x00000e36                mode_modeselection_handle_sysex
  .text.mode_modeselection_handle_cc
-                0x00000e5e        0x2 Modes/Mode_ModeSelection.o
-                0x00000e5e                mode_modeselection_handle_cc
+                0x00000e62        0x2 Modes/Mode_ModeSelection.o
+                0x00000e62                mode_modeselection_handle_cc
  .text.mode_modeselection_init
-                0x00000e60        0x4 Modes/Mode_ModeSelection.o
-                0x00000e60                mode_modeselection_init
+                0x00000e64        0x4 Modes/Mode_ModeSelection.o
+                0x00000e64                mode_modeselection_init
  .text.Settings_Save_Mode_Settings
-                0x00000e64       0x2e Settings/Settings.o
-                0x00000e64                Settings_Save_Mode_Settings
+                0x00000e68       0x2e Settings/Settings.o
+                0x00000e68                Settings_Save_Mode_Settings
  .text.Settings_GetModeSettings
-                0x00000e92       0x62 Settings/Settings.o
-                0x00000e92                Settings_GetModeSettings
+                0x00000e96       0x62 Settings/Settings.o
+                0x00000e96                Settings_GetModeSettings
  .text.Settings_GetGlobalSettings
-                0x00000ef4       0x32 Settings/Settings.o
-                0x00000ef4                Settings_GetGlobalSettings
+                0x00000ef8       0x32 Settings/Settings.o
+                0x00000ef8                Settings_GetGlobalSettings
  .text.Settings_SetKnobType
-                0x00000f26      0x140 Settings/Settings.o
-                0x00000f26                Settings_SetKnobType
+                0x00000f2a      0x140 Settings/Settings.o
+                0x00000f2a                Settings_SetKnobType
  .text.Settings_GetAbletonModeSettings
-                0x00001066      0x122 Settings/Settings.o
-                0x00001066                Settings_GetAbletonModeSettings
+                0x0000106a      0x122 Settings/Settings.o
+                0x0000106a                Settings_GetAbletonModeSettings
  .text.Settings_GetKnobType
-                0x00001188       0xe2 Settings/Settings.o
-                0x00001188                Settings_GetKnobType
+                0x0000118c       0xe2 Settings/Settings.o
+                0x0000118c                Settings_GetKnobType
  .text.Settings_EEPROM_is_programmed
-                0x0000126a       0x14 Settings/Settings.o
-                0x0000126a                Settings_EEPROM_is_programmed
+                0x0000126e       0x14 Settings/Settings.o
+                0x0000126e                Settings_EEPROM_is_programmed
  .text.Settings_Init
-                0x0000127e      0x1d8 Settings/Settings.o
-                0x0000127e                Settings_Init
+                0x00001282      0x1d8 Settings/Settings.o
+                0x00001282                Settings_Init
  .text.CALLBACK_USB_GetDescriptor
-                0x00001456       0x78 Descriptors.o
-                0x00001456                CALLBACK_USB_GetDescriptor
+                0x0000145a       0x78 Descriptors.o
+                0x0000145a                CALLBACK_USB_GetDescriptor
  .text.Knobs_ReadValues
-                0x000014ce       0x90 Knobs.o
-                0x000014ce                Knobs_ReadValues
+                0x000014d2       0x90 Knobs.o
+                0x000014d2                Knobs_ReadValues
  .text.Knobs_Apply_Settings
-                0x0000155e       0xac Knobs.o
-                0x0000155e                Knobs_Apply_Settings
+                0x00001562       0xac Knobs.o
+                0x00001562                Knobs_Apply_Settings
  .text.Knobs_Init
-                0x0000160a        0x4 Knobs.o
-                0x0000160a                Knobs_Init
+                0x0000160e        0x4 Knobs.o
+                0x0000160e                Knobs_Init
  .text.Leds_Init
-                0x0000160e        0xe LedManager.o
-                0x0000160e                Leds_Init
+                0x00001612        0xe LedManager.o
+                0x00001612                Leds_Init
  .text.LedManager_GetAbletonColor
-                0x0000161c      0x456 LedManager.o
-                0x0000161c                LedManager_GetAbletonColor
+                0x00001620      0x456 LedManager.o
+                0x00001620                LedManager_GetAbletonColor
  .text.LedManager_GetColor
-                0x00001a72      0x764 LedManager.o
-                0x00001a72                LedManager_GetColor
+                0x00001a76      0x764 LedManager.o
+                0x00001a76                LedManager_GetColor
  .text.LedManager_Set_Color
-                0x000021d6       0x92 LedManager.o
-                0x000021d6                LedManager_Set_Color
+                0x000021da       0x92 LedManager.o
+                0x000021da                LedManager_Set_Color
  .text.LedManager_Set_ColorIndex
-                0x00002268       0x2e LedManager.o
-                0x00002268                LedManager_Set_ColorIndex
+                0x0000226c       0x2e LedManager.o
+                0x0000226c                LedManager_Set_ColorIndex
  .text.LedManager_Set_AbletonColorIndex
-                0x00002296       0x2e LedManager.o
-                0x00002296                LedManager_Set_AbletonColorIndex
+                0x0000229a       0x2e LedManager.o
+                0x0000229a                LedManager_Set_AbletonColorIndex
  .text.LedManager_ResetAll
-                0x000022c4       0x34 LedManager.o
-                0x000022c4                LedManager_ResetAll
+                0x000022c8       0x34 LedManager.o
+                0x000022c8                LedManager_ResetAll
  .text.LedManager_Blink
-                0x000022f8       0xd6 LedManager.o
-                0x000022f8                LedManager_Blink
+                0x000022fc       0xd6 LedManager.o
+                0x000022fc                LedManager_Blink
  .text.Leds_Blink_All_Start
-                0x000023ce        0x2 LedManager.o
-                0x000023ce                Leds_Blink_All_Start
+                0x000023d2        0x2 LedManager.o
+                0x000023d2                Leds_Blink_All_Start
  .text.Leds_Blink_Stop
-                0x000023d0       0x10 LedManager.o
-                0x000023d0                Leds_Blink_Stop
+                0x000023d4       0x10 LedManager.o
+                0x000023d4                Leds_Blink_Stop
  .text.Leds_Handle
-                0x000023e0       0xec LedManager.o
-                0x000023e0                Leds_Handle
+                0x000023e4       0xec LedManager.o
+                0x000023e4                Leds_Handle
  .text.Leds_PlayIntro
-                0x000024cc      0x11e LedManager.o
-                0x000024cc                Leds_PlayIntro
+                0x000024d0      0x11e LedManager.o
+                0x000024d0                Leds_PlayIntro
  .text.MIDI_Init
-                0x000025ea        0x2 MIDI.o
-                0x000025ea                MIDI_Init
+                0x000025ee        0x2 MIDI.o
+                0x000025ee                MIDI_Init
  .text._SendNRPN
-                0x000025ec       0x88 MIDI.o
-                0x000025ec                _SendNRPN
+                0x000025f0       0x88 MIDI.o
+                0x000025f0                _SendNRPN
  .text._SendCCMessage
-                0x00002674       0x72 MIDI.o
-                0x00002674                _SendCCMessage
+                0x00002678       0x72 MIDI.o
+                0x00002678                _SendCCMessage
  .text.MIDI_Send14BitsCC
-                0x000026e6       0x5c MIDI.o
-                0x000026e6                MIDI_Send14BitsCC
+                0x000026ea       0x5c MIDI.o
+                0x000026ea                MIDI_Send14BitsCC
  .text.MIDI_SendCC
-                0x00002742       0x34 MIDI.o
-                0x00002742                MIDI_SendCC
+                0x00002746       0x34 MIDI.o
+                0x00002746                MIDI_SendCC
  .text.MIDI_SendNRPN
-                0x00002776       0x4c MIDI.o
-                0x00002776                MIDI_SendNRPN
+                0x0000277a       0x4c MIDI.o
+                0x0000277a                MIDI_SendNRPN
  .text.MIDI_SendSysex
-                0x000027c2       0x34 MIDI.o
-                0x000027c2                MIDI_SendSysex
+                0x000027c6       0x34 MIDI.o
+                0x000027c6                MIDI_SendSysex
  .text.MIDI_HandleMIDI
-                0x000027f6      0x148 MIDI.o
-                0x000027f6                MIDI_HandleMIDI
+                0x000027fa      0x164 MIDI.o
+                0x000027fa                MIDI_HandleMIDI
  .text.MIDI_SendIdentityResponse
-                0x0000293e       0x14 MIDI.o
-                0x0000293e                MIDI_SendIdentityResponse
+                0x0000295e       0x14 MIDI.o
+                0x0000295e                MIDI_SendIdentityResponse
  .text.mode_ableton_handle_knob
-                0x00002952       0x20 Modes/Mode_Ableton.o
-                0x00002952                mode_ableton_handle_knob
+                0x00002972       0x20 Modes/Mode_Ableton.o
+                0x00002972                mode_ableton_handle_knob
  .text.mode_ableton_handle_button_release
-                0x00002972       0x54 Modes/Mode_Ableton.o
-                0x00002972                mode_ableton_handle_button_release
+                0x00002992       0x54 Modes/Mode_Ableton.o
+                0x00002992                mode_ableton_handle_button_release
  .text.mode_ableton_handle_button_press
-                0x000029c6       0x54 Modes/Mode_Ableton.o
-                0x000029c6                mode_ableton_handle_button_press
+                0x000029e6       0x54 Modes/Mode_Ableton.o
+                0x000029e6                mode_ableton_handle_button_press
  .text.mode_ableton_handle_sysex
-                0x00002a1a       0x8a Modes/Mode_Ableton.o
-                0x00002a1a                mode_ableton_handle_sysex
+                0x00002a3a       0x8a Modes/Mode_Ableton.o
+                0x00002a3a                mode_ableton_handle_sysex
  .text.mode_ableton_handle_cc
-                0x00002aa4       0x20 Modes/Mode_Ableton.o
-                0x00002aa4                mode_ableton_handle_cc
+                0x00002ac4       0x20 Modes/Mode_Ableton.o
+                0x00002ac4                mode_ableton_handle_cc
  .text.mode_ableton_init
-                0x00002ac4       0x6a Modes/Mode_Ableton.o
-                0x00002ac4                mode_ableton_init
+                0x00002ae4       0x6a Modes/Mode_Ableton.o
+                0x00002ae4                mode_ableton_init
  .text.mode_manual_handle_knob
-                0x00002b2e      0x106 Modes/Mode_Manual.o
-                0x00002b2e                mode_manual_handle_knob
+                0x00002b4e      0x106 Modes/Mode_Manual.o
+                0x00002b4e                mode_manual_handle_knob
  .text.mode_manual_handle_button_release
-                0x00002c34       0x56 Modes/Mode_Manual.o
-                0x00002c34                mode_manual_handle_button_release
+                0x00002c54       0x56 Modes/Mode_Manual.o
+                0x00002c54                mode_manual_handle_button_release
  .text.mode_manual_handle_button_press
-                0x00002c8a       0x56 Modes/Mode_Manual.o
-                0x00002c8a                mode_manual_handle_button_press
+                0x00002caa       0x56 Modes/Mode_Manual.o
+                0x00002caa                mode_manual_handle_button_press
  .text.mode_manual_handle_sysex
-                0x00002ce0        0x2 Modes/Mode_Manual.o
-                0x00002ce0                mode_manual_handle_sysex
+                0x00002d00        0x2 Modes/Mode_Manual.o
+                0x00002d00                mode_manual_handle_sysex
  .text.mode_manual_handle_cc
-                0x00002ce2        0x2 Modes/Mode_Manual.o
-                0x00002ce2                mode_manual_handle_cc
+                0x00002d02        0x2 Modes/Mode_Manual.o
+                0x00002d02                mode_manual_handle_cc
  .text.mode_manual_init
-                0x00002ce4       0x84 Modes/Mode_Manual.o
-                0x00002ce4                mode_manual_init
+                0x00002d04       0x84 Modes/Mode_Manual.o
+                0x00002d04                mode_manual_init
  .text.ws2812_setleds
-                0x00002d68       0x62 src/Light_WS2812/light_ws2812.o
-                0x00002d68                ws2812_setleds
+                0x00002d88       0x62 src/Light_WS2812/light_ws2812.o
+                0x00002d88                ws2812_setleds
  .text.MIDI_Device_ConfigureEndpoints
-                0x00002dca       0x28 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002dca                MIDI_Device_ConfigureEndpoints
+                0x00002dea       0x28 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002dea                MIDI_Device_ConfigureEndpoints
  .text.MIDI_Device_SendEventPacket
-                0x00002df2       0x46 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002df2                MIDI_Device_SendEventPacket
+                0x00002e12       0x46 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002e12                MIDI_Device_SendEventPacket
  .text.MIDI_Device_SendSysex
-                0x00002e38      0x110 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002e38                MIDI_Device_SendSysex
+                0x00002e58      0x110 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002e58                MIDI_Device_SendSysex
  .text.MIDI_Device_Flush
-                0x00002f48       0x44 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002f48                MIDI_Device_Flush
+                0x00002f68       0x44 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002f68                MIDI_Device_Flush
  .text.MIDI_Device_USBTask
-                0x00002f8c       0x20 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002f8c                MIDI_Device_USBTask
+                0x00002fac       0x20 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002fac                MIDI_Device_USBTask
  .text.MIDI_Device_ReceiveEventPacket
-                0x00002fac       0x54 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
-                0x00002fac                MIDI_Device_ReceiveEventPacket
+                0x00002fcc       0x54 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+                0x00002fcc                MIDI_Device_ReceiveEventPacket
  .text.Endpoint_Write_Stream_LE
-                0x00003000       0x94 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
-                0x00003000                Endpoint_Write_Stream_LE
+                0x00003020       0x94 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+                0x00003020                Endpoint_Write_Stream_LE
  .text.Endpoint_Read_Stream_LE
-                0x00003094       0x94 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
-                0x00003094                Endpoint_Read_Stream_LE
+                0x000030b4       0x94 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+                0x000030b4                Endpoint_Read_Stream_LE
  .text.Endpoint_Write_Control_Stream_LE
-                0x00003128       0xd4 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
-                0x00003128                Endpoint_Write_Control_Stream_LE
+                0x00003148       0xd4 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+                0x00003148                Endpoint_Write_Control_Stream_LE
  .text.Endpoint_Write_Control_PStream_LE
-                0x000031fc       0xd6 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
-                0x000031fc                Endpoint_Write_Control_PStream_LE
+                0x0000321c       0xd6 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+                0x0000321c                Endpoint_Write_Control_PStream_LE
  .text.Endpoint_ConfigureEndpoint_Prv
-                0x000032d2       0x68 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
-                0x000032d2                Endpoint_ConfigureEndpoint_Prv
+                0x000032f2       0x68 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+                0x000032f2                Endpoint_ConfigureEndpoint_Prv
  .text.Endpoint_ConfigureEndpointTable
-                0x0000333a       0x8c src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
-                0x0000333a                Endpoint_ConfigureEndpointTable
+                0x0000335a       0x8c src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+                0x0000335a                Endpoint_ConfigureEndpointTable
  .text.Endpoint_ClearStatusStage
-                0x000033c6       0x42 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
-                0x000033c6                Endpoint_ClearStatusStage
+                0x000033e6       0x42 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+                0x000033e6                Endpoint_ClearStatusStage
  .text.Endpoint_WaitUntilReady
-                0x00003408       0x74 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
-                0x00003408                Endpoint_WaitUntilReady
+                0x00003428       0x74 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+                0x00003428                Endpoint_WaitUntilReady
  .text.USB_Init_Device
-                0x0000347c       0x6a src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+                0x0000349c       0x6a src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
  .text.USB_Disable
-                0x000034e6       0x30 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
-                0x000034e6                USB_Disable
+                0x00003506       0x30 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+                0x00003506                USB_Disable
  .text.USB_ResetInterface
-                0x00003516       0x2e src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
-                0x00003516                USB_ResetInterface
+                0x00003536       0x2e src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+                0x00003536                USB_ResetInterface
  .text.USB_Init
-                0x00003544       0x22 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
-                0x00003544                USB_Init
+                0x00003564       0x22 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+                0x00003564                USB_Init
  .text.USB_INT_DisableAllInterrupts
-                0x00003566       0x10 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
-                0x00003566                USB_INT_DisableAllInterrupts
+                0x00003586       0x10 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+                0x00003586                USB_INT_DisableAllInterrupts
  .text.USB_INT_ClearAllInterrupts
-                0x00003576        0xa src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
-                0x00003576                USB_INT_ClearAllInterrupts
+                0x00003596        0xa src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+                0x00003596                USB_INT_ClearAllInterrupts
  .text.__vector_10
-                0x00003580      0x19c src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
-                0x00003580                __vector_10
+                0x000035a0      0x19c src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+                0x000035a0                __vector_10
  .text.USB_Device_GetStatus
-                0x0000371c       0x60 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x0000373c       0x60 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_ClearSetFeature
-                0x0000377c       0x98 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x0000379c       0x98 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_SetAddress
-                0x00003814       0x44 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x00003834       0x44 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_GetConfiguration
-                0x00003858       0x1c src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x00003878       0x1c src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_GetInternalSerialDescriptor
-                0x00003874       0xa4 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x00003894       0xa4 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_GetDescriptor
-                0x00003918       0x62 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x00003938       0x62 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_SetConfiguration
-                0x0000397a       0x4a src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x0000399a       0x4a src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
  .text.USB_Device_ProcessControlRequest
-                0x000039c4       0xa0 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
-                0x000039c4                USB_Device_ProcessControlRequest
+                0x000039e4       0xa0 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+                0x000039e4                USB_Device_ProcessControlRequest
  .text.USB_Event_Stub
-                0x00003a64        0x2 src/LUFA/LUFA/Drivers/USB/Core/Events.o
-                0x00003a64                USB_Event_Stub
-                0x00003a64                EVENT_USB_Device_Suspend
-                0x00003a64                EVENT_USB_Device_StartOfFrame
-                0x00003a64                EVENT_USB_Device_Reset
-                0x00003a64                EVENT_USB_Device_WakeUp
+                0x00003a84        0x2 src/LUFA/LUFA/Drivers/USB/Core/Events.o
+                0x00003a84                USB_Event_Stub
+                0x00003a84                EVENT_USB_Device_Suspend
+                0x00003a84                EVENT_USB_Device_StartOfFrame
+                0x00003a84                EVENT_USB_Device_Reset
+                0x00003a84                EVENT_USB_Device_WakeUp
  .text.USB_DeviceTask
-                0x00003a66       0x34 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+                0x00003a86       0x34 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
  .text.USB_USBTask
-                0x00003a9a        0x4 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
-                0x00003a9a                USB_USBTask
+                0x00003aba        0x4 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+                0x00003aba                USB_USBTask
  .text.State_Init
-                0x00003a9e        0xc State.o
-                0x00003a9e                State_Init
+                0x00003abe        0xc State.o
+                0x00003abe                State_Init
  .text.avr-libc.fplib
-                0x00003aaa        0xa c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
-                0x00003aaa                __subsf3
-                0x00003aac                __addsf3
+                0x00003aca        0xa c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(addsf3.o)
+                0x00003aca                __subsf3
+                0x00003acc                __addsf3
  .text.avr-libc.fplib
-                0x00003ab4       0xc0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
-                0x00003ace                __addsf3x
+                0x00003ad4       0xc0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(addsf3x.o)
+                0x00003aee                __addsf3x
  .text.avr-libc.fplib
-                0x00003b74        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
-                0x00003b74                __divsf3
+                0x00003b94        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
+                0x00003b94                __divsf3
  .text.avr-libc.fplib
-                0x00003b78       0xcc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
-                0x00003b8e                __divsf3x
-                0x00003b92                __divsf3_pse
+                0x00003b98       0xcc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
+                0x00003bae                __divsf3x
+                0x00003bb2                __divsf3_pse
  .text.avr-libc.fplib
-                0x00003c44       0x58 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fixunssfsi.o)
-                0x00003c44                __fixunssfsi
+                0x00003c64       0x58 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fixunssfsi.o)
+                0x00003c64                __fixunssfsi
  .text.avr-libc.fplib
-                0x00003c9c       0x7a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
-                0x00003c9c                __floatunsisf
-                0x00003ca0                __floatsisf
+                0x00003cbc       0x7a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
+                0x00003cbc                __floatunsisf
+                0x00003cc0                __floatsisf
  .text.avr-libc.fplib
-                0x00003d16        0xc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
-                0x00003d16                __fp_inf
+                0x00003d36        0xc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
+                0x00003d36                __fp_inf
  .text.avr-libc.fplib
-                0x00003d22        0x6 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
-                0x00003d22                __fp_nan
+                0x00003d42        0x6 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
+                0x00003d42                __fp_nan
  .text.avr-libc.fplib
-                0x00003d28        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
-                0x00003d28                __fp_pscA
+                0x00003d48        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
+                0x00003d48                __fp_pscA
  .text.avr-libc.fplib
-                0x00003d36        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
-                0x00003d36                __fp_pscB
+                0x00003d56        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
+                0x00003d56                __fp_pscB
  .text.avr-libc.fplib
-                0x00003d44       0x22 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
-                0x00003d44                __fp_round
+                0x00003d64       0x22 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
+                0x00003d64                __fp_round
  .text.avr-libc.fplib
-                0x00003d66       0x44 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
-                0x00003d66                __fp_split3
-                0x00003d76                __fp_splitA
+                0x00003d86       0x44 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
+                0x00003d86                __fp_split3
+                0x00003d96                __fp_splitA
  .text.avr-libc.fplib
-                0x00003daa        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
-                0x00003daa                __fp_zero
-                0x00003dac                __fp_szero
+                0x00003dca        0xe c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
+                0x00003dca                __fp_zero
+                0x00003dcc                __fp_szero
  .text.avr-libc.fplib
-                0x00003db8        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
-                0x00003db8                __mulsf3
+                0x00003dd8        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
+                0x00003dd8                __mulsf3
  .text.avr-libc.fplib
-                0x00003dbc       0xc2 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
-                0x00003dd0                __mulsf3x
-                0x00003dd4                __mulsf3_pse
+                0x00003ddc       0xc2 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
+                0x00003df0                __mulsf3x
+                0x00003df4                __mulsf3_pse
  .text.libgcc.div
-                0x00003e7e       0x26 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
-                0x00003e7e                _div
-                0x00003e7e                __divmodhi4
+                0x00003e9e       0x26 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+                0x00003e9e                _div
+                0x00003e9e                __divmodhi4
  .text.libgcc.div
-                0x00003ea4       0x28 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
-                0x00003ea4                __udivmodhi4
+                0x00003ec4       0x28 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00003ec4                __udivmodhi4
  .text.avr-libc
-                0x00003ecc       0x1a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libc.a(memcmp.o)
-                0x00003ecc                memcmp
+                0x00003eec       0x1a c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libc.a(memcmp.o)
+                0x00003eec                memcmp
  .text.avr-libc
-                0x00003ee6       0x20 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
-                0x00003ee6                eeprom_read_block
-                0x00003eea                eeprom_read_blraw
+                0x00003f06       0x20 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
+                0x00003f06                eeprom_read_block
+                0x00003f0a                eeprom_read_blraw
  .text.avr-libc
-                0x00003f06        0xa C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
-                0x00003f06                eeprom_read_word
+                0x00003f26        0xa C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
+                0x00003f26                eeprom_read_word
  .text.avr-libc
-                0x00003f10       0x1e C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
-                0x00003f10                eeprom_update_block
+                0x00003f30       0x1e C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
+                0x00003f30                eeprom_update_block
  .text.avr-libc
-                0x00003f2e       0x24 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
-                0x00003f2e                eeprom_update_byte
-                0x00003f30                eeprom_update_r18
-                0x00003f52                . = ALIGN (0x2)
+                0x00003f4e       0x24 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
+                0x00003f4e                eeprom_update_byte
+                0x00003f50                eeprom_update_r18
+                0x00003f72                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x00003f52        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
-                0x00003f52                _exit
-                0x00003f52                exit
+ .fini9         0x00003f72        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+                0x00003f72                _exit
+                0x00003f72                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -6001,11 +6001,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x00003f52        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x00003f72        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
-                0x00003f56                _etext = .
+                0x00003f76                _etext = .
 
-.data           0x00800100       0x3a load address 0x00003f56
+.data           0x00800100       0x3a load address 0x00003f76
                 0x00800100                PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -6079,8 +6079,8 @@ END GROUP
                 0x00800605                USB_DeviceState
                 0x00800606                USB_ControlRequest
                 0x0080060e                PROVIDE (__bss_end, .)
-                0x00003f56                __data_load_start = LOADADDR (.data)
-                0x00003f90                __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x00003f76                __data_load_start = LOADADDR (.data)
+                0x00003fb0                __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x0080060e        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
@@ -6229,34 +6229,34 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0xc309
+.debug_info     0x00000000     0xc328
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x9f4 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5/crtatmega32u4.o
  .debug_info    0x000009f4      0x796 Button.o
  .debug_info    0x0000118a      0x776 HAL/KNTRL9MK2.o
- .debug_info    0x00001900     0x12c4 Main.o
- .debug_info    0x00002bc4      0x7f0 Modes/Mode_ModeSelection.o
- .debug_info    0x000033b4      0x81c Settings/Settings.o
- .debug_info    0x00003bd0      0x9be Descriptors.o
- .debug_info    0x0000458e      0x66b Knobs.o
- .debug_info    0x00004bf9      0xdfa LedManager.o
- .debug_info    0x000059f3      0xc7d MIDI.o
- .debug_info    0x00006670      0x923 Modes/Mode_Ableton.o
- .debug_info    0x00006f93      0x7e2 Modes/Mode_Manual.o
- .debug_info    0x00007775      0x527 src/Light_WS2812/light_ws2812.o
- .debug_info    0x00007c9c      0x89d src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
- .debug_info    0x00008539     0x1826 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
- .debug_info    0x00009d5f      0x624 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
- .debug_info    0x0000a383      0x524 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
- .debug_info    0x0000a8a7      0x6bf src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
- .debug_info    0x0000af66      0xa47 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
- .debug_info    0x0000b9ad       0x7c src/LUFA/LUFA/Drivers/USB/Core/Events.o
- .debug_info    0x0000ba29      0x26c src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
- .debug_info    0x0000bc95      0x408 State.o
- .debug_info    0x0000c09d       0x9b C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
- .debug_info    0x0000c138       0x9a C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
- .debug_info    0x0000c1d2       0x9c C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
- .debug_info    0x0000c26e       0x9b C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
+ .debug_info    0x00001900     0x12de Main.o
+ .debug_info    0x00002bde      0x7f0 Modes/Mode_ModeSelection.o
+ .debug_info    0x000033ce      0x81c Settings/Settings.o
+ .debug_info    0x00003bea      0x9be Descriptors.o
+ .debug_info    0x000045a8      0x66b Knobs.o
+ .debug_info    0x00004c13      0xdfa LedManager.o
+ .debug_info    0x00005a0d      0xc82 MIDI.o
+ .debug_info    0x0000668f      0x923 Modes/Mode_Ableton.o
+ .debug_info    0x00006fb2      0x7e2 Modes/Mode_Manual.o
+ .debug_info    0x00007794      0x527 src/Light_WS2812/light_ws2812.o
+ .debug_info    0x00007cbb      0x89d src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+ .debug_info    0x00008558     0x1826 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+ .debug_info    0x00009d7e      0x624 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+ .debug_info    0x0000a3a2      0x524 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+ .debug_info    0x0000a8c6      0x6bf src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+ .debug_info    0x0000af85      0xa47 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+ .debug_info    0x0000b9cc       0x7c src/LUFA/LUFA/Drivers/USB/Core/Events.o
+ .debug_info    0x0000ba48      0x26c src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+ .debug_info    0x0000bcb4      0x408 State.o
+ .debug_info    0x0000c0bc       0x9b C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
+ .debug_info    0x0000c157       0x9a C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
+ .debug_info    0x0000c1f1       0x9c C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
+ .debug_info    0x0000c28d       0x9b C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
 
 .debug_abbrev   0x00000000     0x3044
  *(.debug_abbrev)
@@ -6287,58 +6287,58 @@ END GROUP
  .debug_abbrev  0x0000301c       0x14 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
  .debug_abbrev  0x00003030       0x14 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
 
-.debug_line     0x00000000     0xff56
+.debug_line     0x00000000     0xff62
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x19a C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5/crtatmega32u4.o
  .debug_line    0x0000019a      0x730 Button.o
  .debug_line    0x000008ca      0x6b7 HAL/KNTRL9MK2.o
- .debug_line    0x00000f81     0x13fe Main.o
- .debug_line    0x0000237f     0x10ae Modes/Mode_ModeSelection.o
- .debug_line    0x0000342d      0x800 Settings/Settings.o
- .debug_line    0x00003c2d      0xccc Descriptors.o
- .debug_line    0x000048f9      0x4ad Knobs.o
- .debug_line    0x00004da6      0xfb6 LedManager.o
- .debug_line    0x00005d5c     0x1143 MIDI.o
- .debug_line    0x00006e9f     0x105a Modes/Mode_Ableton.o
- .debug_line    0x00007ef9     0x1067 Modes/Mode_Manual.o
- .debug_line    0x00008f60      0x4a4 src/Light_WS2812/light_ws2812.o
- .debug_line    0x00009404     0x126d src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
- .debug_line    0x0000a671     0x1ba6 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
- .debug_line    0x0000c217      0xbfd src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
- .debug_line    0x0000ce14      0x90f src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
- .debug_line    0x0000d723      0xb20 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
- .debug_line    0x0000e243      0xb99 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
- .debug_line    0x0000eddc      0x47a src/LUFA/LUFA/Drivers/USB/Core/Events.o
- .debug_line    0x0000f256      0x810 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
- .debug_line    0x0000fa66      0x283 State.o
- .debug_line    0x0000fce9       0xab C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
- .debug_line    0x0000fd94       0x67 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
- .debug_line    0x0000fdfb       0xa5 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
- .debug_line    0x0000fea0       0xb6 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
+ .debug_line    0x00000f81     0x13f8 Main.o
+ .debug_line    0x00002379     0x10ae Modes/Mode_ModeSelection.o
+ .debug_line    0x00003427      0x800 Settings/Settings.o
+ .debug_line    0x00003c27      0xccc Descriptors.o
+ .debug_line    0x000048f3      0x4ad Knobs.o
+ .debug_line    0x00004da0      0xfb6 LedManager.o
+ .debug_line    0x00005d56     0x1155 MIDI.o
+ .debug_line    0x00006eab     0x105a Modes/Mode_Ableton.o
+ .debug_line    0x00007f05     0x1067 Modes/Mode_Manual.o
+ .debug_line    0x00008f6c      0x4a4 src/Light_WS2812/light_ws2812.o
+ .debug_line    0x00009410     0x126d src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+ .debug_line    0x0000a67d     0x1ba6 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+ .debug_line    0x0000c223      0xbfd src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+ .debug_line    0x0000ce20      0x90f src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+ .debug_line    0x0000d72f      0xb20 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+ .debug_line    0x0000e24f      0xb99 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+ .debug_line    0x0000ede8      0x47a src/LUFA/LUFA/Drivers/USB/Core/Events.o
+ .debug_line    0x0000f262      0x810 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+ .debug_line    0x0000fa72      0x283 State.o
+ .debug_line    0x0000fcf5       0xab C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_block.o)
+ .debug_line    0x0000fda0       0x67 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eerd_word.o)
+ .debug_line    0x0000fe07       0xa5 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_block.o)
+ .debug_line    0x0000feac       0xb6 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/Atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32u4/avr5\libatmega32u4.a(eeupd_byte.o)
 
-.debug_frame    0x00000000     0x1468
+.debug_frame    0x00000000     0x1470
  *(.debug_frame)
  .debug_frame   0x00000000      0x130 Button.o
  .debug_frame   0x00000130       0xc4 HAL/KNTRL9MK2.o
- .debug_frame   0x000001f4      0x1fc Main.o
- .debug_frame   0x000003f0      0x100 Modes/Mode_ModeSelection.o
- .debug_frame   0x000004f0      0x154 Settings/Settings.o
- .debug_frame   0x00000644       0x24 Descriptors.o
- .debug_frame   0x00000668       0xa8 Knobs.o
- .debug_frame   0x00000710      0x1f8 LedManager.o
- .debug_frame   0x00000908      0x154 MIDI.o
- .debug_frame   0x00000a5c      0x134 Modes/Mode_Ableton.o
- .debug_frame   0x00000b90      0x138 Modes/Mode_Manual.o
- .debug_frame   0x00000cc8       0x64 src/Light_WS2812/light_ws2812.o
- .debug_frame   0x00000d2c       0xd4 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
- .debug_frame   0x00000e00      0x3ac src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
- .debug_frame   0x000011ac       0x78 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
- .debug_frame   0x00001224       0x60 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
- .debug_frame   0x00001284       0x8c src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
- .debug_frame   0x00001310       0xd4 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
- .debug_frame   0x000013e4       0x24 src/LUFA/LUFA/Drivers/USB/Core/Events.o
- .debug_frame   0x00001408       0x3c src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
- .debug_frame   0x00001444       0x24 State.o
+ .debug_frame   0x000001f4      0x204 Main.o
+ .debug_frame   0x000003f8      0x100 Modes/Mode_ModeSelection.o
+ .debug_frame   0x000004f8      0x154 Settings/Settings.o
+ .debug_frame   0x0000064c       0x24 Descriptors.o
+ .debug_frame   0x00000670       0xa8 Knobs.o
+ .debug_frame   0x00000718      0x1f8 LedManager.o
+ .debug_frame   0x00000910      0x154 MIDI.o
+ .debug_frame   0x00000a64      0x134 Modes/Mode_Ableton.o
+ .debug_frame   0x00000b98      0x138 Modes/Mode_Manual.o
+ .debug_frame   0x00000cd0       0x64 src/Light_WS2812/light_ws2812.o
+ .debug_frame   0x00000d34       0xd4 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+ .debug_frame   0x00000e08      0x3ac src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+ .debug_frame   0x000011b4       0x78 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+ .debug_frame   0x0000122c       0x60 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+ .debug_frame   0x0000128c       0x8c src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+ .debug_frame   0x00001318       0xd4 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+ .debug_frame   0x000013ec       0x24 src/LUFA/LUFA/Drivers/USB/Core/Events.o
+ .debug_frame   0x00001410       0x3c src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+ .debug_frame   0x0000144c       0x24 State.o
 
 .debug_str      0x00000000    0x1934a
  *(.debug_str)
@@ -6386,28 +6386,28 @@ END GROUP
  .debug_str     0x0001933d        0xd State.o
                                0x8856 (size before relaxing)
 
-.debug_loc      0x00000000     0x7799
+.debug_loc      0x00000000     0x77f5
  *(.debug_loc)
  .debug_loc     0x00000000      0x425 Button.o
  .debug_loc     0x00000425      0x661 HAL/KNTRL9MK2.o
- .debug_loc     0x00000a86      0x7c9 Main.o
- .debug_loc     0x0000124f      0x342 Modes/Mode_ModeSelection.o
- .debug_loc     0x00001591      0x77a Settings/Settings.o
- .debug_loc     0x00001d0b      0x247 Descriptors.o
- .debug_loc     0x00001f52      0x2d6 Knobs.o
- .debug_loc     0x00002228      0xd85 LedManager.o
- .debug_loc     0x00002fad      0x774 MIDI.o
- .debug_loc     0x00003721      0x48c Modes/Mode_Ableton.o
- .debug_loc     0x00003bad      0x356 Modes/Mode_Manual.o
- .debug_loc     0x00003f03      0x72c src/Light_WS2812/light_ws2812.o
- .debug_loc     0x0000462f      0x829 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
- .debug_loc     0x00004e58     0x1d71 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
- .debug_loc     0x00006bc9      0x3c8 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
- .debug_loc     0x00006f91      0x114 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
- .debug_loc     0x000070a5      0x304 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
- .debug_loc     0x000073a9      0x381 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
- .debug_loc     0x0000772a       0x49 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
- .debug_loc     0x00007773       0x26 State.o
+ .debug_loc     0x00000a86      0x825 Main.o
+ .debug_loc     0x000012ab      0x342 Modes/Mode_ModeSelection.o
+ .debug_loc     0x000015ed      0x77a Settings/Settings.o
+ .debug_loc     0x00001d67      0x247 Descriptors.o
+ .debug_loc     0x00001fae      0x2d6 Knobs.o
+ .debug_loc     0x00002284      0xd85 LedManager.o
+ .debug_loc     0x00003009      0x774 MIDI.o
+ .debug_loc     0x0000377d      0x48c Modes/Mode_Ableton.o
+ .debug_loc     0x00003c09      0x356 Modes/Mode_Manual.o
+ .debug_loc     0x00003f5f      0x72c src/Light_WS2812/light_ws2812.o
+ .debug_loc     0x0000468b      0x829 src/LUFA/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.o
+ .debug_loc     0x00004eb4     0x1d71 src/LUFA/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.o
+ .debug_loc     0x00006c25      0x3c8 src/LUFA/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.o
+ .debug_loc     0x00006fed      0x114 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.o
+ .debug_loc     0x00007101      0x304 src/LUFA/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.o
+ .debug_loc     0x00007405      0x381 src/LUFA/LUFA/Drivers/USB/Core/DeviceStandardReq.o
+ .debug_loc     0x00007786       0x49 src/LUFA/LUFA/Drivers/USB/Core/USBTask.o
+ .debug_loc     0x000077cf       0x26 State.o
 
 .debug_macinfo
  *(.debug_macinfo)

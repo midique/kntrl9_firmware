@@ -147,7 +147,7 @@ uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint8_t length)
 }
 
 /* Handles received MIDI messages */
-void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, uint8_t, uint8_t, uint8_t), void (*handleSysex)(kntrl9_t *, uint8_t *))
+void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, uint8_t, uint8_t, uint8_t), void (*handleSysex)(kntrl9_t *, uint8_t *, uint32_t))
 {
 	MIDI_EventPacket_t Event;
 
@@ -175,7 +175,7 @@ void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, u
 			
 			sysex_message_length += 1;
 			
-			handleSysex(ptrKntrl9, sysex_buffer);
+			handleSysex(ptrKntrl9, sysex_buffer, sysex_message_length);
 			break;
 			
 			case MIDI_COMMAND_SYSEX_END_2BYTE:
@@ -184,7 +184,14 @@ void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, u
 			
 			sysex_message_length += 2;
 			
-			handleSysex(ptrKntrl9, sysex_buffer);
+			if (sysex_message_length == 2)
+			{
+				// Ignore empty messages
+				sysex_message_length = 0;
+				break;
+			}
+			
+			handleSysex(ptrKntrl9, sysex_buffer, sysex_message_length);
 			break;
 			
 			case MIDI_COMMAND_SYSEX_3BYTE:
@@ -195,7 +202,7 @@ void MIDI_HandleMIDI(kntrl9_t *ptrKntrl9, void (*handleCC)(kntrl9_t*, uint8_t, u
 			
 			sysex_message_length += 3;
 
-			handleSysex(ptrKntrl9, sysex_buffer);
+			handleSysex(ptrKntrl9, sysex_buffer, sysex_message_length);
 			break;
 		}
 	}

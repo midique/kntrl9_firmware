@@ -171,7 +171,7 @@ int main(void)
 Handles sysex commands. Handles mode-agnostic sysex commands first, then (also) calls the current mode's handle_sysex method.
 TODO Should maybe move elsewhere.
 */
-void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer)
+void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_message_length)
 {
 	uint8_t virtual_cable = ptrBuffer[0] & 0x0F;
 
@@ -414,7 +414,7 @@ void StartDFUMode()
 	LedManager_Set_Color(0, 0, 0, 128, 0, true);
 	
 	// Jump to DFU
-	// 0x3F00
+	// 0x3F00 WORD = 0x7000 BYTE
 	//asm volatile("jmp 0x7000");
 	asm volatile("jmp 0x7000");
 }
