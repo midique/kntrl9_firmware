@@ -9,9 +9,12 @@
 #ifndef LEDS_KOEN_H_
 #define LEDS_KOEN_H_
 
+#include <math.h>
 #include "light_ws2812.h"
 #include "Settings/Settings.h"
 #include <LUFA/Platform/Platform.h>
+
+#define PI 3.141592654
 
 #define LED_TASK_PROGRESS 0
 
@@ -46,7 +49,7 @@ void LedManager_Set_ColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bo
 void LedManager_Set_AbletonColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest);
 
 void LedManager_Blink(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t delay);
-void Leds_PlayIntro();
+void Leds_PlayIntro(mode_settings_t *ptrModeSettings);
 void LedManager_Set_Progress(uint8_t progress, uint8_t channel);
 void LedManager_ResetAll(uint8_t channel);
 void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, uint16_t delay);

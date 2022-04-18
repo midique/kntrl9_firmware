@@ -145,13 +145,13 @@ int main(void)
 		// Uncomment to test the push buttons
 		//Button_Test();
 
-		// Plays the intro to indicate that the device was turned on or reset.
-		Leds_PlayIntro();
-		
 		kntrl9.global_settings = Settings_GetGlobalSettings();
 		kntrl9.mode_settings = Settings_GetModeSettings(kntrl9.mode);
 		kntrl9.state = STATE_NORMAL;
 
+		// Plays the intro to indicate that the device was turned on or reset.
+		Leds_PlayIntro(&(kntrl9.mode_settings));
+		
 		// Initializes the tracks (will set the correct MIDI CC channels etc.)
 		Knobs_Init(&kntrl9);
 		
