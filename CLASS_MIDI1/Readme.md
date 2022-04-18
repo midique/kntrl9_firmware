@@ -8,9 +8,12 @@ There are three different programmers that I use:
 When using the ATMega bootloader, you can program the KNTRL9 over USB directly without the need for a programmer. Before programming, you need to enter the bootloader by 
 sending the following MIDI SYSEX command (using Pocket MIDI for instance):
 
-F0 60 F7
+F0 00 50 01 60 F7
 
-When succesfull, the controller should blink and the first LED will be green. When the 
+When succesfull, the controller should blink and the first LED will be green. 
+
+avrdude -v -p m32u4 -cflip1 -Pusb -U flash:w:"C:\Users\Koen\Documents\Code\kntrl9_c\CLASS_MIDI1\Release\CLASS_MIDI1.hex":i -b19200
+ 
 
 OutputDirectory: "C:\Users\Koen\iCloudDrive\Documents\Midique\Code\CLASS_MIDI1\CLASS_MIDI1\Release"
  
