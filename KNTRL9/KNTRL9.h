@@ -1,7 +1,7 @@
 #ifndef _KNTRL9_H_
 #define _KNTRL9_H_
 
-	#define HISTORY_SIZE 1 /**< The size of the history that will be tracked per knob. If this value is > 1, a moving average will be used over this amount of values. When this value is 1, the values will be sent directly */
+	#define HISTORY_SIZE 1 /**< The size of the history that will be tracked per knob. If this value is > 1, a moving average will be used over this amount of values. When this value is 1, the values will be sent directly. WATCH OUT. This is for each knob! */
 
 	#include "Settings/Settings.h"
 

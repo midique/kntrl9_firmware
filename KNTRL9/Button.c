@@ -33,18 +33,17 @@ void Button_Init(button_t* ptrButtons)
 		ptrButtons[i].count = 0;
 		ptrButtons[i].event_flag = false;
 		
-		ptrButtons[i].current_state = Button_Read(ptrButtons[i]);
+		ptrButtons[i].current_state = Button_Read(ptrButtons[i].address);
 		ptrButtons[i].last_state = ptrButtons[i].current_state == BUTTON_STATE_PRESSED ? BUTTON_STATE_RELEASED : BUTTON_STATE_PRESSED;
 	}
 }
 
-void Button_Apply_Settings(kntrl9_t *ptrKntrl9)
+void Button_Apply_Settings(button_t *ptrButtons, mode_settings_t mode_settings)
 {
-	// TODO The idea was to use a pointer to settings (see above). That somehow doesn't work. See if that can be fixed and remove this.
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{
-		ptrKntrl9->buttons[button_index].midi_channel = ptrKntrl9->mode_settings.button_settings[button_index].val4;
-		ptrKntrl9->buttons[button_index].midi_cc_identifier = ptrKntrl9->mode_settings.button_settings[button_index].val1;
+		ptrButtons[button_index].midi_channel = mode_settings.button_settings[button_index].val4;
+		ptrButtons[button_index].midi_cc_identifier = mode_settings.button_settings[button_index].val1;
 	}
 }
 
@@ -55,34 +54,34 @@ bool Button_All_Buttons_Down(button_t* ptrButtons)
 		&& ptrButtons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED;
 }
 
-uint8_t Button_Read(button_t button)
+uint8_t Button_Read(uint8_t address)
 {
-	return HAL_ReadButton(button.address);
+	return HAL_ReadButton(address);
 }
 
-static inline void Button_Update_State(button_t* button)
+static inline void Button_Update_State(button_t* ptrButton)
 {
 	// Read value
-	uint8_t new_state = Button_Read(*button);
+	uint8_t new_state = Button_Read(ptrButton->address);
 	
 	// Check if button acquired a new different state
-	if (new_state != button->current_state) 
+	if (new_state != ptrButton->current_state) 
 	{
 		// Button state is about to be changed, increase counter
-		button->count++;
+		ptrButton->count++;
 		
-		if (button->count >= 4) 
+		if (ptrButton->count >= 4) 
 		{
-			// The button has not bounced for four checks, change state
-			button->current_state = new_state;
-			button->count = 0;
-			button->event_flag = true;
+			// The button has not bounced for n checks, change state
+			ptrButton->current_state = new_state;
+			ptrButton->count = 0;
+			ptrButton->event_flag = true;
 		}
 	} 
 	else 
 	{
 		// Reset counter
-		button->count = 0;
+		ptrButton->count = 0;
 	}
 }
 
@@ -108,7 +107,7 @@ void Button_Test(button_t *ptrButtons)
 	{
 		for(int i = 0; i < NUM_BUTTONS; i++)
 		{
-			if(Button_Read(ptrButtons[i]))
+			if(Button_Read(ptrButtons[i].address))
 			{
 				LedManager_Set_Color(0, i, 128, 0, 0, true);
 			}

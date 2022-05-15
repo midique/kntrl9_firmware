@@ -109,6 +109,10 @@ uint16_t HAL_AnalogReadD(uint8_t select_index);
  */
 int8_t HAL_GetMultiplexerSelect(uint8_t multiplexer_index, uint8_t select_index);
 
+/*
+ * Returns whether the USB cable is connected to a computer
+ */
+bool HAL_USBIsConnected();
 
 /*
  * Sets the correct multiplexer to read from.

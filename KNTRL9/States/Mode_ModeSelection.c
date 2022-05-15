@@ -29,9 +29,13 @@ void Mode_Modeselection_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction)
 	ptrKntrl9->selected_template_index += direction;
 	
 	// If we have reached the end, set back to position 0
-	if (ptrKntrl9->selected_template_index >= modes_total || ptrKntrl9->selected_template_index < 0)
+	if (ptrKntrl9->selected_template_index >= modes_total)
 	{
 		ptrKntrl9->selected_template_index = 0;
+	}
+	else if(ptrKntrl9->selected_template_index < 0)
+	{
+		ptrKntrl9->selected_template_index = modes_total-1;
 	}
 	
 	switch(ptrKntrl9->selected_template_index)

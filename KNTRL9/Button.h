@@ -26,18 +26,18 @@
 #define RIGHT_BUTTON_INDEX 1
 #define LEFT_BUTTON_INDEX 0
 
-#define LEFT_BUTTON_CC_IDENTIFIER 69
-#define RIGHT_BUTTON_CC_IDENTIFIER 70
+#define LEFT_BUTTON_CC_IDENTIFIER 80
+#define RIGHT_BUTTON_CC_IDENTIFIER 81
 
 /*
 	Returns the new state, based on the current state of the button and whether it is currently pressed.
 */
 uint8_t GetNewState(bool isPressed, button_t *button);
-uint8_t Button_Read(button_t button);
+uint8_t Button_Read(uint8_t address);
 void Button_Init(button_t* ptrButtons);
 bool Button_All_Buttons_Down(button_t *ptrButtons);
 bool Button_Shift_Is_Pressed(button_t *ptrButtons);
-void Button_Apply_Settings(kntrl9_t *ptrKntrl9);
+void Button_Apply_Settings(button_t *ptrButtons, mode_settings_t mode_settings);
 
 /*
 Updates the state of all buttons

@@ -8,6 +8,7 @@
 #include "MIDI.h"
 #include "LedManager.h"
 
+
 void MIDI_Init()
 {
 	/** LUFA MIDI Class driver interface configuration and state information. This structure is
@@ -52,10 +53,35 @@ void _SendNRPN(uint8_t channel, uint8_t MSB, uint8_t LSB, uint8_t valMSB, uint8_
 		valLSB,
 	};
 
-	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent1);
-	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent2);
-	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent3);
-	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent4);
+	if(HAL_USBIsConnected())
+	{
+		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent1);
+		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent2);
+		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent3);
+		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent4);
+	}
+	else
+	{
+		HAL_USART_Transmit(MIDIEvent1.Event);
+		HAL_USART_Transmit(MIDIEvent1.Data1);
+		HAL_USART_Transmit(MIDIEvent1.Data2);
+		HAL_USART_Transmit(MIDIEvent1.Data3);
+
+		HAL_USART_Transmit(MIDIEvent2.Event);
+		HAL_USART_Transmit(MIDIEvent2.Data1);
+		HAL_USART_Transmit(MIDIEvent2.Data2);
+		HAL_USART_Transmit(MIDIEvent2.Data3);
+
+		HAL_USART_Transmit(MIDIEvent3.Event);
+		HAL_USART_Transmit(MIDIEvent3.Data1);
+		HAL_USART_Transmit(MIDIEvent3.Data2);
+		HAL_USART_Transmit(MIDIEvent3.Data3);
+
+		HAL_USART_Transmit(MIDIEvent4.Event);
+		HAL_USART_Transmit(MIDIEvent4.Data1);
+		HAL_USART_Transmit(MIDIEvent4.Data2);
+		HAL_USART_Transmit(MIDIEvent4.Data3);
+	}
 }
 
 void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
@@ -66,11 +92,6 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 	// OR Check if USB is enabled and choose output accordingly
 	//while (!(UCSR1A & (1<<RXC1))); // Wait for TXC1 to come up
 	
-	HAL_USART_Transmit(MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE));
-	HAL_USART_Transmit(MIDI_COMMAND_CONTROL_CHANGE | (channel & 0x0F));
-	HAL_USART_Transmit(control_number);
-	HAL_USART_Transmit(val > 127 ? 127 : val);
-	
 	MIDI_EventPacket_t MIDIEvent = {
 		MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE),
 		MIDI_COMMAND_CONTROL_CHANGE | (channel & 0x0F),
@@ -78,7 +99,17 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 		val > 127 ? 127 : val,
 	};
 
-	MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
+	if(HAL_USBIsConnected())
+	{
+		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
+	}
+	else
+	{
+		HAL_USART_Transmit(MIDIEvent.Event);
+		HAL_USART_Transmit(MIDIEvent.Data1);
+		HAL_USART_Transmit(MIDIEvent.Data2);
+		HAL_USART_Transmit(MIDIEvent.Data3);
+	}
 }
 
 /* Sends a 14 bit MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits), or to be more
@@ -95,7 +126,7 @@ uint16_t MIDI_Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val
 	// Send 7 least significant bits
 	_SendCCMessage(channel, control_number + 0x20, (uint8_t)(val & 0b0000000001111111));
 	
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	if(HAL_USBIsConnected()) MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
 	return val;
 }
@@ -110,7 +141,7 @@ uint16_t MIDI_SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint
 	
 	_SendCCMessage(channel, control_number, val);
 	
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	if(HAL_USBIsConnected()) MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
 	return val;
 }
@@ -125,7 +156,7 @@ uint16_t MIDI_SendNRPN(uint8_t channel, uint8_t msb, uint8_t lsb, uint16_t val, 
 	
 	_SendNRPN(channel, msb, lsb, (val & 0x3F80) >> 7, val & 0x007F);
 	
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	if(HAL_USBIsConnected()) MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
 	return val;
 }
@@ -155,8 +186,20 @@ length: length of the sysex message array
 */
 uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint32_t length)
 {
-	uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length);
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	uint8_t error = 0;
+	
+	if(HAL_USBIsConnected()) 
+	{
+		error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length);
+		MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	}
+	else
+	{
+		for (uint32_t i = 0; i < length; i++)
+		{
+			HAL_USART_Transmit(sysex[i]);
+		}
+	}
 	
 	if (error > 0) LedManager_Display_Error(error % 256, 1000);
 	
@@ -250,6 +293,9 @@ uint8_t GetByte(uint8_t *b, uint8_t read_mode)
 
 bool MIDI_DumpSettings(uint8_t read_mode)
 {
+	// Dump settings over MIDI DIN is not supported
+	if(!HAL_USBIsConnected()) return false;
+	
 	uint8_t error;
 	uint16_t size = sizeof(eevars.settings);
 	int32_t bytesLeft = size;

@@ -11,8 +11,8 @@
 #include <avr/eeprom.h>
 #include <stdbool.h>
 
-/* Change this to update to a new EEPROM version */
-#define PROGD_FLAG 31
+/* Change this to update to a new EEPROM version (resetting all data!) */
+#define PROGD_FLAG 32
 /* The firmware version (update on every release!) */
 #define FIRMWARE_VERSION 1
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
@@ -27,7 +27,7 @@
 /* LED SETTINGS */
 #define NUM_LEDS 9
 /* The index of the first LED */
-#define LED_START_INDEX 36
+#define LED_START_CC_IDENTIFIER 41
 /* The number of push buttons */
 #define NUM_BUTTONS 3
 

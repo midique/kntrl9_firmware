@@ -30,10 +30,12 @@
 uint8_t sysex_buffer[SYSEX_BUFFER_SIZE];
 extern uint8_t sysex_message_length;
 
+bool MIDI_USB_Enabled;
+
 /* Constants: */
 extern uint8_t SYSEX_IDENTITY_REQUEST[6];
 extern uint8_t SYSEX_IDENTITY_RESPONSE[16];
-extern uint8_t SYSEX_GOODBYE_MESSAGE[10];
+extern uint8_t SYSEX_GOODBYE_MESSAGE[13];
 extern uint8_t LIVE_TEMPLATE_SYSEX[8];
 
 extern USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface;

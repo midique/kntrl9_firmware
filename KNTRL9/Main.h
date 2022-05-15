@@ -72,7 +72,7 @@
 		};
 		
 		/* Function Prototypes: */
-		void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t));
+		void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t *, knob_t *, uint16_t));
 		void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_t*), void (*OnButtonRelease)(kntrl9_t *, button_t*));
 		uint8_t GetAverageValue(uint8_t measurements);
 		void HandleKnob(knob_t *ptrKnob, uint8_t row_index, uint8_t track_index);

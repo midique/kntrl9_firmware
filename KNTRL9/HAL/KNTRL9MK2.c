@@ -32,6 +32,11 @@ void HAL_USART_Transmit(unsigned char data)
 	UDR1 = data;
 }
 
+bool HAL_USBIsConnected()
+{
+	return UDADDR & (1 << ADDEN);
+}
+
 /**
 * Gets a reference to a knob by giving the current multiplexer/hardware address parameters
 */

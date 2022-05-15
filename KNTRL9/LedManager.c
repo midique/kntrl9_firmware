@@ -55,7 +55,7 @@ uint32_t LedManager_GetAbletonColor(uint8_t index)
 		case 27: return 8623052;
 		case 28: return 6441901;
 		case 29: return 8092539;
-		case 30: return 3947580;
+		case 30: return 0x111111;
 		case 31: return 12565097;
 		case 32: return 10927616;
 		case 33: return 4047616;
@@ -693,9 +693,9 @@ void Leds_DisplaySettings(mode_settings_t *ptrModeSettings)
 		led[NUM_LEDS - 1 - i].r = (float)(target_r/8.0);
 		led[NUM_LEDS - 1 - i].g = (float)(target_g/8.0);
 		led[NUM_LEDS - 1 - i].b = (float)(target_b/8.0);
-		
-		ws2812_setleds(led, NUM_LEDS);
 	}
+	
+	ws2812_setleds(led, NUM_LEDS);
 }
 
 void Leds_FadeToSettingColors(uint16_t steps, uint16_t delay, mode_settings_t *ptrModeSettings)

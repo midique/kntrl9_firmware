@@ -50,15 +50,6 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 	if(memcmp(ptrBuffer, SYSEX_GOODBYE_MESSAGE, 10) == 0)
 	{
 		enabled_modes &= ~(1 << STATE_ABLETON_INIT);
-		
-		// Send goodbye back
-		uint8_t error = MIDI_SendSysex(ptrKntrl9->live_channel, SYSEX_GOODBYE_MESSAGE, 10);
-		
-		if(error != ENDPOINT_RWSTREAM_NoError)
-		{
-			LedManager_Set_Color(0, 0, 255, 0, 0, false);
-		}
-		
 		ptrKntrl9->machine_state = STATE_ABLETON_EXIT;
 	}
 }
@@ -68,15 +59,17 @@ void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint
 	if (ptrKntrl9->live_channel < 0) return;
 	
 	if ((data1 & ptrKntrl9->live_channel) == ptrKntrl9->live_channel 
-		&& data2 >= LED_START_INDEX 
-		&& data2 <= LED_START_INDEX + NUM_LEDS 
+		&& data2 >= LED_START_CC_IDENTIFIER 
+		&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS 
 		&& data3 < 128)
 	{
-		LedManager_Set_AbletonColorIndex(0, data2 - LED_START_INDEX, data3, false);
+		LedManager_Set_AbletonColorIndex(0, data2 - LED_START_CC_IDENTIFIER, data3, false);
 	}
 }
 
 void mode_ableton_init(kntrl9_t *ptrKntrl9)
 {
 	ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(ptrKntrl9->live_channel);
+	Button_Apply_Settings(ptrKntrl9->buttons, ptrKntrl9->mode_settings);
+
 }

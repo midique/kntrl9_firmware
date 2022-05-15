@@ -62,7 +62,7 @@ void Settings_Init(bool reset_to_factory_defaults)
 					else
 					{
 						mode_settings.button_settings[button_index].val4 = template_index;
-						mode_settings.button_settings[button_index].val1 = 69 + button_index;
+						mode_settings.button_settings[button_index].val1 = 80 + button_index;
 						mode_settings.button_settings[button_index].val2 = 0;
 						mode_settings.button_settings[button_index].val3 = 127;
 					}
@@ -83,14 +83,15 @@ void Settings_Init(bool reset_to_factory_defaults)
 
 void Settings_SaveLastKnownModeIndex(uint8_t mode_index)
 {
-	eeprom_busy_wait();
+	//eeprom_busy_wait();
 	
-	eeprom_update_byte((const uint8_t *)&(eevars.settings.global_settings.last_known_mode_index), mode_index);
+	//eeprom_update_byte((const uint8_t *)&(eevars.settings.global_settings.last_known_mode_index), mode_index);
 }
 
 uint8_t Settings_GetLastKnownModeIndex()
 {
-	return eeprom_read_byte((const uint8_t*)&(eevars.settings.global_settings.last_known_mode_index));
+	return 0;
+	//return eeprom_read_byte((const uint8_t*)&(eevars.settings.global_settings.last_known_mode_index));
 }
 
 void Settings_Save_Mode_Settings(unsigned int mode_index, mode_settings_t mode_settings)
@@ -169,7 +170,10 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		// Set the knob message type bit to CC
 		Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC_14_BIT);
 		
-		mode_settings.knob_settings[knob_index].val1 = knob_index;
+		// Protect from overlapping because of 14 bit CC
+		uint8_t midi_identifier = knob_index + ((knob_index / 32) * 5);
+		
+		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
 		mode_settings.knob_settings[knob_index].val4 = cc_channel;
 	}
 	
@@ -184,7 +188,7 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		}
 		else
 		{
-			mode_settings.button_settings[button_index].val1 = 69 + button_index;
+			mode_settings.button_settings[button_index].val1 = 80 + button_index;
 			mode_settings.button_settings[button_index].val2 = 0;
 			mode_settings.button_settings[button_index].val3 = 127;
 			mode_settings.button_settings[button_index].val4 = 7;

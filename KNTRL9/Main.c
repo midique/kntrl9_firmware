@@ -133,7 +133,7 @@ uint8_t SYSEX_IDENTITY_RESPONSE[16] =
 	0xF7
 };
 	
-uint8_t SYSEX_GOODBYE_MESSAGE[10] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, SYSEX_PRODUCT_ID,  'G', 'O', 'O', 'D', 'B', 'Y', 'E', 247};
+uint8_t SYSEX_GOODBYE_MESSAGE[13] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, SYSEX_PRODUCT_ID,  'G', 'O', 'O', 'D', 'B', 'Y', 'E', 247};
 	
 uint8_t sysex_message_length = 0;
 
@@ -282,7 +282,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 	}
 	
 	uint8_t command = ptrBuffer[5];
-	uint8_t *settings_bytes;
+	uint8_t data_offset = 6;
 	
 	switch(command)
 	{
@@ -291,23 +291,23 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			// <0xF0 | virtcable> <0x20 | column> <red> <green> <blue>
 			// Example: Set 1 to green a bit: F0 21 00 22 00 F7
 			// The channel will later be used to set the color of a certain bank only. It is ignored for now.
-			LedManager_Set_Color(0, ptrBuffer[4] & 0x0F, ptrBuffer[5] * 2, ptrBuffer[6] * 2, ptrBuffer[7] * 2, false);
+			LedManager_Set_Color(0, ptrBuffer[data_offset] & 0x0F, ptrBuffer[data_offset + 1] * 2, ptrBuffer[data_offset + 2] * 2, ptrBuffer[data_offset + 3] * 2, false);
 			break;
 		case 0x21:
 			// Set all led colors by index based on Ableton's color scheme
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
-				LedManager_Set_AbletonColorIndex(0, i, ptrBuffer[5 + i], false);
+				LedManager_Set_AbletonColorIndex(0, i, ptrBuffer[data_offset + i], false);
 				
 				// Save this data in memory for later (when the user switches mode/state)
-				ptrKntrl9->ableton_color_indexes[i] = ptrBuffer[5 + i];
+				ptrKntrl9->ableton_color_indexes[i] = ptrBuffer[data_offset + i];
 			}
 			break;
 		case 0x22:
 			// Set all led colors by index based on the default color scheme
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
-				LedManager_Set_ColorIndex(0, i, ptrBuffer[5 + i], false);
+				LedManager_Set_ColorIndex(0, i, ptrBuffer[data_offset + i], false);
 			}
 			break;
 		case 0x23:
@@ -317,17 +317,18 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 		case 0x24:
 			{
 				// Set all LEDs
-				uint8_t offset = 5;
-			
 				for(uint8_t i = 0; i < NUM_LEDS; i++)
 				{
 					// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
-					LedManager_Set_Color(0, i, ptrBuffer[offset] * 2, ptrBuffer[offset + 1] * 2, ptrBuffer[offset + 2] * 2, false);
-					offset += 3;
+					LedManager_Set_Color(0, i, ptrBuffer[i * 3 + data_offset] * 2, ptrBuffer[i * 3 + data_offset + 1] * 2, ptrBuffer[i * 3 + data_offset + 2] * 2, false);
 				}
 			}
 			break;
 		case 0x50:
+		case 0x51:
+		case 0x52:
+		case 0x53:
+		case 0x54:
 			{
 				// Update template
 				// <0xF0 | virtcable> <manufacturer code> * 3 <0x50 | bank/template/mode> <led color code> * 9 (<cc channel> <cc id> <val1> <val2> <knob type> * 36) <0xF7>
@@ -338,7 +339,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 				// 2 CC 14 bit
 				// 3 NRPN
 				// Example to test: F0 40 27 0 7f 7f 28 7F 0 7F 29 120 120 120 30 7F 7F 7F 31 7F 7F 7F 32 7F 7F 7F 33 7F 7F 7F 34 7F 7F 7F 35 7F 7F 7F 0 1 1 0 3 1 2 0 6 1 3 0 9 1 4 0 12 1 5 0 15 1 6 0 18 1 7 0 21 1 8 0 24 1 9 0 1 1 10 0 4 1 11 0 7 1 12 0 10 1 13 0 13 1 14 0 16 1 15 0 19 1 16 0 22 1 17 0 25 1 18 0 2 1 18 0 5 1 18 0 8 1 18 0 11 1 18 0 14 1 18 0 17 1 18 0 20 1 18 0 23 1 18 0 26 1 19 0 F7
-				uint8_t template_index = (ptrBuffer[4] & 0x0F) % NUM_TEMPLATES;
+				uint8_t template_index = (command & 0x0F) % NUM_TEMPLATES;
 			
 				Mode_Set_Template(ptrKntrl9, template_index);
 			
@@ -347,30 +348,28 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			
 				// Read data from the MIDI SYSEX command
 				// The order should always be the same. The first NUM_LEDS chunks (of 3 bytes each) are for the LEDs
-				uint8_t offset = 5;
-			
 				for(uint8_t i = 0; i < NUM_LEDS; i++)
 				{
 					// Double each color value (MIDI values are 7 bits, LedManager_Set_Color accepts an 8 bit value)
 					// Save into the mode settings
-					ms.led_color_index[i] = ptrBuffer[i + offset];
+					ms.led_color_index[i] = ptrBuffer[i + data_offset];
 				
 					// Uncomment this to directly show the new color, not recommended but useful for testing.
 					LedManager_Set_ColorIndex(0, i, ms.led_color_index[i], false);
 				}
 			
-				offset += NUM_LEDS;
+				data_offset += NUM_LEDS;
 
 				for(uint8_t i = 0; i < NUM_KNOBS; i++)
 				{
 					// knob settings are formed using 5 bytes: 
-					ms.knob_settings[i].val1 = ptrBuffer[offset + (i * 5)];
-					ms.knob_settings[i].val2 = ptrBuffer[offset + (i * 5) + 1];
-					ms.knob_settings[i].val3 = ptrBuffer[offset + (i * 5) + 2];
-					ms.knob_settings[i].val4 = ptrBuffer[offset + (i * 5) + 3];
+					ms.knob_settings[i].val1 = ptrBuffer[data_offset + (i * 5)];
+					ms.knob_settings[i].val2 = ptrBuffer[data_offset + (i * 5) + 1];
+					ms.knob_settings[i].val3 = ptrBuffer[data_offset + (i * 5) + 2];
+					ms.knob_settings[i].val4 = ptrBuffer[data_offset + (i * 5) + 3];
 				
 					// Type is saved differently (to save EEPROM memory).
-					uint8_t message_type = ptrBuffer[offset + (i * 5) + 4];
+					uint8_t message_type = ptrBuffer[data_offset + (i * 5) + 4];
 					Settings_SetKnobType(&ms, i, message_type);
 				}
 
@@ -428,10 +427,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			//MIDI_SendSysex(0, (uint8_t*)Settings_Dump(SETTINGS_READ_MODE_LSB), sizeof(settings_t));
 			//MIDI_SendIdentityResponse();
 			
-			//settings_lsb = Settings_GetSettings(SETTINGS_READ_MODE_LSB);
-			
-			
-			
+			//settings_lsb = Settings_GetSettings(SETTINGS_READ_MODE_LSB);			
 			break;
 		default:
 			// Received an identity request from Ableton. This means we should send a response and start Ableton mode
@@ -460,7 +456,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 		case STATE_MANUAL_INIT:
 			mode_manual_init(ptrKntrl9);
 			
-			if(!introduction_played)
+			if(!introduction_played && false)
 			{
 				Leds_FadeToSettingColors(30, 1, &(kntrl9.mode_settings));
 				introduction_played = true;
@@ -474,7 +470,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			Knobs_Apply_Settings(ptrKntrl9);
 		
 			// Apply the settings for this mode to the buttons
-			Button_Apply_Settings(ptrKntrl9);
+			Button_Apply_Settings(ptrKntrl9->buttons, ptrKntrl9->mode_settings);
 			
 			timerHandler = NULL;
 			ccHandler = mode_manual_handle_cc;
@@ -495,6 +491,8 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			// TODO: In case something changed in Ableton, get the LED values from there as well?
 			
 			ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(ptrKntrl9->live_channel);
+			Button_Apply_Settings(ptrKntrl9->buttons, kntrl9.mode_settings);
+			
 			timerHandler = NULL;
 			ccHandler = mode_ableton_handle_cc;
 			sysexHandler = mode_ableton_handle_sysex;
@@ -514,7 +512,6 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			break;
 		case STATE_ABLETON_EXIT:
 			// Remove Ableton state
-			
 			ptrKntrl9->selected_template_index = Settings_GetLastKnownModeIndex();
 			ptrKntrl9->template_index = ptrKntrl9->selected_template_index;
 			ptrKntrl9->ableton_active = false;
@@ -581,7 +578,7 @@ void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_
 
 void StartDFUMode()
 {
-	LedManager_Blink(64, 64, 64, 2, 50);
+	LedManager_Blink(16, 16, 16, 2, 50);
 
 	shutdown = true;
 	
@@ -603,7 +600,7 @@ void StartDFUMode()
 	PORTB = 0; PORTC = 0; PORTD = 0; PORTE = 0; PORTF = 0;
 		
 	
-	LedManager_Blink(64, 64, 64, 2, 50);
+	LedManager_Blink(16, 16, 16, 2, 50);
 	
 	// Set 1st LED to red to indicate DFU mode
 	LedManager_Set_Color(0, 0, 0, 128, 0, true);
@@ -614,7 +611,7 @@ void StartDFUMode()
 	asm volatile("jmp 0x7000");
 }
 
-void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(knob_t*, uint16_t))
+void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t *, knob_t *, uint16_t))
 {
 	Knobs_ReadValues(ptrKntrl9, callback);
 }
