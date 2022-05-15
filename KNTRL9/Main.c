@@ -294,7 +294,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			LedManager_Set_Color(0, ptrBuffer[4] & 0x0F, ptrBuffer[5] * 2, ptrBuffer[6] * 2, ptrBuffer[7] * 2, false);
 			break;
 		case 0x21:
-			// Set all led colors by index based on Abletons color scheme
+			// Set all led colors by index based on Ableton's color scheme
 			for(uint8_t i = 0; i < NUM_LEDS; i++)
 			{
 				LedManager_Set_AbletonColorIndex(0, i, ptrBuffer[5 + i], false);
@@ -470,8 +470,6 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 				Leds_DisplaySettings(&(kntrl9.mode_settings));
 			}
 			
-			// TODO Move to mode_manual_init
-		
 			// Apply the settings for this mode to the knobs
 			Knobs_Apply_Settings(ptrKntrl9);
 		
@@ -501,6 +499,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			ccHandler = mode_ableton_handle_cc;
 			sysexHandler = mode_ableton_handle_sysex;
 			ptrKntrl9->ableton_active = true;
+			ptrKntrl9->selected_template_index = 5;
 			ptrKntrl9->machine_state = STATE_ABLETON;
 			break;
 		case STATE_ABLETON_INIT:
@@ -509,11 +508,15 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			timerHandler = NULL;
 			ccHandler = mode_ableton_handle_cc;
 			sysexHandler = mode_ableton_handle_sysex;
+			ptrKntrl9->selected_template_index = 5;
 			ptrKntrl9->ableton_active = true;
 			ptrKntrl9->machine_state = STATE_ABLETON;
 			break;
 		case STATE_ABLETON_EXIT:
 			// Remove Ableton state
+			
+			ptrKntrl9->selected_template_index = Settings_GetLastKnownModeIndex();
+			ptrKntrl9->template_index = ptrKntrl9->selected_template_index;
 			ptrKntrl9->ableton_active = false;
 			ptrKntrl9->machine_state = STATE_MANUAL_INIT;
 			break;

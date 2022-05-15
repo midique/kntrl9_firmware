@@ -49,7 +49,6 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 	// Received an Ableton goodbye message
 	if(memcmp(ptrBuffer, SYSEX_GOODBYE_MESSAGE, 10) == 0)
 	{
-		LedManager_Blink(20, 0, 20, 2, 200);
 		enabled_modes &= ~(1 << STATE_ABLETON_INIT);
 		
 		// Send goodbye back
@@ -60,7 +59,7 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 			LedManager_Set_Color(0, 0, 255, 0, 0, false);
 		}
 		
-		ptrKntrl9->machine_state = STATE_MANUAL_INIT;
+		ptrKntrl9->machine_state = STATE_ABLETON_EXIT;
 	}
 }
 
@@ -79,6 +78,5 @@ void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint
 
 void mode_ableton_init(kntrl9_t *ptrKntrl9)
 {
-	Leds_Blink_All_Start(0, 0, 128, 3, 50);
 	ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(ptrKntrl9->live_channel);
 }

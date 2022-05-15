@@ -110,6 +110,8 @@ void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 
 uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index);
 void Settings_SetKnobType(mode_settings_t *settings, uint32_t knob_index, uint32_t value);
+void Settings_SaveLastKnownModeIndex(uint8_t mode_index);
+uint8_t Settings_GetLastKnownModeIndex();
 
 bool Settings_EEPROM_is_programmed();
 

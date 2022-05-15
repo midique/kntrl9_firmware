@@ -24,39 +24,31 @@ void Mode_ModeSelection_DisplaySelection(kntrl9_t *ptrKntrl9)
 /** Moves the mode index but does not update the mode */
 void Mode_Modeselection_Move_Index(kntrl9_t *ptrKntrl9, int8_t direction)
 {
-	if (ptrKntrl9->selected_state == STATE_MANUAL_INIT)
+	uint8_t modes_total = NUM_TEMPLATES + ptrKntrl9->ableton_active;
+	
+	ptrKntrl9->selected_template_index += direction;
+	
+	// If we have reached the end, set back to position 0
+	if (ptrKntrl9->selected_template_index >= modes_total || ptrKntrl9->selected_template_index < 0)
 	{
-		ptrKntrl9->selected_template_index += direction;
-		
-		if (ptrKntrl9->selected_template_index >= NUM_TEMPLATES || ptrKntrl9->selected_template_index < 0)
-		{
-			ptrKntrl9->selected_template_index = 0;
-			
-			if (ptrKntrl9->ableton_active)
-			{
-				// Ableton was already active. Just move back to the Ableton state
-				ptrKntrl9->selected_state = STATE_ABLETON_RECONNECT;
-			}
-			else
-			{
-				ptrKntrl9->selected_state = STATE_ABLETON_INIT;
-			}
-		}
-	}
-	else
-	{
-		ptrKntrl9->selected_state = STATE_MANUAL_INIT;
-		
-		if (direction < 0)
-		{
-			ptrKntrl9->selected_template_index = NUM_TEMPLATES - 1;
-		}
-		else
-		{
-			ptrKntrl9->selected_template_index = 0;
-		}
+		ptrKntrl9->selected_template_index = 0;
 	}
 	
+	switch(ptrKntrl9->selected_template_index)
+	{
+		case 0:
+		case 1:
+		case 2:
+		case 3:
+		case 4:
+			ptrKntrl9->selected_state = STATE_MANUAL_INIT;
+			break;
+		case 5:
+			// It's safe to assume that Ableton was active before, just reconnect
+			ptrKntrl9->selected_state = STATE_ABLETON_RECONNECT;
+			break;
+	}
+
 	Mode_ModeSelection_DisplaySelection(ptrKntrl9);
 }
 
@@ -67,6 +59,7 @@ void Mode_Set_Template(kntrl9_t *ptrKntrl9, uint8_t template_index)
 	ptrKntrl9->selected_state = STATE_MANUAL_INIT;
 	ptrKntrl9->selected_template_index = template_index % NUM_TEMPLATES;
 	ptrKntrl9->machine_state = ptrKntrl9->selected_state;
+	Settings_SaveLastKnownModeIndex(ptrKntrl9->selected_template_index);
 }
 
 void mode_modeselection_button_press(kntrl9_t *ptrKntrl9, button_t *button)
@@ -81,6 +74,11 @@ void mode_modeselection_button_release(kntrl9_t *ptrKntrl9, button_t *button)
 		// Update the mode, using the new selected mode index.
 		ptrKntrl9->machine_state = ptrKntrl9->selected_state;
 		ptrKntrl9->template_index = ptrKntrl9->selected_template_index;
+		
+		if(ptrKntrl9->template_index < NUM_TEMPLATES)
+		{
+			Settings_SaveLastKnownModeIndex(ptrKntrl9->template_index);
+		}
 	}
 	else
 	{

@@ -81,6 +81,18 @@ void Settings_Init(bool reset_to_factory_defaults)
 	}
 }
 
+void Settings_SaveLastKnownModeIndex(uint8_t mode_index)
+{
+	eeprom_busy_wait();
+	
+	eeprom_update_byte((const uint8_t *)&(eevars.settings.global_settings.last_known_mode_index), mode_index);
+}
+
+uint8_t Settings_GetLastKnownModeIndex()
+{
+	return eeprom_read_byte((const uint8_t*)&(eevars.settings.global_settings.last_known_mode_index));
+}
+
 void Settings_Save_Mode_Settings(unsigned int mode_index, mode_settings_t mode_settings)
 {
 	eeprom_busy_wait();
