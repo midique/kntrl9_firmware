@@ -13,6 +13,7 @@
 #include "../Knobs.h"
 #include "../Button.h"
 
+void mode_modeselection_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val);
 void mode_modeselection_button_press(kntrl9_t *ptrKntrl9, button_t *ptrButton);
 void mode_modeselection_button_release(kntrl9_t *ptrKntrl9, button_t *ptrButton);
 void mode_modeselection_handle_sysex(kntrl9_t *, uint8_t*);

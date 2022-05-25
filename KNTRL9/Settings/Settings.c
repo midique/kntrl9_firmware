@@ -12,7 +12,13 @@
 eevars_t EEMEM eevars;
 
 // TODO don't add the two bytes for SYSEX here
-uint8_t settings_array[SETTINGS_SYSEX_SIZE];
+//uint8_t settings_array[SETTINGS_SYSEX_SIZE];
+
+uint8_t Settings_GetDefaultTemplateColor(uint8_t template_index)
+{
+	return template_index * 114 / NUM_TEMPLATES;
+}
+
 
 void Settings_Init(bool reset_to_factory_defaults)
 {
@@ -21,13 +27,14 @@ void Settings_Init(bool reset_to_factory_defaults)
 		// There are no settings in EEPROM (Or we always want to update EEPROM for some reason). New settings will be created.
 		
 		// TODO Enable some synchronous blinking
-		LedManager_Blink(64, 0, 64, 1, 50);
+		LedManager_Blink(64, 0, 64, 1, 500);
 		
 		settings_t _settings = {
 			.global_settings = {
 				.progd_flag = PROGD_FLAG,
 				.firmware_version = FIRMWARE_VERSION,
-				.last_known_mode_index = 0
+				.last_known_mode_index = 0,
+				.brightness = 127
 			}
 		};
 		
@@ -39,37 +46,39 @@ void Settings_Init(bool reset_to_factory_defaults)
 			for(uint8_t t = 0; t < NUM_LEDS; t++)
 			{
 				// Pick a default color using the template index
-				mode_settings.led_color_index[t] = template_index;
-				
-				for(uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
-				{
-					// Set the knob message type bit to CC
-					Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
-					
-					mode_settings.knob_settings[knob_index].val4 = template_index;
-					mode_settings.knob_settings[knob_index].val1 = knob_index;
-				}
-				
-				for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
-				{
-					if(button_index == SHIFT_BUTTON_INDEX)
-					{
-						mode_settings.button_settings[button_index].val4 = -1;
-						mode_settings.button_settings[button_index].val1 = -1;
-						mode_settings.button_settings[button_index].val2 = 0;
-						mode_settings.button_settings[button_index].val3 = 0;
-					}
-					else
-					{
-						mode_settings.button_settings[button_index].val4 = template_index;
-						mode_settings.button_settings[button_index].val1 = 80 + button_index;
-						mode_settings.button_settings[button_index].val2 = 0;
-						mode_settings.button_settings[button_index].val3 = 127;
-					}
-				}
-				
-				_settings.mode_settings[template_index] = mode_settings;
+				mode_settings.led_color_index[t] = Settings_GetDefaultTemplateColor(template_index);
 			}
+			
+			for(uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
+			{
+				// Set the knob message type bit to CC
+				Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
+					
+				mode_settings.knob_settings[knob_index].val1 = (knob_index % 9) * 4 + (knob_index / 9);;
+				mode_settings.knob_settings[knob_index].val2 = 0;
+				mode_settings.knob_settings[knob_index].val3 = 0;
+				mode_settings.knob_settings[knob_index].val4 = template_index;
+			}
+				
+			for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
+			{
+				if(button_index == SHIFT_BUTTON_INDEX)
+				{
+					mode_settings.button_settings[button_index].val4 = -1;
+					mode_settings.button_settings[button_index].val1 = -1;
+					mode_settings.button_settings[button_index].val2 = 0;
+					mode_settings.button_settings[button_index].val3 = 0;
+				}
+				else
+				{
+					mode_settings.button_settings[button_index].val4 = template_index;
+					mode_settings.button_settings[button_index].val1 = 80 + button_index;
+					mode_settings.button_settings[button_index].val2 = 0;
+					mode_settings.button_settings[button_index].val3 = 127;
+				}
+			}
+				
+			_settings.mode_settings[template_index] = mode_settings;
 		}
 		
 		eeprom_busy_wait();
@@ -77,7 +86,7 @@ void Settings_Init(bool reset_to_factory_defaults)
 		// BAM!! Save the whole shebang into the EEPROM
 		eeprom_update_block((const void *)&_settings, (void *)&eevars.settings, sizeof(eevars.settings));
 
-		LedManager_Blink(0, 32, 0, 2, 100);
+		LedManager_Blink(0, 32, 0, 1, 1000);
 	}
 }
 
@@ -112,54 +121,6 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 	return _mode_settings;
 }
 
-/*
-Dumps all settings into a SYSEX message, including 
-
-read_mode 
-One of the available read modes:
-SETTINGS_READ_MODE_MSB = Read only the most significant bits
-SETTINGS_READ_MODE_LSB = Read only the least significant bits
-SETTINGS_READ_MODE_NORMAL = Read all data
-
-start
-The start byte
-
-length
-The length to read (note that this should be 6 bytes less than the desired result. 
-*/
-uint8_t* Settings_Dump(uint8_t read_mode)
-{
-	//eeprom_busy_wait();
-	//eeprom_read_block((void *)&_settings, (const void *)&eevars.settings, sizeof(eevars.settings));
-
-	////eeprom_busy_wait();
-	//
-	//settings_array[0] = 0xF0;
-	//memcpy(&settings_array[1], (const void *)(&_settings), sizeof(_settings));
-	//settings_array[SETTINGS_SYSEX_SIZE - 1] = 0xF7;
-	uint16_t address = ((uint16_t)&eevars.settings);
-	uint16_t size = sizeof(eevars.settings);
-
-	for (uint16_t i = 0; i < size; i++)
-	{
-		uint8_t b = eeprom_read_byte((const uint8_t*)(address + i));
-		
-		switch(read_mode)
-		{
-			case SETTINGS_READ_MODE_MSB:
-				settings_array[i] = (0b11111110 & b) >> 1;
-			break;
-			case SETTINGS_READ_MODE_LSB:
-				settings_array[i] = (0b00000001 & b);
-			break;
-			default:
-				settings_array[i] = b;
-			break;
-		}
-	}
-	
-	return settings_array;
-}
 
 mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 {

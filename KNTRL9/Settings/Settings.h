@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version (resetting all data!) */
-#define PROGD_FLAG 32
+#define PROGD_FLAG 40
 /* The firmware version (update on every release!) */
 #define FIRMWARE_VERSION 1
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
@@ -30,7 +30,6 @@
 #define LED_START_CC_IDENTIFIER 41
 /* The number of push buttons */
 #define NUM_BUTTONS 3
-
 
 /* MIDI SETTINGS */
 /* The MIDI CC channel that is reserved for Ableton use only (0-based) */
@@ -82,6 +81,7 @@ typedef struct {
 	uint16_t progd_flag;
 	uint16_t firmware_version;
 	int8_t last_known_mode_index; //< The saved mode index
+	uint8_t brightness; //< Brightness of the LEDs
 } global_settings_t;
 
 typedef struct {

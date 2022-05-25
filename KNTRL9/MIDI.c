@@ -291,9 +291,18 @@ uint8_t GetByte(uint8_t *b, uint8_t read_mode)
 	}
 }
 
+/*
+Dumps all settings into a SYSEX message
+
+read_mode
+	One of the available read modes:
+	SETTINGS_READ_MODE_MSB = Read only the most significant bits
+	SETTINGS_READ_MODE_LSB = Read only the least significant bits
+	SETTINGS_READ_MODE_NORMAL = Read all data
+*/
 bool MIDI_DumpSettings(uint8_t read_mode)
 {
-	// Dump settings over MIDI DIN is not supported
+	// Dump settings over MIDI DIN is not supported yet
 	if(!HAL_USBIsConnected()) return false;
 	
 	uint8_t error;
@@ -346,7 +355,6 @@ bool MIDI_DumpSettings(uint8_t read_mode)
 			midiPacket.Data3 = 0;
 		}
 		
-		//error = MIDI_Device_SendSysexPackages(&KNTRL9_MIDI_Interface, (const MIDI_EventPacket_t *)&packets, sizeof(packets));
 		error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
 	}
 

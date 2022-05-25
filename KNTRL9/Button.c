@@ -49,6 +49,8 @@ void Button_Apply_Settings(button_t *ptrButtons, mode_settings_t mode_settings)
 
 bool Button_All_Buttons_Down(button_t* ptrButtons)
 {
+	Button_Update_States(ptrButtons);
+	
 	return ptrButtons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED 
 		&& ptrButtons[SHIFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED
 		&& ptrButtons[LEFT_BUTTON_INDEX].current_state == BUTTON_STATE_PRESSED;

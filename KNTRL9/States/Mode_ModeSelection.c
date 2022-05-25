@@ -7,6 +7,15 @@
 
 #include "Mode_ModeSelection.h"
 
+void mode_modeselection_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
+{
+	if (ptrKnob == &(ptrKntrl9->knobs[0]))
+	{
+		LedManager_SetBrightness(val);
+		// Todo save brightness
+	}
+}
+
 void Mode_ModeSelection_DisplaySelection(kntrl9_t *ptrKntrl9)
 {
 	if (ptrKntrl9->selected_state == STATE_ABLETON_INIT || ptrKntrl9->selected_state == STATE_ABLETON_RECONNECT)

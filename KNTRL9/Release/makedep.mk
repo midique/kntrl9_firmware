@@ -8,11 +8,9 @@ HAL\KNTRL9MK2.c
 
 Main.c
 
-Modes\Mode_Ableton_Identifying.c
+States\Mode_Ableton_Init.c
 
-Modes\Mode_ModeSelection.c
-
-Settings\Flash.c
+States\Mode_ModeSelection.c
 
 Settings\Settings.c
 
@@ -28,9 +26,9 @@ LedManager.c
 
 MIDI.c
 
-Modes\Mode_Ableton.c
+States\Mode_Ableton.c
 
-Modes\Mode_Manual.c
+States\Mode_Manual.c
 
 src\Light_WS2812\light_ws2812.c
 

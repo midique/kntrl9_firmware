@@ -9,11 +9,13 @@
 
 bool blink_enabled = false;
 bool progress_enabled = false;
+uint8_t led_brightness = 127;
 
 //led_task_t *main_led_task = NULL;
 
-void Leds_Init(void)
+void Leds_Init(uint8_t brightness)
 {
+	LedManager_SetBrightness(brightness);
 	ws2812_setleds(led, NUM_LEDS);
 }
 
@@ -25,78 +27,78 @@ uint32_t LedManager_GetAbletonColor(uint8_t index)
 {
 	switch (index)
 	{
-		case 0: return 0;
-		case 1: return 13013643;
-		case 2: return 16725558;
-		case 3: return 15597486;
-		case 4: return 14837594;
-		case 5: return 12026454;
-		case 6: return 16249980;
-		case 7: return 13872497;
-		case 8: return 10056267;
-		case 9: return 8912743;
-		case 10: return 8237133;
-		case 11: return 8754719;
-		case 12: return 2490280;
-		case 13: return 13958625;
-		case 14: return 6094824;
-		case 15: return 2319236;
-		case 16: return 32192;
-		case 17: return 11442405;
-		case 18: return 3101346;
-		case 19: return 1716118;
-		case 20: return 12558270;
-		case 21: return 11958214;
-		case 22: return 15029152;
-		case 23: return 13381230;
-		case 24: return 12349846;
-		case 25: return 5480241;
-		case 26: return 695438;
-		case 27: return 8623052;
-		case 28: return 6441901;
-		case 29: return 8092539;
+		case 0: return 0x000000;
+		case 1: return 0xC6928B;
+		case 2: return 0xFF3636;
+		case 3: return 0xEDFFAE;
+		case 4: return 0xE2675A;
+		case 5: return 0xB78256;
+		case 6: return 0xF7F47C;
+		case 7: return 0xD3AD71;
+		case 8: return 0x99724B;
+		case 9: return 0x87FF67;
+		case 10: return 0x7DB04D;
+		case 11: return 0x85961F;
+		case 12: return 0x25FFA8;
+		case 13: return 0xD4FDE1;
+		case 14: return 0x5CFFE8;
+		case 15: return 0x236384;
+		case 16: return 0x007DC0;
+		case 17: return 0xAE98E5;
+		case 18: return 0x2F52A2;
+		case 19: return 0x1A2F96;
+		case 20: return 0xBF9FBE;
+		case 21: return 0xB677C6;
+		case 22: return 0xE553A0;
+		case 23: return 0xCC2E6E;
+		case 24: return 0xBC7196;
+		case 25: return 0x539F31;
+		case 26: return 0x0A9C8E;
+		case 27: return 0x8393CC;
+		case 28: return 0x624BAD;
+		case 29: return 0x7B7B7B;
 		case 30: return 0x111111;
-		case 31: return 12565097;
-		case 32: return 10927616;
-		case 33: return 4047616;
-		case 34: return 49071;
-		case 35: return 1090798;
-		case 36: return 5538020;
-		case 37: return 8940772;
-		case 38: return 10701741;
-		case 39: return 16149507;
-		case 40: return 12581632;
-		case 41: return 1769263;
-		case 42: return 10208397;
-		case 43: return 1698303;
-		case 44: return 9611263;
-		case 45: return 10851765;
-		case 46: return 14183652;
-		case 47: return 16726484;
-		case 48: return 16753961;
-		case 49: return 16773172;
-		case 50: return 14402304;
-		case 51: return 13408551;
-		case 52: return 8962746;
-		case 53: return 8758722;
-		case 54: return 10204100;
-		case 55: return 10060650;
-		case 56: return 16749734;
-		case 57: return 16753524;
-		case 58: return 13821080;
-		case 59: return 12243060;
-		case 60: return 11119017;
-		case 61: return 13496824;
-		case 62: return 12173795;
-		case 63: return 13482980;
-		case 64: return 13684944;
-		case 65: return 15064289;
-		case 66: return 11481907;
-		case 67: return 7491393;
-		case 68: return 11096369;
-		case 69: return 16777215;
-		case 70: return 9160191;
-		default: return 0;
+		case 31: return 0xBFBA69;
+		case 32: return 0xA6BE00;
+		case 33: return 0x3DC300;
+		case 34: return 0x00BFAF;
+		case 35: return 0x10A4EE;
+		case 36: return 0x5480E4;
+		case 37: return 0x886CE4;
+		case 38: return 0xA34BAD;
+		case 39: return 0xF66C03;
+		case 40: return 0xBFFB00;
+		case 41: return 0x1AFF2F;
+		case 42: return 0x9BC48D;
+		case 43: return 0x19E9FF;
+		case 44: return 0x92A7FF;
+		case 45: return 0xA595B5;
+		case 46: return 0xD86CE4;
+		case 47: return 0xFF39D4;
+		case 48: return 0xFFA529;
+		case 49: return 0xFFF034;
+		case 50: return 0xDBC300;
+		case 51: return 0xCC9927;
+		case 52: return 0x88C2BA;
+		case 53: return 0x85A5C2;
+		case 54: return 0x9BB3C4;
+		case 55: return 0x99836A;
+		case 56: return 0xFF94A6;
+		case 57: return 0xFFA374;
+		case 58: return 0xD2E498;
+		case 59: return 0xBAD074;
+		case 60: return 0xA9A9A9;
+		case 61: return 0xCDF1F8;
+		case 62: return 0xB9C1E3;
+		case 63: return 0xCDBBE4;
+		case 64: return 0xD0D0D0;
+		case 65: return 0xE5DCE1;
+		case 66: return 0xAF3333;
+		case 67: return 0x724F41;
+		case 68: return 0xA95131;
+		case 69: return 0xFFFFFF;
+		case 70: return 0x8BC5FF;
+		default: return 0x000000;
 	}
 }
 
@@ -107,131 +109,147 @@ uint32_t LedManager_GetColor(uint8_t index)
 {
 	switch (index)
 	{
-		case 0: return 8388608;
-		case 1: return 9109504;
-		case 2: return 10824234;
-		case 3: return 11674146;
-		case 4: return 14423100;
-		case 5: return 16711680;
-		case 6: return 16737095;
-		case 7: return 16744272;
-		case 8: return 13458524;
-		case 9: return 15761536;
-		case 10: return 15308410;
-		case 11: return 16416882;
-		case 12: return 16752762;
-		case 13: return 16729344;
-		case 14: return 16747520;
-		case 15: return 16753920;
-		case 16: return 16766720;
-		case 17: return 12092939;
-		case 18: return 14329120;
-		case 19: return 15657130;
-		case 20: return 12433259;
-		case 21: return 15787660;
-		case 22: return 8421376;
-		case 23: return 16776960;
-		case 24: return 10145074;
-		case 25: return 5597999;
-		case 26: return 7048739;
-		case 27: return 8190976;
-		case 28: return 8388352;
-		case 29: return 11403055;
-		case 30: return 25600;
-		case 31: return 32768;
-		case 32: return 2263842;
-		case 33: return 65280;
-		case 34: return 3329330;
-		case 35: return 9498256;
-		case 36: return 10025880;
-		case 37: return 9419919;
-		case 38: return 64154;
-		case 39: return 65407;
-		case 40: return 3050327;
-		case 41: return 6737322;
-		case 42: return 3978097;
-		case 43: return 2142890;
-		case 44: return 3100495;
-		case 45: return 32896;
-		case 46: return 35723;
-		case 47: return 65535;
-		case 48: return 65535;
-		case 49: return 14745599;
-		case 50: return 52945;
-		case 51: return 4251856;
-		case 52: return 4772300;
-		case 53: return 11529966;
-		case 54: return 8388564;
-		case 55: return 11591910;
-		case 56: return 6266528;
-		case 57: return 4620980;
-		case 58: return 6591981;
-		case 59: return 49151;
-		case 60: return 2003199;
-		case 61: return 11393254;
-		case 62: return 8900331;
-		case 63: return 8900346;
-		case 64: return 1644912;
-		case 65: return 128;
-		case 66: return 139;
-		case 67: return 205;
-		case 68: return 255;
-		case 69: return 267920;
-		case 70: return 9055202;
-		case 71: return 4915330;
-		case 72: return 4734347;
-		case 73: return 6970061;
-		case 74: return 8087790;
-		case 75: return 9662683;
-		case 76: return 9109643;
-		case 77: return 9699539;
-		case 78: return 10040012;
-		case 79: return 12211667;
-		case 80: return 8388736;
-		case 81: return 14204888;
-		case 82: return 14524637;
-		case 83: return 15631086;
-		case 84: return 16711935;
-		case 85: return 14315734;
-		case 86: return 13047173;
-		case 87: return 14381203;
-		case 88: return 16716947;
-		case 89: return 16738740;
-		case 90: return 16758465;
-		case 91: return 16761035;
-		case 92: return 16444375;
-		case 93: return 16119260;
-		case 94: return 16770244;
-		case 95: return 16772045;
-		case 96: return 16113331;
-		case 97: return 16775388;
-		case 98: return 16775885;
-		case 99: return 16448210;
-		case 100: return 16777184;
-		case 101: return 9127187;
-		case 102: return 10506797;
-		case 103: return 13789470;
-		case 104: return 13468991;
-		case 105: return 16032864;
-		case 106: return 14596231;
-		case 107: return 13808780;
-		case 108: return 12357519;
-		case 109: return 16770229;
-		case 110: return 16768685;
-		case 111: return 16767673;
-		case 112: return 16770273;
-		case 113: return 16773365;
-		case 114: return 16445670;
-		case 115: return 0;
-		case 116: return 6908265;
-		case 117: return 8421504;
-		case 118: return 11119017;
-		case 119: return 12632256;
-		case 120: return 13882323;
-		case 121: return 14474460;
-		case 122: return 16119285;
-		case 123: return 16777215;
-		default: return 16777215;
+		case 0: return 0x800000;
+		case 1: return 0x8B0000;
+		case 2: return 0xA52A2A;
+		case 3: return 0xB22222;
+		case 4: return 0xDC143C;
+		case 5: return 0xFF0000;
+		case 6: return 0xFF6347;
+		case 7: return 0xFF7F50;
+		case 8: return 0xCD5C5C;
+		case 9: return 0xF08080;
+		case 10: return 0xE9967A;
+		case 11: return 0xFA8072;
+		case 12: return 0xFFA07A;
+		case 13: return 0xFF4500;
+		case 14: return 0xFF8C00;
+		case 15: return 0xFFA500;
+		case 16: return 0xFFD700;
+		case 17: return 0xB8860B;
+		case 18: return 0xDAA520;
+		case 19: return 0xEEE8AA;
+		case 20: return 0xBDB76B;
+		case 21: return 0xF0E68C;
+		case 22: return 0x808000;
+		case 23: return 0xFFFF00;
+		case 24: return 0x9ACD32;
+		case 25: return 0x556B2F;
+		case 26: return 0x6B8E23;
+		case 27: return 0x7CFC00;
+		case 28: return 0x7FFF00;
+		case 29: return 0xADFF2F;
+		case 30: return 0x006400;
+		case 31: return 0x008000;
+		case 32: return 0x228B22;
+		case 33: return 0x00FF00;
+		case 34: return 0x32CD32;
+		case 35: return 0x90EE90;
+		case 36: return 0x98FB98;
+		case 37: return 0x8FBC8F;
+		case 38: return 0x00FA9A;
+		case 39: return 0x00FF7F;
+		case 40: return 0x2E8B57;
+		case 41: return 0x66CDAA;
+		case 42: return 0x3CB371;
+		case 43: return 0x20B2AA;
+		case 44: return 0x2F4F4F;
+		case 45: return 0x008080;
+		case 46: return 0x008B8B;
+		case 47: return 0x00FFFF;
+		case 48: return 0x00FFFF;
+		case 49: return 0xE0FFFF;
+		case 50: return 0x00CED1;
+		case 51: return 0x40E0D0;
+		case 52: return 0x48D1CC;
+		case 53: return 0xAFEEEE;
+		case 54: return 0x7FFFD4;
+		case 55: return 0xB0E0E6;
+		case 56: return 0x5F9EA0;
+		case 57: return 0x4682B4;
+		case 58: return 0x6495ED;
+		case 59: return 0x00BFFF;
+		case 60: return 0x1E90FF;
+		case 61: return 0xADD8E6;
+		case 62: return 0x87CEEB;
+		case 63: return 0x87CEFA;
+		case 64: return 0x191970;
+		case 65: return 0x000080;
+		case 66: return 0x00008B;
+		case 67: return 0x0000CD;
+		case 68: return 0x0000FF;
+		case 69: return 0x041690;
+		case 70: return 0x8A2BE2;
+		case 71: return 0x4B0082;
+		case 72: return 0x483D8B;
+		case 73: return 0x6A5ACD;
+		case 74: return 0x7B68EE;
+		case 75: return 0x9370DB;
+		case 76: return 0x8B008B;
+		case 77: return 0x9400D3;
+		case 78: return 0x9932CC;
+		case 79: return 0xBA55D3;
+		case 80: return 0x800080;
+		case 81: return 0xD8BFD8;
+		case 82: return 0xDDA0DD;
+		case 83: return 0xEE82EE;
+		case 84: return 0xFF00FF;
+		case 85: return 0xDA70D6;
+		case 86: return 0xC71585;
+		case 87: return 0xDB7093;
+		case 88: return 0xFF1493;
+		case 89: return 0xFF69B4;
+		case 90: return 0xFFB6C1;
+		case 91: return 0xFFC0CB;
+		case 92: return 0xFAEBD7;
+		case 93: return 0xF5F5DC;
+		case 94: return 0xFFE4C4;
+		case 95: return 0xFFEBCD;
+		case 96: return 0xF5DEB3;
+		case 97: return 0xFFF8DC;
+		case 98: return 0xFFFACD;
+		case 99: return 0xFAFAD2;
+		case 100: return 0xFFFFE0;
+		case 101: return 0x8B4513;
+		case 102: return 0xA0522D;
+		case 103: return 0xD2691E;
+		case 104: return 0xCD853F;
+		case 105: return 0xF4A460;
+		case 106: return 0xDEB887;
+		case 107: return 0xD2B48C;
+		case 108: return 0xBC8F8F;
+		case 109: return 0xFFE4B5;
+		case 110: return 0xFFDEAD;
+		case 111: return 0xFFDAB9;
+		case 112: return 0xFFE4E1;
+		case 113: return 0xFFF0F5;
+		case 114: return 0xFAF0E6;
+		case 115: return 0x000000;
+		case 116: return 0x696969;
+		case 117: return 0x808080;
+		case 118: return 0xA9A9A9;
+		case 119: return 0xC0C0C0;
+		case 120: return 0xD3D3D3;
+		case 121: return 0xDCDCDC;
+		case 122: return 0xF5F5F5;
+		case 123: return 0xFFFFFF;
+		default: return 0xFFFFFF;
+	}
+}
+
+
+void LedManager_SetBrightness(uint8_t brightness)
+{
+	led_brightness = brightness;
+	LedManager_Update();
+}
+
+void LedManager_Update()
+{
+	for (uint8_t i = 0; i < NUM_LEDS; i++)
+	{
+		uint8_t ch = NUM_LEDS - 1 - i;
+		LedManager_Set_Color(0, i, led[ch].r, led[ch].g, led[ch].b, false);
 	}
 }
 
@@ -259,17 +277,16 @@ void LedManager_Set_AbletonColorIndex(uint8_t bank, uint8_t ch, uint8_t color_in
 	LedManager_Set_Color(bank, ch, r / 2, g / 2, b / 2, disable_rest);
 }
 
+
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
 {
 	ch = NUM_LEDS - 1 - ch;
+	//led[ch].r = (uint8_t)r / LED_FRACTION * ((float)led_brightness / 127.0);
+	//led[ch].g = (uint8_t)g / LED_FRACTION * ((float)led_brightness / 127.0);
+	//led[ch].b = (uint8_t)b / LED_FRACTION * ((float)led_brightness / 127.0);
 	led[ch].r = (uint8_t)r / LED_FRACTION;
 	led[ch].g = (uint8_t)g / LED_FRACTION;
 	led[ch].b = (uint8_t)b / LED_FRACTION;
-	
-	// Keep a copy of the raw values as well
-	led_raw[ch].r = r / LED_FRACTION;
-	led_raw[ch].g = g / LED_FRACTION;
-	led_raw[ch].b = b / LED_FRACTION;
 	
 	if(exclusive)
 	{
@@ -280,11 +297,6 @@ void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_
 				led[i].r = 0;
 				led[i].g = 0;
 				led[i].b = 0;
-				
-				// Keep a copy of the raw values as well
-				led_raw[i].r = 0;
-				led_raw[i].g = 0;
-				led_raw[i].b = 0;
 			}
 		}
 	}
@@ -679,7 +691,6 @@ void Leds_Rise(uint16_t steps, uint16_t delay)
 		Delay_MS(delay);
 	}
 }
-
 
 void Leds_DisplaySettings(mode_settings_t *ptrModeSettings)
 {

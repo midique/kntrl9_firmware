@@ -53,12 +53,14 @@ const USB_Descriptor_Device_t PROGMEM DeviceDescriptor =
 
 	.Endpoint0Size          = FIXED_CONTROL_ENDPOINT_SIZE,
 
-#ifdef DEBUG
-	// Otherwise Microchip studio thinks this is a programmer and becomes unresponsive.
-	.VendorID               = 0x14D9,
-#else
+#ifdef NDEBUG
+	// In release mode, use the Atmel vendor ID: 0x04D8
 	.VendorID               = 0x04D8,
+#else
+	// In debug use a random ID. Otherwise Microchip Studio thinks this is a programmer and becomes unresponsive.
+	.VendorID               = 0x14D9,
 #endif
+
 	.ProductID              = 0xEBD4,
 	.ReleaseNumber          = VERSION_BCD(0,0,1),
 

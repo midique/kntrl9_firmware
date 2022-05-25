@@ -24,11 +24,10 @@
 
 // All LEDs on in full brightness is 9 x 52.5mA = 472,5?mA. We want to keep it under 300mA. So, for now, we'll just half it.
 // It's recommended to make this into something smarter but in this phase this will suffice.
-// EDIT: After testing, a value of 6 seems to create the most realistic colors that are still bright enough
+// EDIT: After testing, a value of 8 seems to create the most realistic colors that are still bright enough
 #define LED_FRACTION 8
 
 struct cRGB led[NUM_LEDS];
-struct cRGB led_raw[NUM_LEDS];
 
 extern bool blink_enabled;
 uint16_t blink_delay;
@@ -42,7 +41,7 @@ struct cRGB blink_led[NUM_LEDS];
 uint8_t progress;
 extern bool progress_enabled; 
 
-void Leds_Init(void);
+void Leds_Init(uint8_t brightness);
 
 void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool disable_rest);
 void LedManager_Set_ColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest);
@@ -59,10 +58,19 @@ void Leds_Blink_All_Start(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16
 void Leds_Blink_Stop();
 void Leds_Handle(uint8_t frequency);
 
+void LedManager_Update();
+
 void Leds_FadeToSettingColors(uint16_t steps, uint16_t delay, mode_settings_t *ptrModeSettings);
 void Leds_DisplaySettings(mode_settings_t *ptrModeSettings);
 
 uint16_t LedManager_Compress(uint8_t red, uint8_t green, uint8_t blue);
 void LedManager_Decompress(uint16_t color_value, uint8_t *red, uint8_t *green, uint8_t *blue);
+
+/*
+Sets the brightness of the LEDs. 
+brightness:
+	A value between 0-127
+*/
+void LedManager_SetBrightness(uint8_t brightness);
 
 #endif /* LEDS_KOEN_H_ */

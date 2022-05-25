@@ -169,7 +169,7 @@ ISR(TIMER0_OVF_vect)
 	
 		blink = !blink;
 	
-		Leds_Handle(16);
+		//// Leds_Handle(16);
 	
 		Button_Update_States(kntrl9.buttons);
 		
@@ -189,17 +189,20 @@ int main(void)
 	
 	USB_Init();
 	
+	// Initializes the push buttons
+	Button_Init(kntrl9.buttons);
+
+	// Loads the settings from the EEPROM. If the argument is true, will first overwrite the settings with the factory defaults.
+	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
+	
 	// Initializes the LED library
-	Leds_Init();
+	Leds_Init(kntrl9.global_settings.brightness);
 	
 	// Initializes the MIDI library
 	MIDI_Init();
 	
 	// For now, this actually just sets the current state to BOOTING.
 	State_Init();
-	
-	// Loads the settings from the EEPROM. If the argument is true, will first overwrite the settings with the factory defaults.
-	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
 	
 	timerHandler = NULL;
 	ccHandler = NULL;
@@ -208,9 +211,6 @@ int main(void)
 	kntrl9.machine_state = STATE_MANUAL_INIT;
 	kntrl9.selected_state = STATE_MANUAL_INIT;
 	kntrl9.live_channel = -1; /*< Live channel not known yet. */
-
-	// Initializes the push buttons
-	Button_Init(kntrl9.buttons);
 
 	GlobalInterruptEnable();
 	
@@ -394,40 +394,10 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			kntrl9.machine_state = STATE_ABLETON_EXIT;
 			break;
 		case 0x71:
-			// Dump info
-			//settings_bytes = Settings_Dump(SETTINGS_READ_MODE_MSB);
-			//settings_bytes = MIDI_CreateSysex()
-			
+			// Dump most significant bits first
 			MIDI_DumpSettings(SETTINGS_READ_MODE_MSB);
+			// Dump least significant bit
 			MIDI_DumpSettings(SETTINGS_READ_MODE_LSB);
-			
-			//settings_bytes = Settings_Dump(SETTINGS_READ_MODE_LSB, 0, sizeof(settings_t));
-			//MIDI_SendSysex(0, settings_bytes, sizeof(settings_t));
-			
-			//// Cut into chunks of SYSEX_OUT_BUFFER_SIZE bytes each
-			//for(uint32_t i = 0; i < sizeof(settings_t); i+=SYSEX_OUT_BUFFER_SIZE-6)
-			//{
-				//uint32_t bytesLeft = sizeof(settings_t) - i;
-				//
-				//if(bytesLeft > SYSEX_OUT_BUFFER_SIZE)
-				//{
-					//settings_bytes = Settings_Dump(SETTINGS_READ_MODE_MSB, i, SYSEX_OUT_BUFFER_SIZE);
-					//MIDI_SendSysex(0, settings_bytes, SYSEX_OUT_BUFFER_SIZE);
-					//settings_bytes = Settings_Dump(SETTINGS_READ_MODE_LSB, i, SYSEX_OUT_BUFFER_SIZE);
-					//MIDI_SendSysex(0, settings_bytes, SYSEX_OUT_BUFFER_SIZE);
-				//}
-				//else
-				//{
-					// settings_bytes = Settings_Dump(SETTINGS_READ_MODE_MSB, i, bytesLeft);
-					//settings_bytes = Settings_Dump(SETTINGS_READ_MODE_LSB, i, bytesLeft);
-					//MIDI_SendSysex(0, settings_bytes, bytesLeft);
-				//}
-			//}
-
-			//MIDI_SendSysex(0, (uint8_t*)Settings_Dump(SETTINGS_READ_MODE_LSB), sizeof(settings_t));
-			//MIDI_SendIdentityResponse();
-			
-			//settings_lsb = Settings_GetSettings(SETTINGS_READ_MODE_LSB);			
 			break;
 		default:
 			// Received an identity request from Ableton. This means we should send a response and start Ableton mode
@@ -456,7 +426,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 		case STATE_MANUAL_INIT:
 			mode_manual_init(ptrKntrl9);
 			
-			if(!introduction_played && false)
+			if(!introduction_played)
 			{
 				Leds_FadeToSettingColors(30, 1, &(kntrl9.mode_settings));
 				introduction_played = true;
@@ -535,6 +505,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			CheckButtons(ptrKntrl9, mode_ableton_handle_button_press, mode_ableton_handle_button_release);
 			break;
 		case STATE_SELECTION:
+			CheckFaderMovement(ptrKntrl9, mode_modeselection_handle_knob);
 			CheckButtons(ptrKntrl9, mode_modeselection_button_press, mode_modeselection_button_release);
 			break;
 	}
