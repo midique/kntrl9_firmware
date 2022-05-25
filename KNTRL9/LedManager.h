@@ -27,7 +27,11 @@
 // EDIT: After testing, a value of 8 seems to create the most realistic colors that are still bright enough
 #define LED_FRACTION 8
 
-struct cRGB led[NUM_LEDS];
+// The led values as set by the user/program. Before applying brightness. 
+struct cRGB leds[NUM_LEDS];
+
+// The actual leds that will be sent to the LEDs
+struct cRGB raw_leds[NUM_LEDS];
 
 extern bool blink_enabled;
 uint16_t blink_delay;

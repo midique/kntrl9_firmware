@@ -13,12 +13,11 @@ uint8_t led_brightness = 127;
 
 //led_task_t *main_led_task = NULL;
 
+// Accepts a value from 0-127
 void Leds_Init(uint8_t brightness)
 {
 	LedManager_SetBrightness(brightness);
-	ws2812_setleds(led, NUM_LEDS);
 }
-
 
 /*
 TODO This should be an array but for some reason the controller crashed. For now use this switch.
@@ -241,7 +240,16 @@ uint32_t LedManager_GetColor(uint8_t index)
 void LedManager_SetBrightness(uint8_t brightness)
 {
 	led_brightness = brightness;
-	LedManager_Update();
+	
+	for (uint8_t i = 0; i < NUM_LEDS; i++)
+	{
+		uint8_t ch = NUM_LEDS - 1 - i;
+		raw_leds[ch].r = 255 / LED_FRACTION * ((float)led_brightness / 127.0);
+		raw_leds[ch].g = 255 / LED_FRACTION * ((float)led_brightness / 127.0);
+		raw_leds[ch].b = 255 / LED_FRACTION * ((float)led_brightness / 127.0);
+	}
+
+	ws2812_setleds(raw_leds, NUM_LEDS);
 }
 
 void LedManager_Update()
@@ -249,8 +257,15 @@ void LedManager_Update()
 	for (uint8_t i = 0; i < NUM_LEDS; i++)
 	{
 		uint8_t ch = NUM_LEDS - 1 - i;
-		LedManager_Set_Color(0, i, led[ch].r, led[ch].g, led[ch].b, false);
+		////raw_leds[ch].r = leds[ch].r / LED_FRACTION * ((float)led_brightness / 127.0);
+		////raw_leds[ch].g = leds[ch].g / LED_FRACTION * ((float)led_brightness / 127.0);
+		////raw_leds[ch].b = leds[ch].b / LED_FRACTION * ((float)led_brightness / 127.0);
+		raw_leds[ch].r = leds[ch].r / LED_FRACTION;
+		raw_leds[ch].g = leds[ch].g / LED_FRACTION;
+		raw_leds[ch].b = leds[ch].b / LED_FRACTION;
 	}
+	
+	ws2812_setleds(raw_leds, NUM_LEDS);
 }
 
 void LedManager_Set_ColorIndex(uint8_t bank, uint8_t ch, uint8_t color_index, bool disable_rest)
@@ -277,33 +292,34 @@ void LedManager_Set_AbletonColorIndex(uint8_t bank, uint8_t ch, uint8_t color_in
 	LedManager_Set_Color(bank, ch, r / 2, g / 2, b / 2, disable_rest);
 }
 
-
-void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
+void LedManager_WriteColor(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
 {
 	ch = NUM_LEDS - 1 - ch;
-	//led[ch].r = (uint8_t)r / LED_FRACTION * ((float)led_brightness / 127.0);
-	//led[ch].g = (uint8_t)g / LED_FRACTION * ((float)led_brightness / 127.0);
-	//led[ch].b = (uint8_t)b / LED_FRACTION * ((float)led_brightness / 127.0);
-	led[ch].r = (uint8_t)r / LED_FRACTION;
-	led[ch].g = (uint8_t)g / LED_FRACTION;
-	led[ch].b = (uint8_t)b / LED_FRACTION;
-	
+
+	// first set desired values
+	leds[ch].r = (uint8_t)r;
+	leds[ch].g = (uint8_t)g;
+	leds[ch].b = (uint8_t)b;
+
 	if(exclusive)
 	{
 		for(uint8_t i = 0; i < NUM_LEDS; i++)
 		{
 			if(i != ch)
 			{
-				led[i].r = 0;
-				led[i].g = 0;
-				led[i].b = 0;
+				leds[i].r = 0;
+				leds[i].g = 0;
+				leds[i].b = 0;
 			}
 		}
 	}
+}
+
+void LedManager_Set_Color(uint8_t bank, uint8_t ch, uint8_t r, uint8_t g, uint8_t b, bool exclusive)
+{
+	LedManager_WriteColor(bank, ch, r, g, b, exclusive);
 	
-	ws2812_setleds(led, NUM_LEDS);
-	
-	//Delay_MS(250);
+	LedManager_Update();
 }
 
 void LedManager_ResetAll(uint8_t channel)
@@ -363,35 +379,6 @@ void LedManager_Decompress(uint16_t color_value, uint8_t *red, uint8_t *green, u
 	*blue = (color_value & 0b0000000000011111) * 8;
 }
 
-//void _Leds_Add_Task(led_task_t *task, led_task_t *to)
-//{
-//if(!to)
-//{
-//// No tasks. Assign this one to the main led task
-//to = task;
-//return;
-//}
-//
-//if(to->priority < task->priority)
-//{
-//// This one has higher priority, replace main task with this one
-//led_task_t* temp = to;
-//
-//main_led_task = task;
-//
-//task.next_task = temp;
-//}
-//else
-//{
-//_Leds_Add_Task(&task, &to->next_task)
-//}
-//}
-//
-//led_task_t _Leds_Get_Task(led_task_t *task)
-//{
-//
-//}
-
 void Leds_Handle(uint8_t frequency)
 {
 	//if(main_led_task == NULL)
@@ -430,9 +417,9 @@ void Leds_Handle(uint8_t frequency)
 				// Was on, now off
 				for(uint8_t i = 0; i < NUM_LEDS; i++)
 				{
-					blink_led[i].r = led[i].r;
-					blink_led[i].g = led[i].g;
-					blink_led[i].b = led[i].b;
+					blink_led[i].r = leds[i].r;
+					blink_led[i].g = leds[i].g;
+					blink_led[i].b = leds[i].b;
 				}
 				
 				ws2812_setleds(blink_led, NUM_LEDS);
@@ -467,13 +454,13 @@ void LedManager_Display_Error(uint8_t number, uint16_t min_display_time)
 {
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		led[i].r = 255 * (number & 1);
-		led[i].g = 0;
-		led[i].b = 0;
+		leds[i].r = 255 * (number & 1);
+		leds[i].g = 0;
+		leds[i].b = 0;
 		
 		number = number >> 1;
 		
-		ws2812_setleds(led, NUM_LEDS);
+		ws2812_setleds(leds, NUM_LEDS);
 	}
 
 	Delay_MS(min_display_time);
@@ -484,23 +471,23 @@ void LedManager_Display_Number(uint8_t r, uint8_t g, uint8_t b, uint8_t number, 
 {
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		led[i].r = r * (number & 1);
-		led[i].g = g * (number & 1);
-		led[i].b = b * (number & 1);
+		leds[i].r = r * (number & 1);
+		leds[i].g = g * (number & 1);
+		leds[i].b = b * (number & 1);
 		
 		number = number >> 1;
 		
-		ws2812_setleds(led, NUM_LEDS);
+		ws2812_setleds(leds, NUM_LEDS);
 	}
 	
 	Delay_MS(delay);
 	
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		led[i].r = 0;
-		led[i].g = 0;
-		led[i].b = 0;
-		ws2812_setleds(led, NUM_LEDS);
+		leds[i].r = 0;
+		leds[i].g = 0;
+		leds[i].b = 0;
+		ws2812_setleds(leds, NUM_LEDS);
 	}
 }
 
@@ -510,20 +497,20 @@ void LedManager_Blink(uint8_t r, uint8_t g, uint8_t b, uint8_t times, uint16_t d
 	{
 		for(uint8_t i = 0; i < NUM_LEDS; i++)
 		{
-			led[i].r = r;
-			led[i].g = g;
-			led[i].b = b;
-			ws2812_setleds(led, NUM_LEDS);
+			leds[i].r = r;
+			leds[i].g = g;
+			leds[i].b = b;
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		
 		Delay_MS(delay);
 		
 		for(uint8_t i = 0; i < NUM_LEDS; i++)
 		{
-			led[i].r = 0;
-			led[i].g = 0;
-			led[i].b = 0;
-			ws2812_setleds(led, NUM_LEDS);
+			leds[i].r = 0;
+			leds[i].g = 0;
+			leds[i].b = 0;
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		
 		Delay_MS(delay);
@@ -549,7 +536,7 @@ void Leds_Blink_Stop()
 {
 	blink_enabled = false;
 	
-	ws2812_setleds(led, NUM_LEDS);
+	ws2812_setleds(leds, NUM_LEDS);
 }
 
 void Leds_Play_Christmas()
@@ -557,9 +544,9 @@ void Leds_Play_Christmas()
 	// all off
 	for(uint8_t i = 0; i < 9; i++)
 	{
-		led[i].r = 0;
-		led[i].g = 0;
-		led[i].b = 0;
+		leds[i].r = 0;
+		leds[i].g = 0;
+		leds[i].b = 0;
 	}
 	
 	for(uint8_t i = 0; i < 9; i++)
@@ -567,21 +554,21 @@ void Leds_Play_Christmas()
 		// all off except i
 		for(uint8_t l = 0; l < 9; l++)
 		{
-			led[8-l].r = rand() % 128;
-			led[8-l].g = rand() % 128;
-			led[8-l].b = rand() % 128;
+			leds[8-l].r = rand() % 128;
+			leds[8-l].g = rand() % 128;
+			leds[8-l].b = rand() % 128;
 		}
 
-		ws2812_setleds(led, 9);
+		ws2812_setleds(leds, 9);
 		Delay_MS(400);
 	}
 }
 
 void Leds_SetPixel(uint8_t i, uint8_t r, uint8_t g, uint8_t b)
 {
-	led[NUM_LEDS-1-i].r = r;
-	led[NUM_LEDS-1-i].g = g;
-	led[NUM_LEDS-1-i].b = b;
+	leds[NUM_LEDS-1-i].r = r;
+	leds[NUM_LEDS-1-i].g = g;
+	leds[NUM_LEDS-1-i].b = b;
 }
 
 
@@ -589,12 +576,12 @@ void Leds_SetAll(uint8_t r, uint8_t g, uint8_t b)
 {
 	for(uint8_t i = 0; i < NUM_LEDS; i++)
 	{
-		led[i].r = r;
-		led[i].g = g;
-		led[i].b = b;
+		leds[i].r = r;
+		leds[i].g = g;
+		leds[i].b = b;
 	}
 	
-	ws2812_setleds(led, 9);
+	ws2812_setleds(leds, 9);
 }
 
 enum rgb_values { red, green, blue };
@@ -636,10 +623,10 @@ void Leds_Sinus(uint16_t steps, uint16_t delay)
 		{
 			float x = (float)i/(float)NUM_LEDS;
 			uint8_t value = Cylon(x, tint, steps) * 32;
-			led[NUM_LEDS - 1 - i].r = value;
-			led[NUM_LEDS - 1 - i].g = value;
-			led[NUM_LEDS - 1 - i].b = value;
-			ws2812_setleds(led, NUM_LEDS);
+			leds[NUM_LEDS - 1 - i].r = value;
+			leds[NUM_LEDS - 1 - i].g = value;
+			leds[NUM_LEDS - 1 - i].b = value;
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		Delay_MS(delay);
 	}
@@ -654,10 +641,10 @@ void Leds_Rise(uint16_t steps, uint16_t delay)
 		{
 			float x = (float)i/(float)NUM_LEDS;
 			uint8_t value = Rise(x, step, steps) * 32;
-			led[NUM_LEDS - 1 - i].r = value;
-			led[NUM_LEDS - 1 - i].g = value;
-			led[NUM_LEDS - 1 - i].b = value;
-			ws2812_setleds(led, NUM_LEDS);
+			leds[NUM_LEDS - 1 - i].r = value;
+			leds[NUM_LEDS - 1 - i].g = value;
+			leds[NUM_LEDS - 1 - i].b = value;
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		Delay_MS(delay);
 	}
@@ -682,11 +669,11 @@ void Leds_Rise(uint16_t steps, uint16_t delay)
 			
 			float *new_values = FillToTarget(i, step, steps, target_values, last_values);
 
-			led[NUM_LEDS - 1 - i].r = new_values[red] * 32;
-			led[NUM_LEDS - 1 - i].g = new_values[green] * 32;
-			led[NUM_LEDS - 1 - i].b = new_values[blue] * 32;
+			leds[NUM_LEDS - 1 - i].r = new_values[red] * 32;
+			leds[NUM_LEDS - 1 - i].g = new_values[green] * 32;
+			leds[NUM_LEDS - 1 - i].b = new_values[blue] * 32;
 			
-			ws2812_setleds(led, NUM_LEDS);
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		Delay_MS(delay);
 	}
@@ -701,12 +688,13 @@ void Leds_DisplaySettings(mode_settings_t *ptrModeSettings)
 		uint8_t target_g = (uint8_t)((color & 0x00FF00) >> 8);
 		uint8_t target_b = (uint8_t)((color & 0x0000FF));
 
-		led[NUM_LEDS - 1 - i].r = (float)(target_r/8.0);
-		led[NUM_LEDS - 1 - i].g = (float)(target_g/8.0);
-		led[NUM_LEDS - 1 - i].b = (float)(target_b/8.0);
+		LedManager_WriteColor(0, i, target_r, target_g, target_b, false);
+		//leds[NUM_LEDS - 1 - i].r = (float)(target_r/8.0);
+		//leds[NUM_LEDS - 1 - i].g = (float)(target_g/8.0);
+		//leds[NUM_LEDS - 1 - i].b = (float)(target_b/8.0);
 	}
 	
-	ws2812_setleds(led, NUM_LEDS);
+	LedManager_Update();
 }
 
 void Leds_FadeToSettingColors(uint16_t steps, uint16_t delay, mode_settings_t *ptrModeSettings)
@@ -734,11 +722,11 @@ void Leds_FadeToSettingColors(uint16_t steps, uint16_t delay, mode_settings_t *p
 			
 			float *new_values = FillToTarget(i, step, steps, target_values, last_values);
 
-			led[NUM_LEDS - 1 - i].r = new_values[red] * 32;
-			led[NUM_LEDS - 1 - i].g = new_values[green] * 32;
-			led[NUM_LEDS - 1 - i].b = new_values[blue] * 32;
+			leds[NUM_LEDS - 1 - i].r = new_values[red] * 32;
+			leds[NUM_LEDS - 1 - i].g = new_values[green] * 32;
+			leds[NUM_LEDS - 1 - i].b = new_values[blue] * 32;
 			
-			ws2812_setleds(led, NUM_LEDS);
+			ws2812_setleds(leds, NUM_LEDS);
 		}
 		Delay_MS(delay);
 	}
@@ -755,19 +743,19 @@ void Leds_PlayIntro(uint16_t steps, uint16_t delay)
 		{
 			if(l == i)
 			{
-				led[8-l].r = 128;
-				led[8-l].g = 128;
-				led[8-l].b = 128;
+				leds[8-l].r = 128;
+				leds[8-l].g = 128;
+				leds[8-l].b = 128;
 			}
 			else
 			{
-				led[8-l].r = 0;
-				led[8-l].g = 0;
-				led[8-l].b = 0;
+				leds[8-l].r = 0;
+				leds[8-l].g = 0;
+				leds[8-l].b = 0;
 			}
 		}
 		
-		ws2812_setleds(led, 9);
+		ws2812_setleds(leds, 9);
 		Delay_MS(50);
 	}
 	
@@ -778,28 +766,28 @@ void Leds_PlayIntro(uint16_t steps, uint16_t delay)
 		{
 			if(l == i)
 			{
-				led[l].r = 128;
-				led[l].g = 128;
-				led[l].b = 128;
+				leds[l].r = 128;
+				leds[l].g = 128;
+				leds[l].b = 128;
 			}
 			else
 			{
-				led[l].r = 0;
-				led[l].g = 0;
-				led[l].b = 0;
+				leds[l].r = 0;
+				leds[l].g = 0;
+				leds[l].b = 0;
 			}
 		}
-		ws2812_setleds(led, 9);
+		ws2812_setleds(leds, 9);
 		Delay_MS(50);
 	}
 	
 	// all off
 	for(uint8_t i = 0; i < 9; i++)
 	{
-		led[8-i].r = 0;
-		led[8-i].g = 0;
-		led[8-i].b = 0;
-		ws2812_setleds(led, 9);
+		leds[8-i].r = 0;
+		leds[8-i].g = 0;
+		leds[8-i].b = 0;
+		ws2812_setleds(leds, 9);
 		Delay_MS(5);
 	}
 }

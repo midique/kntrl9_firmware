@@ -43,6 +43,8 @@ bool sent = false;
 bool blink = true;
 bool reset = false;
 bool shutdown = false;
+bool possible_bank_change = false;
+uint8_t bank_change = 0;
 
 USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	.Config =
@@ -413,7 +415,32 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 
 void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	if (ccHandler != NULL)
+	//MSB Control Change 0, value 0
+	//LSB Control Change 32, value 0
+
+	if (possible_bank_change)
+	{
+		if (data1 == 0xB0 && data2 == 0x20 && data3 == 0)
+		{
+			ptrKntrl9->selected_template_index = bank_change;
+			ptrKntrl9->template_index = bank_change;
+			ptrKntrl9->ableton_active = false;
+			ptrKntrl9->machine_state = STATE_MANUAL_INIT;
+		}
+		else
+		{
+			ccHandler(ptrKntrl9, ev, 0xB0, 0, 0);
+			ccHandler(ptrKntrl9, ev, data1, data2, data3);
+		}
+		
+		possible_bank_change = false;
+	}
+	else if (data1 == 0xB0 && data2 == 0 && data3 < 5)
+	{
+		possible_bank_change = true;
+		bank_change = data3;
+	}
+	else if (ccHandler != NULL)
 	{
 		ccHandler(ptrKntrl9, ev, data1, data2, data3);
 	}

@@ -11,8 +11,9 @@ void mode_modeselection_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16
 {
 	if (ptrKnob == &(ptrKntrl9->knobs[0]))
 	{
-		LedManager_SetBrightness(val);
-		// Todo save brightness
+		//LedManager_Display_Number(val, val, val, val, 10);
+		LedManager_SetBrightness(val / 8.0);
+		// Todo save brightness to EEPROM
 	}
 }
 
