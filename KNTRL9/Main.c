@@ -364,14 +364,15 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 
 				for(uint8_t i = 0; i < NUM_KNOBS; i++)
 				{
-					// knob settings are formed using 5 bytes: 
-					ms.knob_settings[i].val1 = ptrBuffer[data_offset + (i * 5)];
-					ms.knob_settings[i].val2 = ptrBuffer[data_offset + (i * 5) + 1];
-					ms.knob_settings[i].val3 = ptrBuffer[data_offset + (i * 5) + 2];
-					ms.knob_settings[i].val4 = ptrBuffer[data_offset + (i * 5) + 3];
+					// knob settings are formed using 6 bytes: 
+					ms.knob_settings[i].val1 = ptrBuffer[data_offset + (i * 6)];
+					ms.knob_settings[i].val2 = ptrBuffer[data_offset + (i * 6) + 1];
+					ms.knob_settings[i].valMin = ptrBuffer[data_offset + (i * 6) + 2];
+					ms.knob_settings[i].valMax = ptrBuffer[data_offset + (i * 6) + 3];
+					ms.knob_settings[i].channel = ptrBuffer[data_offset + (i * 6) + 4];
 				
 					// Type is saved differently (to save EEPROM memory).
-					uint8_t message_type = ptrBuffer[data_offset + (i * 5) + 4];
+					uint8_t message_type = ptrBuffer[data_offset + (i * 6) + 5];
 					Settings_SetKnobType(&ms, i, message_type);
 				}
 

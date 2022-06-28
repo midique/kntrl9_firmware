@@ -9,37 +9,34 @@
 
 void mode_manual_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 {
-	// Works
-	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number % 16, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-	// Does not work 
-	//ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->midi_channel_number, ptrKnob->midi_control_number, val, ptrKnob->last_sent_value);
-	// TODO important Figure out why!!! 
-
     //          NRPN:        CC:
     // VAL1     MSB          Value
-    // VAL2     MinRange	 MinRange
-    // VAL3     MaxRange	 MaxRange
-    // VAL4     LSB          Channel
+    // VAL2     LSB			 -
+    // VALMIN   MinRange	 MinRange
+    // VALMAX   MaxRange     MaxRange
+	// CHANNEL	Channel		 Channel
 
 	// Value can range from 0 to 1024
 
-	if (ptrKnob->ptrKnobSettings->val2 != 0 || ptrKnob->ptrKnobSettings->val3 != 0)
+	if (ptrKnob->ptrKnobSettings->valMin != 0 || ptrKnob->ptrKnobSettings->valMax != 0)
 	{
-		// Scale the value to be between val2 and val3
-		val = (ptrKnob->ptrKnobSettings->val2 * 8) + ((((ptrKnob->ptrKnobSettings->val3 * 8) - (ptrKnob->ptrKnobSettings->val2 * 8)) / MAX_ADC_VALUE) * val);
+		// Scale the value to be between valMin and valMax
+		uint16_t valMin = ptrKnob->ptrKnobSettings->valMin / 127.0 * 1023.0;
+		uint16_t valMax = ptrKnob->ptrKnobSettings->valMax / 127.0 * 1023.0;
+		val = valMin + ((valMax - valMin) / MAX_ADC_VALUE) * val;
 	}
 
 	switch(ptrKnob->midi_message_type)
 	{
 		case MIDI_MESSAGE_TYPE_CC:
-			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			ptrKnob->last_sent_value = MIDI_SendCC(ptrKnob->ptrKnobSettings->channel % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 			break;
 		case MIDI_MESSAGE_TYPE_CC_14_BIT:
 			// Value should now be between 0x00 and 1023
-			ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKnob->ptrKnobSettings->channel % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 			break;
 		case MIDI_MESSAGE_TYPE_NRPN:
-			ptrKnob->last_sent_value = MIDI_SendNRPN(0, ptrKnob->ptrKnobSettings->val4 % 16, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+			ptrKnob->last_sent_value = MIDI_SendNRPN(ptrKnob->ptrKnobSettings->channel % 16, ptrKnob->ptrKnobSettings->val1, ptrKnob->ptrKnobSettings->val2, val, ptrKnob->last_sent_value);
 			break;
 	}
 }

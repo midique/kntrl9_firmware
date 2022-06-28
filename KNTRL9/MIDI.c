@@ -152,7 +152,7 @@ uint16_t MIDI_SendNRPN(uint8_t channel, uint8_t msb, uint8_t lsb, uint16_t val, 
 	if (val == last_sent_value) return val;
 	
 	// Spread over 14 bits
-	val = val * 16;
+	val = (val / (float)1023.0) * MAX_CC_VALUE;
 	
 	_SendNRPN(channel, msb, lsb, (val & 0x3F80) >> 7, val & 0x007F);
 	

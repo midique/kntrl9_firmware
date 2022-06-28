@@ -66,7 +66,6 @@ C_SRCS +=  \
 ../Main.c \
 ../States/Mode_Ableton_Init.c \
 ../States/Mode_ModeSelection.c \
-../Settings/Flash.c \
 ../Settings/Settings.c \
 ../Settings/Settings_EEPROM.c \
 ../Descriptors.c \
@@ -126,7 +125,6 @@ HAL/KNTRL9MK2.o \
 Main.o \
 States/Mode_Ableton_Init.o \
 States/Mode_ModeSelection.o \
-Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
 Descriptors.o \
@@ -179,7 +177,6 @@ HAL/KNTRL9MK2.o \
 Main.o \
 States/Mode_Ableton_Init.o \
 States/Mode_ModeSelection.o \
-Settings/Flash.o \
 Settings/Settings.o \
 Settings/Settings_EEPROM.o \
 Descriptors.o \
@@ -232,7 +229,6 @@ HAL/KNTRL9MK2.d \
 Main.d \
 States/Mode_Ableton_Init.d \
 States/Mode_ModeSelection.d \
-Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
 Descriptors.d \
@@ -285,7 +281,6 @@ HAL/KNTRL9MK2.d \
 Main.d \
 States/Mode_Ableton_Init.d \
 States/Mode_ModeSelection.d \
-Settings/Flash.d \
 Settings/Settings.d \
 Settings/Settings_EEPROM.d \
 Descriptors.d \
@@ -375,13 +370,6 @@ States/Mode_Ableton_Init.o: ../States/Mode_Ableton_Init.c
 	
 
 States/Mode_ModeSelection.o: ../States/Mode_ModeSelection.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"../src/Light_WS2812" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include"  -Og -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-Settings/Flash.o: ../Settings/Flash.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG -DARCH=ARCH_AVR8 -DBOARD=BOARD_NONE -DF_CPU=16000000UL -DUSE_LUFA_CONFIG_HEADER -DF_USB=16000000UL  -I"../src/LUFA" -I"../src" -I"../src/config" -I"../src/Light_WS2812" -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\include"  -Og -fdata-sections -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g3 -Wall -Wextra -Wundef -mmcu=atmega32u4 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\1.7.374\gcc\dev\atmega32u4" -c -mrelax -std=gnu99 -fno-strict-aliasing -fno-jump-tables -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

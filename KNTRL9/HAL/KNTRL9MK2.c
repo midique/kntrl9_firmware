@@ -328,13 +328,13 @@ void HAL_Init()
 	clock_prescale_set(clock_div_1);
 	
 	/* Timer 0 clock = I/O clock / 1024 = 0,064 milliseconds */
-	TCCR0B = (1<<CS02)|(1<<CS00);
+	TCCR0B = (1 << CS02) | (1 << CS00);
 	
 	/* Clear overflow flag */
-	TIFR0 = 1<<TOV0;
+	TIFR0 = 1 << TOV0;
 	
 	/* Enable Overflow Interrupt */
-	TIMSK0 = 1<<TOIE0;
+	TIMSK0 = 1 << TOIE0;
 	
 	HAL_InitKnobs();
 	HAL_InitButtons();

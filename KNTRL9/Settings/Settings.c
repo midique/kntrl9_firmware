@@ -19,7 +19,6 @@ uint8_t Settings_GetDefaultTemplateColor(uint8_t template_index)
 	return template_index * 114 / NUM_TEMPLATES;
 }
 
-
 void Settings_Init(bool reset_to_factory_defaults)
 {
 	if(!Settings_EEPROM_is_programmed() || reset_to_factory_defaults || ALWAYS_UPDATE_EEPROM)
@@ -54,27 +53,30 @@ void Settings_Init(bool reset_to_factory_defaults)
 				// Set the knob message type bit to CC
 				Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
 					
-				mode_settings.knob_settings[knob_index].val1 = (knob_index % 9) * 4 + (knob_index / 9);;
+				mode_settings.knob_settings[knob_index].val1 = (knob_index % 9) * 4 + (knob_index / 9);
 				mode_settings.knob_settings[knob_index].val2 = 0;
-				mode_settings.knob_settings[knob_index].val3 = 0;
-				mode_settings.knob_settings[knob_index].val4 = template_index;
+				mode_settings.knob_settings[knob_index].valMin = 0;
+				mode_settings.knob_settings[knob_index].valMax = 0;
+				mode_settings.knob_settings[knob_index].channel = template_index;
 			}
 				
 			for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 			{
 				if(button_index == SHIFT_BUTTON_INDEX)
 				{
-					mode_settings.button_settings[button_index].val4 = -1;
 					mode_settings.button_settings[button_index].val1 = -1;
-					mode_settings.button_settings[button_index].val2 = 0;
-					mode_settings.button_settings[button_index].val3 = 0;
+					mode_settings.button_settings[button_index].val2 = -1;
+					mode_settings.button_settings[button_index].valMin = 0;
+					mode_settings.button_settings[button_index].valMax = 0;
+					mode_settings.button_settings[button_index].channel = -1;
 				}
 				else
 				{
-					mode_settings.button_settings[button_index].val4 = template_index;
 					mode_settings.button_settings[button_index].val1 = 80 + button_index;
 					mode_settings.button_settings[button_index].val2 = 0;
-					mode_settings.button_settings[button_index].val3 = 127;
+					mode_settings.button_settings[button_index].valMin = 0;
+					mode_settings.button_settings[button_index].valMax = 127;
+					mode_settings.button_settings[button_index].channel = template_index;
 				}
 			}
 				
@@ -135,7 +137,7 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		uint8_t midi_identifier = knob_index + ((knob_index / 32) * 5);
 		
 		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
-		mode_settings.knob_settings[knob_index].val4 = cc_channel;
+		mode_settings.knob_settings[knob_index].channel = cc_channel;
 	}
 	
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
@@ -143,16 +145,18 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		if(button_index == SHIFT_BUTTON_INDEX)
 		{
 			mode_settings.button_settings[button_index].val1 = -1;
-			mode_settings.button_settings[button_index].val2 = 0;
-			mode_settings.button_settings[button_index].val3 = 0;
-			mode_settings.button_settings[button_index].val4 = -1; /*< This button does not send any CC values */
+			mode_settings.button_settings[button_index].val2 = -1; /*< This button does not send any CC values */
+			mode_settings.button_settings[button_index].valMin = 0;
+			mode_settings.button_settings[button_index].valMax = 0;
+			mode_settings.button_settings[button_index].channel = 0;
 		}
 		else
 		{
 			mode_settings.button_settings[button_index].val1 = 80 + button_index;
 			mode_settings.button_settings[button_index].val2 = 0;
-			mode_settings.button_settings[button_index].val3 = 127;
-			mode_settings.button_settings[button_index].val4 = 7;
+			mode_settings.button_settings[button_index].valMin = 0;
+			mode_settings.button_settings[button_index].valMax = 127;
+			mode_settings.button_settings[button_index].channel = 7;			
 		}
 	}
 	
@@ -213,7 +217,6 @@ uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index)
 		return (settings->knob_message_types_3 & bit_mask) >> ((knob_index - 32) * 2);
 	}
 }
-
 
 bool Settings_EEPROM_is_programmed()
 {
