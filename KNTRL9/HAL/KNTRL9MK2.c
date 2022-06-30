@@ -46,7 +46,7 @@ void HAL_PrepareDFUMode()
 	EIMSK = 0; PCICR = 0; SPCR = 0; ACSR = 0; EECR = 0; ADCSRA = 0;
 	TIMSK0 = 0; TIMSK1 = 0; TIMSK3 = 0; TIMSK4 = 0; UCSR1B = 0; TWCR = 0;
 	DDRB = 0; DDRC = 0; DDRD = 0; DDRE = 0; DDRF = 0; TWCR = 0;
-	PORTB = 0; PORTC = 0; PORTD = 0; PORTE = 0; PORTF = 0;	
+	PORTB = 0; PORTC = 0; PORTD = 0; PORTE = 0; PORTF = 0;
 }
 
 void HAL_StartDFUMode()
@@ -66,52 +66,52 @@ knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t inpu
 	switch(multiplexer_index)
 	{
 		case MASTER_INDEX:
-			switch(input_index)
-			{
-				case Y5:
-				knob_index = 8;
-				break;
-				case Y6:
-				knob_index = 17;
-				break;
-				case Y3:
-				knob_index = 26;
-				break;
-				case Y7:
-				knob_index = 35;
-				break;
-			}
+		switch(input_index)
+		{
+			case Y5:
+			knob_index = 8;
 			break;
+			case Y6:
+			knob_index = 17;
+			break;
+			case Y3:
+			knob_index = 26;
+			break;
+			case Y7:
+			knob_index = 35;
+			break;
+		}
+		break;
 
 		default:
-			switch(input_index)
-			{
-				case Y0:
-				knob_index = (multiplexer_index * 9) + 1;
-				break;
-				case Y1:
-				knob_index = (multiplexer_index * 9) + 2;
-				break;
-				case Y2:
-				knob_index = (multiplexer_index * 9) + 3;
-				break;
-				case Y3:
-				knob_index = (multiplexer_index * 9) + 0;
-				break;
-				case Y4:
-				knob_index = (multiplexer_index * 9) + 4;
-				break;
-				case Y5:
-				knob_index = (multiplexer_index * 9) + 7;
-				break;
-				case Y6:
-				knob_index = (multiplexer_index * 9) + 5;
-				break;
-				case Y7:
-				knob_index = (multiplexer_index * 9) + 6;
-				break;
-			}
+		switch(input_index)
+		{
+			case Y0:
+			knob_index = (multiplexer_index * 9) + 1;
 			break;
+			case Y1:
+			knob_index = (multiplexer_index * 9) + 2;
+			break;
+			case Y2:
+			knob_index = (multiplexer_index * 9) + 3;
+			break;
+			case Y3:
+			knob_index = (multiplexer_index * 9) + 0;
+			break;
+			case Y4:
+			knob_index = (multiplexer_index * 9) + 4;
+			break;
+			case Y5:
+			knob_index = (multiplexer_index * 9) + 7;
+			break;
+			case Y6:
+			knob_index = (multiplexer_index * 9) + 5;
+			break;
+			case Y7:
+			knob_index = (multiplexer_index * 9) + 6;
+			break;
+		}
+		break;
 	}
 	
 	return &(ptrKntrl9->knobs[knob_index]);
