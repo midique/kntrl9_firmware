@@ -31,6 +31,8 @@
 /* The number of push buttons */
 #define NUM_BUTTONS 3
 
+/* The max CC value for faders in Ableton */
+#define MODE_ABLETON_MAX_FADER_VALUE 0x6b
 /* MIDI SETTINGS */
 /* The MIDI CC channel that is reserved for Ableton use only (0-based) */
 #define MIDI_VIRTUAL_CABLE 0

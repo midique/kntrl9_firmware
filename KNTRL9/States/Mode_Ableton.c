@@ -14,6 +14,12 @@ void mode_ableton_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val
 	// 14 bits expects a value between 0-1024.
 	//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKntrl9->live_channel, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 	
+	if (ptrKnob->ptrKnobSettings->val2 != 0 || ptrKnob->ptrKnobSettings->val3 != 0)
+	{
+		// Scale the value to be between val2 and val3
+		val = (ptrKnob->ptrKnobSettings->val2 * 8) + ((((ptrKnob->ptrKnobSettings->val3 * 8) - (ptrKnob->ptrKnobSettings->val2 * 8)) / MAX_ADC_VALUE) * val);
+	}
+	
 	ptrKnob->last_sent_value = MIDI_Send14BitsCC(7, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 	//ptrKnob->last_sent_value = MIDI_SendCC(7, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 }

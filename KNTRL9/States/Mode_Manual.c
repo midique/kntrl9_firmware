@@ -66,8 +66,13 @@ void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 
 void mode_manual_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	
-}
+	if ((data1 & ptrKntrl9->selected_template_index) == ptrKntrl9->selected_template_index
+	&& data2 >= LED_START_CC_IDENTIFIER
+	&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
+	&& data3 < 128)
+	{
+		LedManager_Set_ColorIndex(0, data2 - LED_START_CC_IDENTIFIER, data3, false);
+	}}
 
 void mode_manual_init(kntrl9_t *ptrKntrl9)
 {

@@ -12,8 +12,6 @@ States\Mode_Ableton_Init.c
 
 States\Mode_ModeSelection.c
 
-Settings\Flash.c
-
 Settings\Settings.c
 
 Settings\Settings_EEPROM.c

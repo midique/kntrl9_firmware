@@ -37,6 +37,25 @@ bool HAL_USBIsConnected()
 	return UDADDR & (1 << ADDEN);
 }
 
+void HAL_PrepareDFUMode()
+{
+	UDCON = 1;
+	USBCON = (1<<FRZCLK);  // disable USB
+	UCSR1B = 0;
+	_delay_ms(5);
+	EIMSK = 0; PCICR = 0; SPCR = 0; ACSR = 0; EECR = 0; ADCSRA = 0;
+	TIMSK0 = 0; TIMSK1 = 0; TIMSK3 = 0; TIMSK4 = 0; UCSR1B = 0; TWCR = 0;
+	DDRB = 0; DDRC = 0; DDRD = 0; DDRE = 0; DDRF = 0; TWCR = 0;
+	PORTB = 0; PORTC = 0; PORTD = 0; PORTE = 0; PORTF = 0;	
+}
+
+void HAL_StartDFUMode()
+{
+	// Jump to DFU
+	// 0x3F00 WORD = 0x7000 BYTE
+	asm volatile("jmp 0x7000");
+}
+
 /**
 * Gets a reference to a knob by giving the current multiplexer/hardware address parameters
 */
@@ -139,8 +158,24 @@ uint16_t HAL_AnalogReadD(uint8_t select_index)
 	PORTD = (PORTD & 0b11111000) | (select_index & 0b00000111);
 
 	// Wait for the multiplexer...
-	_delay_ms(0.4);
+	_delay_ms(MULTIPLEXER_DELAY);
 	
+	// Start conversion
+	ADCSRA |= 1 << ADSC;
+	
+	// TODO figure out waiting time > asm volatile ("nop");
+	// Wait for conversion to start
+	//_delay_ms(0.5);
+	_delay_ms(ADC_DELAY);
+	
+	// Wait for conversion to complete
+	while ((ADCSRA & (1 << ADSC)) == 1);
+	
+	return ADC;
+}
+
+uint16_t HAL_AnalogQuickReadD()
+{
 	// Start conversion
 	ADCSRA |= 1 << ADSC;
 	
@@ -154,6 +189,8 @@ uint16_t HAL_AnalogReadD(uint8_t select_index)
 	
 	return ADC;
 }
+
+
 
 void HAL_SetMultiplexSelectInput(uint8_t track_index, uint8_t row_index)
 {

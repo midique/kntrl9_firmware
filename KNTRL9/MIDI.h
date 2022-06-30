@@ -10,6 +10,7 @@
 #define MIDI_H_
 
 #define MAX_CC_VALUE 0x3FFF /*< Max 14 bit CC value */
+#define MAX_NRPN_VALUE 0x3FFF /*< Max NRPN value */
 
 #define SYSEX_MANUFACTURER_ID_0 0x00 /*< Midique */
 #define SYSEX_MANUFACTURER_ID_1 0x50 /*< Midique */

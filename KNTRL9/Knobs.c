@@ -35,37 +35,34 @@ void Knobs_Init(kntrl9_t *ptrKntrl9)
 
 				ptrKnob->has_changed = false;
 				
-				// Fill the array with new values
-				for (uint8_t i = 0; i < HISTORY_SIZE; i++)
-				{
-					ptrKnob->value_history[i] = HAL_AnalogReadD(multiplexer_select);
-				}
+				Knobs_ResetReadings(ptrKnob, HAL_AnalogReadD(multiplexer_select));
 			}
 		}
 	}
 }
 
 /* Reset the whole knob value array with the same value */
-void Knob_ResetReadings(knob_t *ptrKnob, uint16_t newValue)
+void Knobs_ResetReadings(knob_t *ptrKnob, float newValue)
 {
 	// The size of the array is now 1
 	ptrKnob->value_history_size = 1;
-	
-	// Point to the first item
-	ptrKnob->value_history_index = 0;
-	
-	ptrKnob->value_history[ptrKnob->value_history_index] = newValue;
-
-	// Fill the array with the new values
-	for (uint8_t i = 0; i < HISTORY_SIZE; i++)
-	{
-		ptrKnob->value_history[i] = newValue;
-	}
-	
 	ptrKnob->last_read_value = newValue;
-	ptrKnob->value_history_sum = HISTORY_SIZE * newValue;
+	ptrKnob->value_history_sum = (uint32_t)HISTORY_SIZE * (uint32_t)newValue;
 	ptrKnob->previous_value_average = newValue;
 	ptrKnob->value_average = newValue;
+}
+
+float Knobs_GetValueAverage(knob_t *ptrKnob, uint16_t newValue)
+{
+	// Otherwise use smooth operation moving average
+	ptrKnob->value_history_sum = newValue;
+							
+	for (uint8_t i = 1; i < HISTORY_SIZE; i++)
+	{
+		ptrKnob->value_history_sum += HAL_AnalogQuickReadD();
+	}
+							
+	return ptrKnob->value_history_sum / (float)HISTORY_SIZE;
 }
 
 void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t*, knob_t*, uint16_t))
@@ -95,7 +92,7 @@ void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t*, knob_t*, 
 				
 				if(HISTORY_SIZE == 1)
 				{
-					int16_t diff = newValue - ptrKnob->last_read_value;
+					int16_t diff = newValue - ptrKnob->previous_value_average;
 					
 					if(diff >= KNOB_DIFF_THRESHOLD || diff <= -KNOB_DIFF_THRESHOLD)
 					{
@@ -110,7 +107,7 @@ void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t*, knob_t*, 
 				}
 				else
 				{
-					int16_t diff_with_last = ptrKnob->last_read_value - newValue;
+					int16_t diff_with_last = ptrKnob->previous_value_average - newValue;
 
 					// If the new value is an outlier (a big difference with the last value), immediately use value and reset the array.
 					if(diff_with_last >= KNOB_DIFF_OUTLIER || diff_with_last <= -KNOB_DIFF_OUTLIER)
@@ -121,43 +118,27 @@ void Knobs_ReadValues(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t*, knob_t*, 
 						callback(ptrKntrl9, ptrKnob, newValue);
 						
 						// Reset the reading so we don't screw up the average
-						Knob_ResetReadings(ptrKnob, newValue);
+						// EDIT : do not do this as this costs too much time. This will sort itself out.
+						// Knobs_ResetReadings(ptrKnob, Knobs_GetValueAverage(ptrKnob, newValue));
+
+						// Just update the previous average to compare with the next round
+						ptrKnob->previous_value_average = newValue;
 					}
-					else
+					else if(diff_with_last != 0)
 					{
-						// Otherwise use smooth operation moving average
-						
-						// subtract the last reading:
-						ptrKnob->value_history_sum -= ptrKnob->value_history[ptrKnob->value_history_index];
-
-						ptrKnob->value_history[ptrKnob->value_history_index] = newValue;
-
-						// add the reading to the total:
-						ptrKnob->value_history_sum += ptrKnob->value_history[ptrKnob->value_history_index];
-
-						// advance to the next position in the array:
-						ptrKnob->value_history_index++;
-
-						// if we're at the end of the array...
-						if (ptrKnob->value_history_index >= HISTORY_SIZE)
-						{
-							// ...wrap around to the beginning:
-							ptrKnob->value_history_index = 0;
-						}
-
 						// calculate the average:
-						ptrKnob->value_average = ptrKnob->value_history_sum / HISTORY_SIZE;
-						
-						int16_t diff_with_average = ptrKnob->value_average - ptrKnob->previous_value_average;
+						ptrKnob->value_average = Knobs_GetValueAverage(ptrKnob, newValue);
 
-						if(diff_with_average >= KNOB_DIFF_THRESHOLD || diff_with_average <= -KNOB_DIFF_THRESHOLD)
+						// calculate the diff with the last average
+						float diff_with_average = ptrKnob->value_average - ptrKnob->previous_value_average;
+
+						if(diff_with_average >= KNOB_MOVING_AVERAGE_DIFF_THRESHOLD || diff_with_average <= -KNOB_MOVING_AVERAGE_DIFF_THRESHOLD)
 						{
 							ptrKnob->has_changed = true;
-							// Update the previous average to compare with the next round
-							ptrKnob->previous_value_average = ptrKnob->value_average;
-							
 							// callback to handle knob value
 							callback(ptrKntrl9, ptrKnob, ptrKnob->value_average);
+							// Update the previous average to compare with the next round
+							ptrKnob->previous_value_average = ptrKnob->value_average;
 						}
 					}
 				}
@@ -174,11 +155,5 @@ void Knobs_Apply_Settings(kntrl9_t *ptrKntrl9)
 		// TODO : Save memory by retrieving the settings on value change instead of assigning them on mode update (but test performance first).
 		ptrKntrl9->knobs[knob_index].ptrKnobSettings = &(ptrKntrl9->mode_settings.knob_settings[knob_index]);
 		ptrKntrl9->knobs[knob_index].midi_message_type = Settings_GetKnobType(&(ptrKntrl9->mode_settings), knob_index);
-		ptrKntrl9->knobs[knob_index].value_history_index = 0;
-		
-		for(int j = 0; j < HISTORY_SIZE; j++)
-		{
-			ptrKntrl9->knobs[knob_index].value_history[j] = 0;
-		}
 	}
 }

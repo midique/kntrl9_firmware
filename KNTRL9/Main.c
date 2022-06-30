@@ -1,37 +1,12 @@
 /*
-LUFA Library
-Copyright (C) Dean Camera, 2017.
+The main C file for the KNTRL9 MIDI Controller
 
-dean [at] fourwalledcubicle [dot] com
-www.lufa-lib.org
-*/
+IMPORTANT TO THE READER:
 
-/*
-Copyright 2017  Dean Camera (dean [at] fourwalledcubicle [dot] com)
+This file is due for refactoring. This is not being done because there currently is a feature stop before the first release. 
 
-Permission to use, copy, modify, distribute, and sell this
-software and its documentation for any purpose is hereby granted
-without fee, provided that the above copyright notice appear in
-all copies and that both that the copyright notice and this
-permission notice and warranty disclaimer appear in supporting
-documentation, and that the name of the author not be used in
-advertising or publicity pertaining to distribution of the
-software without specific, written prior permission.
-
-The author disclaims all warranties with regard to this
-software, including all implied warranties of merchantability
-and fitness.  In no event shall the author be liable for any
-special, indirect or consequential damages or any damages
-whatsoever resulting from loss of use, data or profits, whether
-in an action of contract, negligence or other tortious action,
-arising out of or in connection with the use or performance of
-this software.
-*/
-
-/** \file
-*
-*  Main source file for the MIDI demo. This file contains the main tasks of
-*  the demo and is responsible for the initial application hardware configuration.
+Some parts might seem out of place here and there but this will be taken care of in the next release. For instance, some parts are MIDI related and should move
+to the MIDI.h/MIDI.c files etc. 
 
 */
 
@@ -39,13 +14,16 @@ this software.
 #include "HAL/HAL.h"
 #include "Settings/Settings.h"
 
-bool sent = false;
-bool blink = true;
-bool reset = false;
+/* Indicates that the device is going to shutdown */
 bool shutdown = false;
+
+/* Indicates a possible MIDI bank change */
 bool possible_bank_change = false;
+
+/* The MIDI bank number to change to if possible_bank_change == true */
 uint8_t bank_change = 0;
 
+/* The LUFA MIDI device */
 USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	.Config =
 	{
@@ -65,6 +43,7 @@ USB_ClassInfo_MIDI_Device_t KNTRL9_MIDI_Interface =	{
 	},
 };
 
+/* The Ableton live template sysex message */
 uint8_t LIVE_TEMPLATE_SYSEX[8] = 
 {	
 	0xF0,
@@ -80,9 +59,9 @@ uint8_t LIVE_TEMPLATE_SYSEX[8] =
 /*
 SYSEX IDENTITY REQUEST
 0xF0  SysEx
-0x7E  Non-Realtime
+0x7E  Non-real time
 0x7F  The SysEx channel. Could be from 0x00 to 0x7F.
-Here we set it to "disregard channel".
+		Here we set it to "disregard channel".
 0x06  Sub-ID -- General Information
 0x01  Sub-ID2 -- Identity Request
 0xF7  End of SysEx
@@ -100,7 +79,7 @@ uint8_t SYSEX_IDENTITY_REQUEST[6] =
 /*
 SYSEX IDENTITY RESPONSE
 0xF0  SysEx
-0x7E  Non-Realtime
+0x7E  Non-real time
 0x7F  The SysEx channel. Could be from 0x00 to 0x7F. Here we set it to "disregard channel".
 0x06  Sub-ID -- General Information
 0x02  Sub-ID2 -- Identity Reply
@@ -134,11 +113,13 @@ uint8_t SYSEX_IDENTITY_RESPONSE[16] =
 	0x00, /*< Version number (v4: ignored) */
 	0xF7
 };
-	
+
+/* The goodbye message to indicate that the host DAW is ending the Ableton session (but might still continue as a  */
 uint8_t SYSEX_GOODBYE_MESSAGE[13] = {240, SYSEX_MANUFACTURER_ID_0, SYSEX_MANUFACTURER_ID_1, SYSEX_MANUFACTURER_ID_2, SYSEX_PRODUCT_ID,  'G', 'O', 'O', 'D', 'B', 'Y', 'E', 247};
 	
 uint8_t sysex_message_length = 0;
 
+// Keeps track if the LED introduction was played
 bool introduction_played = false;
 
 uint8_t enabled_modes = STATE_MANUAL;
@@ -150,28 +131,24 @@ uint8_t usbCounter = 0;
 
 uint8_t lastCommand = 0;
 
+// The function pointer types for the three handlers 
 void (*ccHandler)(kntrl9_t*, uint8_t, uint8_t, uint8_t, uint8_t);
 void (*sysexHandler)(kntrl9_t *, uint8_t*);
 void (*timerHandler)(kntrl9_t *);
 
-#define PRINTDEBUGSHIZZLE false
-
+/* The kntrl9 struct with all important information about the current session. */
 kntrl9_t kntrl9;
 
-//Timer0 will go off every 16ms
+/*
+Timer0 will go off every 16ms
+*/
 ISR(TIMER0_OVF_vect)
 {
 	if (!shutdown)
 	{
-		sent = false;
-	
 		// Call these every 16ms
 		MIDI_Device_USBTask(&KNTRL9_MIDI_Interface);
 		USB_USBTask();
-	
-		blink = !blink;
-	
-		//// Leds_Handle(16);
 	
 		Button_Update_States(kntrl9.buttons);
 		
@@ -179,73 +156,80 @@ ISR(TIMER0_OVF_vect)
 	}
 }
 
-/** Main program entry point. This routine contains the overall program flow, including initial
-*  setup of all components and the main program loop.
+/* This function reads all buttons and checks their state
+	ptrKntrl9: the pointer to the kntrl9 struct 
+	OnButtonPress: pointer to the function to handle button press
+	OnButtonRelease: pointer to the function to handle button release
 */
-int main(void)
+void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_t*), void (*OnButtonRelease)(kntrl9_t *, button_t*))
 {
-	GlobalInterruptDisable();
-
-	// Setup ATMEGA hardware settings, like watchdog, I/O etc.
-	HAL_Init();
-	
-	USB_Init();
-	
-	// Initializes the push buttons
-	Button_Init(kntrl9.buttons);
-
-	// Loads the settings from the EEPROM. If the argument is true, will first overwrite the settings with the factory defaults.
-	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
-	
-	// Initializes the LED library
-	Leds_Init(kntrl9.global_settings.brightness);
-	
-	// Initializes the MIDI library
-	MIDI_Init();
-	
-	// For now, this actually just sets the current state to BOOTING.
-	State_Init();
-	
-	timerHandler = NULL;
-	ccHandler = NULL;
-	sysexHandler = NULL;
-	
-	kntrl9.machine_state = STATE_MANUAL_INIT;
-	kntrl9.selected_state = STATE_MANUAL_INIT;
-	kntrl9.live_channel = -1; /*< Live channel not known yet. */
-
-	GlobalInterruptEnable();
-	
-	for (;;)
+	for(uint8_t i = 0; i < NUM_BUTTONS; i++)
 	{
-		// Uncomment to test the push buttons
-		//Button_Test();
-
-		kntrl9.global_settings = Settings_GetGlobalSettings();
-		kntrl9.mode_settings = Settings_GetModeSettings(kntrl9.machine_state);
-		kntrl9.state = STATE_NORMAL;
-
-		// Plays the intro to indicate that the device was turned on or reset.
-		Leds_PlayIntro(20, 1);
-		
-		// Initializes the tracks (will set the correct MIDI CC channels etc.)
-		Knobs_Init(&kntrl9);
-		
-		while(!reset && !shutdown)
+		if(ptrKntrl9->buttons[i].event_flag)
 		{
-			RunNormally(&kntrl9);
+			// A change in button state was detected
+			
+			if(ptrKntrl9->buttons[i].current_state == BUTTON_STATE_PRESSED)
+			{
+				// The new state is pressed
+				ptrKntrl9->buttons[i].last_state = BUTTON_STATE_PRESSED;
+				
+				if(ptrKntrl9->buttons[i].type == SHIFT_BUTTON_INDEX)
+				{
+					// Shift was just pressed. enable selecting_mode mode.
+					ptrKntrl9->machine_state = STATE_SELECTION_INIT;
+				}
+				else
+				{
+					OnButtonPress(ptrKntrl9, &(ptrKntrl9->buttons[i]));
+				}
+			}
+			else if(ptrKntrl9->buttons[i].current_state == BUTTON_STATE_RELEASED)
+			{
+				ptrKntrl9->buttons[i].last_state = BUTTON_STATE_RELEASED;
+				OnButtonRelease(ptrKntrl9, &(ptrKntrl9->buttons[i]));
+			}
+			
+			ptrKntrl9->buttons[i].event_flag = false;
 		}
-		
-		// Reset might be set, reset it to false
-		reset = false;
-		
-		if (shutdown) break;
 	}
+}
+
+/* Resets the device into DFU mode */
+void StartDFUMode()
+{
+	LedManager_Blink(16, 16, 16, 2, 50);
+
+	shutdown = true;
+	
+	GlobalInterruptDisable();
+	
+	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
+	
+	USB_Disable();
+	
+	HAL_PrepareDFUMode();
+
+	LedManager_Blink(16, 16, 16, 2, 50);
+	
+	// Set 1st LED to green to indicate DFU mode
+	LedManager_Set_Color(0, 0, 0, 128, 0, true);
+
+	HAL_StartDFUMode();
+}
+
+/* Check all faders and knobs
+	ptrKntrl9: pointer to the kntrl9 struct
+	callback: The callback to call when a knob is changed
+ */
+void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t *, knob_t *, uint16_t))
+{
+	Knobs_ReadValues(ptrKntrl9, callback);
 }
 
 /*
 Handles sysex commands. Handles mode-agnostic sysex commands first, then (also) calls the current mode's handle_sysex method.
-TODO Should maybe move elsewhere.
+TODO Should move elsewhere.
 */
 void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_message_length)
 {
@@ -413,6 +397,13 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 	sysex_message_length = 0;
 }
 
+/* Method to handle CC messages from the host
+	ptrKntrl9: Pointer to the kntrl9 struct
+	ev: the event byte
+	data1: first CC data byte
+	data2: second CC data byte
+	data3: third CC data byte
+*/
 void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
 	//MSB Control Change 0, value 0
@@ -422,10 +413,16 @@ void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, ui
 	{
 		if (data1 == 0xB0 && data2 == 0x20 && data3 == 0)
 		{
-			ptrKntrl9->selected_template_index = bank_change;
-			ptrKntrl9->template_index = bank_change;
-			ptrKntrl9->ableton_active = false;
-			ptrKntrl9->machine_state = STATE_MANUAL_INIT;
+			if (bank_change == 5)
+			{
+				ptrKntrl9->machine_state = STATE_ABLETON_RECONNECT;
+			}
+			else
+			{
+				ptrKntrl9->selected_template_index = bank_change;
+				ptrKntrl9->template_index = bank_change;
+				ptrKntrl9->machine_state = STATE_MANUAL_INIT;
+			}
 		}
 		else
 		{
@@ -435,7 +432,7 @@ void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, ui
 		
 		possible_bank_change = false;
 	}
-	else if (data1 == 0xB0 && data2 == 0 && data3 < 5)
+	else if (data1 == 0xB0 && data2 == 0 && data3 <= 5)
 	{
 		possible_bank_change = true;
 		bank_change = data3;
@@ -446,8 +443,10 @@ void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, ui
 	}
 }
 
+/* Run the normal program, acting as a midi controller, using a state machine. */
 void RunNormally(kntrl9_t *ptrKntrl9)
 {
+	// Using state machine
 	switch (ptrKntrl9->machine_state)
 	{
 		case STATE_MANUAL_INIT:
@@ -540,80 +539,6 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 	MIDI_HandleMIDI(ptrKntrl9, Handle_CC, Handle_Sysex);
 }
 
-void CheckButtons(kntrl9_t *ptrKntrl9, void (*OnButtonPress)(kntrl9_t *, button_t*), void (*OnButtonRelease)(kntrl9_t *, button_t*))
-{
-	for(uint8_t i = 0; i < NUM_BUTTONS; i++)
-	{
-		if(ptrKntrl9->buttons[i].event_flag)
-		{
-			// A change in button state was detected
-			
-			if(ptrKntrl9->buttons[i].current_state == BUTTON_STATE_PRESSED)
-			{
-				// The new state is pressed
-				ptrKntrl9->buttons[i].last_state = BUTTON_STATE_PRESSED;
-				
-				if(ptrKntrl9->buttons[i].type == SHIFT_BUTTON_INDEX)
-				{
-					// Shift was just pressed. enable selecting_mode mode.
-					ptrKntrl9->machine_state = STATE_SELECTION_INIT;
-				}
-				else
-				{
-					OnButtonPress(ptrKntrl9, &(ptrKntrl9->buttons[i]));
-				}
-			}
-			else if(ptrKntrl9->buttons[i].current_state == BUTTON_STATE_RELEASED)
-			{
-				ptrKntrl9->buttons[i].last_state = BUTTON_STATE_RELEASED;
-				OnButtonRelease(ptrKntrl9, &(ptrKntrl9->buttons[i]));
-			}
-			
-			ptrKntrl9->buttons[i].event_flag = false;
-		}
-	}
-}
-
-void StartDFUMode()
-{
-	LedManager_Blink(16, 16, 16, 2, 50);
-
-	shutdown = true;
-	
-	cli();
-	// disable watchdog, if enabled
-	// disable all peripherals
-	
-	MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
-	
-	USB_Disable();
-
-	UDCON = 1;
-	USBCON = (1<<FRZCLK);  // disable USB
-	UCSR1B = 0;
-	_delay_ms(5);
-	EIMSK = 0; PCICR = 0; SPCR = 0; ACSR = 0; EECR = 0; ADCSRA = 0;
-	TIMSK0 = 0; TIMSK1 = 0; TIMSK3 = 0; TIMSK4 = 0; UCSR1B = 0; TWCR = 0;
-	DDRB = 0; DDRC = 0; DDRD = 0; DDRE = 0; DDRF = 0; TWCR = 0;
-	PORTB = 0; PORTC = 0; PORTD = 0; PORTE = 0; PORTF = 0;
-		
-	
-	LedManager_Blink(16, 16, 16, 2, 50);
-	
-	// Set 1st LED to red to indicate DFU mode
-	LedManager_Set_Color(0, 0, 0, 128, 0, true);
-	
-	// Jump to DFU
-	// 0x3F00 WORD = 0x7000 BYTE
-	//asm volatile("jmp 0x7000");
-	asm volatile("jmp 0x7000");
-}
-
-void CheckFaderMovement(kntrl9_t *ptrKntrl9, void (*callback)(kntrl9_t *, knob_t *, uint16_t))
-{
-	Knobs_ReadValues(ptrKntrl9, callback);
-}
-
 /** Event handler for the library USB Connection event. */
 void EVENT_USB_Device_Connect(void)
 {
@@ -638,14 +563,64 @@ void EVENT_USB_Device_ControlRequest(void)
 	MIDI_Device_ProcessControlRequest(&KNTRL9_MIDI_Interface);
 }
 
-void LedBlink()
+/*
+Main program entry point. This routine contains the overall program flow, including initial
+setup of all components and the main program loop.
+*/
+int main(void)
 {
-	if(blink)
+	GlobalInterruptDisable();
+
+	// Setup ATMEGA hardware settings, like watchdog, I/O etc.
+	HAL_Init();
+	
+	USB_Init();
+	
+	// Initializes the push buttons
+	Button_Init(kntrl9.buttons);
+
+	// Loads the settings from the EEPROM. If the argument is true, will first overwrite the settings with the factory defaults.
+	Settings_Init(Button_All_Buttons_Down(kntrl9.buttons));
+	
+	// Initializes the LED library
+	Leds_Init(kntrl9.global_settings.brightness);
+	
+	// Initializes the MIDI library
+	MIDI_Init();
+	
+	// For now, this actually just sets the current state to BOOTING.
+	State_Init();
+	
+	timerHandler = NULL;
+	ccHandler = NULL;
+	sysexHandler = NULL;
+	
+	kntrl9.machine_state = STATE_MANUAL_INIT;
+	kntrl9.selected_state = STATE_MANUAL_INIT;
+	kntrl9.live_channel = -1; /*< Live channel not known yet. */
+
+	GlobalInterruptEnable();
+	
+	for (;;)
 	{
-		LedManager_Set_Color(0, 7, 255, 255, 255, false);
-	}
-	else
-	{
-		LedManager_Set_Color(0, 7, 0, 0, 0, false);
+		// Uncomment to test the push buttons
+		//Button_Test();
+
+		kntrl9.global_settings = Settings_GetGlobalSettings();
+		kntrl9.mode_settings = Settings_GetModeSettings(kntrl9.machine_state);
+		kntrl9.state = STATE_NORMAL;
+
+		// Plays the intro to indicate that the device was turned on or reset.
+		Leds_PlayIntro(20, 1);
+		
+		// Initializes the tracks (will set the correct MIDI CC channels etc.)
+		Knobs_Init(&kntrl9);
+		
+		while(!shutdown)
+		{
+			RunNormally(&kntrl9);
+		}
+		
+		if (shutdown) break;
 	}
 }

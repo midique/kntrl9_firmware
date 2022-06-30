@@ -1,8 +1,6 @@
 #ifndef _KNTRL9_H_
 #define _KNTRL9_H_
 
-	#define HISTORY_SIZE 1 /**< The size of the history that will be tracked per knob. If this value is > 1, a moving average will be used over this amount of values. When this value is 1, the values will be sent directly. WATCH OUT. This is for each knob! */
-
 	#include "Settings/Settings.h"
 
 	// TODO put button_t, knob_t and track_t in corresponding header files, without causing circular references.
@@ -25,24 +23,16 @@
 	{
 		uint16_t last_read_value; /**< The last read (raw) value from the ADC */
 	
-		uint8_t value_history_index;
-		uint16_t value_history[HISTORY_SIZE];
-		uint16_t value_history_sum; /**< The sum of all values in the array */
+		uint32_t value_history_sum; /**< The sum of all values in the array */
 		uint8_t value_history_size; /**< The active size of the array. 0 means there are no (current) values in the array (for instance when the device is reset) */
-		uint16_t value_average;
-		uint16_t previous_value_average;
+		float value_average;
+		float previous_value_average;
 		
 		knob_settings_t *ptrKnobSettings;
 			
 		bool has_changed;
 		
 		uint16_t last_sent_value; /**< The last sent value */
-	
-		// The MIDI channel number (0-15 = 1-16)
-		// uint8_t midi_channel_number;
-	
-		// The MIDI control number for CC (0-127)
-		//uint8_t midi_control_number;
 	
 		uint8_t midi_message_type;
 	} knob_t;

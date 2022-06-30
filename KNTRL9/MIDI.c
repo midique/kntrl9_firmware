@@ -116,7 +116,7 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 precise, 2 x 7 bits values */
 uint16_t MIDI_Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
-	// Value should now be between 0x00 and 0x3FFF
+	// Value should now be between 0x0000 and 0x3FFF
 	val = (val / (float)1023.0) * MAX_CC_VALUE;
 	
 	if (val == last_sent_value) return val;
@@ -149,12 +149,12 @@ uint16_t MIDI_SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint
 /* Sends a MIDI NRPN command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits) */
 uint16_t MIDI_SendNRPN(uint8_t channel, uint8_t msb, uint8_t lsb, uint16_t val, uint16_t last_sent_value)
 {
+	// Value should now be between 0x0000 and 0x3FFF
+	val = (val / (float)1023.0) * MAX_NRPN_VALUE;
+
 	if (val == last_sent_value) return val;
 	
-	// Spread over 14 bits
-	val = val * 16;
-	
-	_SendNRPN(channel, msb, lsb, (val & 0x3F80) >> 7, val & 0x007F);
+	_SendNRPN(channel, msb, lsb, (uint8_t)(val & 0x3F80) >> 7, val & 0x007F);
 	
 	if(HAL_USBIsConnected()) MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	

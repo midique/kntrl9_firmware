@@ -53,8 +53,12 @@ void Settings_Init(bool reset_to_factory_defaults)
 			{
 				// Set the knob message type bit to CC
 				Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC);
+
+				uint8_t id = (knob_index % 9) * 4 + (knob_index / 9);
+
+				//bool is_fader = id % 4 == 3;								
 					
-				mode_settings.knob_settings[knob_index].val1 = (knob_index % 9) * 4 + (knob_index / 9);;
+				mode_settings.knob_settings[knob_index].val1 = id;
 				mode_settings.knob_settings[knob_index].val2 = 0;
 				mode_settings.knob_settings[knob_index].val3 = 0;
 				mode_settings.knob_settings[knob_index].val4 = template_index;
@@ -133,8 +137,19 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		
 		// Protect from overlapping because of 14 bit CC
 		uint8_t midi_identifier = knob_index + ((knob_index / 32) * 5);
-		
+
 		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
+		mode_settings.knob_settings[knob_index].val2 = 0;
+		
+		if (knob_index >= 27)
+		{
+			mode_settings.knob_settings[knob_index].val3 = MODE_ABLETON_MAX_FADER_VALUE;
+		}
+		else
+		{
+			mode_settings.knob_settings[knob_index].val3 = 0;
+		}
+		
 		mode_settings.knob_settings[knob_index].val4 = cc_channel;
 	}
 	

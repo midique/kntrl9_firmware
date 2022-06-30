@@ -3,6 +3,8 @@
  *
  * Created: 6/14/2021 11:58:14 AM
  *  Author: Koen
+	This is the HAL for the KNTRL9 MK2 using the ATMEGA32U4.
+ 
 	The KNTRL9 MK2 Setup is as follows:
 	
 	Button left:	XCK1/PD5
@@ -14,6 +16,8 @@
 	Multiplexer 2 / MUX_ADDR_2 (bottom rotary knobs):	ADC13/PB6
 	Multiplexer 3 / MUX_ADDR_3 (sliders):				ADC0/PF0
 	Multiplexer 4 / MUX_ADDR_4 (master channel):		ADC1/PF1
+	
+	For a full overview, please refer to the technical drawings in Fusion 360. 
  */ 
 
 
@@ -23,8 +27,12 @@
 #include <stdbool.h>
 
 #define NUM_MULTIPLEXERS 5
+//#define MULTIPLEXER_DELAY 0.4
+#define MULTIPLEXER_DELAY 0.2
 
 #define MAX_ADC_VALUE 1023.0
+//#define ADC_DELAY 0.5
+#define ADC_DELAY 0.4
 
 // The addresses of the buttons inputs on PORTD
 #define BUTTON_PORT_L PORTD5 // XCK1/PD5
@@ -104,6 +112,11 @@ knob_t *HAL_GetKnob(kntrl9_t *ptrKntrl9, uint8_t multiplexer_index, uint8_t inpu
 uint16_t HAL_AnalogReadD(uint8_t select_index);
 
 /*
+ * Reads a value from the ADC on port D using the last selected index
+ */
+uint16_t HAL_AnalogQuickReadD();
+
+/*
  * Gets the Select address of the multiplexer given the multiplexer index and the select index. This is only different for the 
  * master channel. Usually this is select_index.
  */
@@ -119,5 +132,14 @@ bool HAL_USBIsConnected();
  */
 void HAL_SetMultiplexer(uint8_t multiplexer_index);
 
+/*
+ * Prepares the device to jump to DFU mode by switching off all peripherals 
+ */
+void HAL_PrepareDFUMode();
+
+/*
+ * Actually jumps to the DFU address
+ */
+void HAL_StartDFUMode();
 
 #endif /* HAL_H_ */
