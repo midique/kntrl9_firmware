@@ -13,6 +13,6 @@
 
 *.suo
 *.user
-KNTRL9/Debug
-KNTRL9/Release
-packages
+KNTRL9/Debug/
+KNTRL9/Release/
+packages/
