@@ -54,11 +54,6 @@
 #define SETTINGS_READ_MODE_MSB 1
 #define SETTINGS_READ_MODE_LSB 2
 
-/* For debugging purposes. Set to false before release. */
-#define ENABLE_DEBUG_LIGHTS true
-
-#define SETTINGS_SYSEX_SIZE sizeof(settings_t) + 2
-
 /* Knob settings contain the CC options for a knob */
 typedef struct {
 	uint8_t val1 : 7;
@@ -101,23 +96,55 @@ extern global_settings_t global_settings;
 extern mode_settings_t mode_settings;
 extern settings_t settings;
 
+/* 
+Initialize the settings. 
+	reset_to_factory_defaults: set to true to reset the EEPROM to factory defaults */
 void Settings_Init(bool reset_to_factory_defaults);
 
+/* 
+Retrieves mode settings from the EEPROM. 
+	mode_index: the index of the requested mode */
 mode_settings_t Settings_GetModeSettings(uint8_t mode_index);
-uint8_t* Settings_Dump(uint8_t read_mode);
+
+/* 
+Generates Ableton settings. 
+	cc_channel: the channel on which Ableton operates */
 mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel);
 
+/* 
+Retrieves the global settings from the EEPROM */
 global_settings_t Settings_GetGlobalSettings();
-void Settings_Save_Mode_Settings(unsigned int, mode_settings_t);
 
+/* 
+Saves mode settings to the EEPROM
+		mode_index: the mode to overwrite
+		mode_settings: the settings to save */
+void Settings_Save_Mode_Settings(unsigned int mode_index, mode_settings_t mode_settings);
+
+/* 
+Saves the last selected mode index to the EEPROM
+	mode_index: The mode index 
+ */
 void Settings_SaveLastKnownModeIndex(uint8_t mode_index);
+
+/* 
+Retrieve the last selected mode index from the EEPROM
+ */
 uint8_t Settings_GetLastKnownModeIndex();
 
+/* 
+Decompresses the knob type from the knob_message_types vars
+*/
 uint8_t Settings_GetKnobType(mode_settings_t *settings, uint32_t knob_index);
+
+/*
+Sets the knob type into the settings using one 64 bit unsigned int and one 8 bit
+*/
 void Settings_SetKnobType(mode_settings_t *settings, uint32_t knob_index, uint32_t value);
 
+/*
+Checks whether the EEPROM needs updating by comparing the value in the EEPROM with PROGD_FLAG
+*/
 bool Settings_EEPROM_is_programmed();
-
-void Settings_StartDFUMode();
 
 #endif /* SETTINGS_H_ */

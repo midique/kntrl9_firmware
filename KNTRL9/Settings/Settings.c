@@ -11,9 +11,6 @@
 
 eevars_t EEMEM eevars;
 
-// TODO don't add the two bytes for SYSEX here
-//uint8_t settings_array[SETTINGS_SYSEX_SIZE];
-
 uint8_t Settings_GetDefaultTemplateColor(uint8_t template_index)
 {
 	return template_index * 114 / NUM_TEMPLATES;
