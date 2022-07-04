@@ -128,7 +128,7 @@ uint16_t MIDI_Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val
 }
 
 /* Sends a MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-127 (7 bits) */
-uint16_t MIDI_SendCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
+uint16_t MIDI_SendCC(uint8_t channel, int8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	if (control_number < 0) return 0;
 	
