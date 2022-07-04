@@ -1,18 +1,4 @@
-*IMPORTANT*
-This code has been offered to Ampersand for a job application. This is actual production code.
-
-THIS CODE MAY NOT BE COPIED, PUBLISHED OR USED FOR ANY PURPOSE OTHER THAN TO EVALUATE MY CODING SKILLS!
-
-AFTER EVALUATING, PLEASE DELETE THIS CODE FROM ALL DEVICES.
-
-If you would like to see the code working, I will happily show it in person.
-
-Feedback is of course very much welcome :)
-
-This code is a living document, is made and maintained by me (Koen Schepens) alone and is due for refactoring. However, since I'm close to release, a full feature stop 
-is active. A refactoring round is planned after the first release.
-
-For the same reason, not all code has been properly documented. When working in a team I tend to document my code better.
+This code is a living document.
 
 *Programming and debugging instructions*
 

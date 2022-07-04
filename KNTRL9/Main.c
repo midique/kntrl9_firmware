@@ -376,15 +376,19 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			// TODO CONFIRM
 			StartDFUMode();
 			break;
-		case 0x72:
-			// Goodbye
-			kntrl9.machine_state = STATE_ABLETON_EXIT;
+		case 0x70:
+			// Send firmware version
+			MIDI_DumpInteger(FIRMWARE_VERSION);
 			break;
 		case 0x71:
 			// Dump most significant bits first
 			MIDI_DumpSettings(SETTINGS_READ_MODE_MSB);
 			// Dump least significant bit
 			MIDI_DumpSettings(SETTINGS_READ_MODE_LSB);
+			break;
+		case 0x72:
+			// Goodbye
+			kntrl9.machine_state = STATE_ABLETON_EXIT;
 			break;
 		default:
 			// Received an identity request from Ableton. This means we should send a response and start Ableton mode
@@ -409,7 +413,6 @@ void Handle_CC(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, ui
 {
 	//MSB Control Change 0, value 0
 	//LSB Control Change 32, value 0
-
 	if (possible_bank_change)
 	{
 		if (data1 == 0xB0 && data2 == 0x20 && data3 == 0)

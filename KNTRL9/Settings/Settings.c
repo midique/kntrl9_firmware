@@ -137,6 +137,8 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		uint8_t midi_identifier = knob_index + ((knob_index / 32) * 5);
 		
 		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
+		mode_settings.knob_settings[knob_index].valMin = 0;
+		mode_settings.knob_settings[knob_index].valMax = 0x6d;
 		mode_settings.knob_settings[knob_index].channel = cc_channel;
 	}
 	

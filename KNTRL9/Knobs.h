@@ -16,7 +16,7 @@
 
 #define HISTORY_SIZE 12 /**< The size of the history that will be tracked per knob. If this value is > 1, a moving average will be used over this amount of values. When this value is 1, the values will be sent directly. */
 
-// The diff that triggers a knob change (+/-) when using moving average
+// The diff that triggers a knob change (+/-) when using "moving" average
 #define KNOB_MOVING_AVERAGE_DIFF_THRESHOLD 2.8
 
 // The diff that triggers a knob change (+/-) - OLD PCB: 6, NEW PCB: 3

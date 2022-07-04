@@ -60,28 +60,26 @@ void _SendNRPN(uint8_t channel, uint8_t MSB, uint8_t LSB, uint8_t valMSB, uint8_
 		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent3);
 		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent4);
 	}
-	else
-	{
-		HAL_USART_Transmit(MIDIEvent1.Event);
-		HAL_USART_Transmit(MIDIEvent1.Data1);
-		HAL_USART_Transmit(MIDIEvent1.Data2);
-		HAL_USART_Transmit(MIDIEvent1.Data3);
 
-		HAL_USART_Transmit(MIDIEvent2.Event);
-		HAL_USART_Transmit(MIDIEvent2.Data1);
-		HAL_USART_Transmit(MIDIEvent2.Data2);
-		HAL_USART_Transmit(MIDIEvent2.Data3);
+	HAL_USART_Transmit(MIDIEvent1.Event);
+	HAL_USART_Transmit(MIDIEvent1.Data1);
+	HAL_USART_Transmit(MIDIEvent1.Data2);
+	HAL_USART_Transmit(MIDIEvent1.Data3);
 
-		HAL_USART_Transmit(MIDIEvent3.Event);
-		HAL_USART_Transmit(MIDIEvent3.Data1);
-		HAL_USART_Transmit(MIDIEvent3.Data2);
-		HAL_USART_Transmit(MIDIEvent3.Data3);
+	HAL_USART_Transmit(MIDIEvent2.Event);
+	HAL_USART_Transmit(MIDIEvent2.Data1);
+	HAL_USART_Transmit(MIDIEvent2.Data2);
+	HAL_USART_Transmit(MIDIEvent2.Data3);
 
-		HAL_USART_Transmit(MIDIEvent4.Event);
-		HAL_USART_Transmit(MIDIEvent4.Data1);
-		HAL_USART_Transmit(MIDIEvent4.Data2);
-		HAL_USART_Transmit(MIDIEvent4.Data3);
-	}
+	HAL_USART_Transmit(MIDIEvent3.Event);
+	HAL_USART_Transmit(MIDIEvent3.Data1);
+	HAL_USART_Transmit(MIDIEvent3.Data2);
+	HAL_USART_Transmit(MIDIEvent3.Data3);
+
+	HAL_USART_Transmit(MIDIEvent4.Event);
+	HAL_USART_Transmit(MIDIEvent4.Data1);
+	HAL_USART_Transmit(MIDIEvent4.Data2);
+	HAL_USART_Transmit(MIDIEvent4.Data3);
 }
 
 void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
@@ -103,13 +101,11 @@ void _SendCCMessage(uint8_t channel, uint8_t control_number, uint8_t val)
 	{
 		MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &MIDIEvent);
 	}
-	else
-	{
-		HAL_USART_Transmit(MIDIEvent.Event);
-		HAL_USART_Transmit(MIDIEvent.Data1);
-		HAL_USART_Transmit(MIDIEvent.Data2);
-		HAL_USART_Transmit(MIDIEvent.Data3);
-	}
+
+	HAL_USART_Transmit(MIDIEvent.Event);
+	HAL_USART_Transmit(MIDIEvent.Data1);
+	HAL_USART_Transmit(MIDIEvent.Data2);
+	HAL_USART_Transmit(MIDIEvent.Data3);
 }
 
 /* Sends a 14 bit MIDI CC command. Accepts a value 0-1023 (10 bits) and sends out a value from 0-16383 (14 bits), or to be more
@@ -154,7 +150,7 @@ uint16_t MIDI_SendNRPN(uint8_t channel, uint8_t msb, uint8_t lsb, uint16_t val, 
 
 	if (val == last_sent_value) return val;
 	
-	_SendNRPN(channel, msb, lsb, (uint8_t)(val & 0x3F80) >> 7, val & 0x007F);
+	_SendNRPN(channel, msb, lsb, (uint16_t)(val & 0x3F80) >> 7, val & 0x007F);
 	
 	if(HAL_USBIsConnected()) MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
 	
@@ -167,28 +163,11 @@ virtual_cable: The virtual cable to use (0-7)
 sysex: pointer to a sysex message array
 length: length of the sysex message array
 */
-//uint8_t MIDI_DumpSettings(uint8_t virtual_cable, kntrl9_t *ptrKntrl9)
-//{
-//uint8_t error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, (const uint8_t*)ptrKntrl9, sizeof(kntrl9_t));
-//MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
-//
-//if (error > 0) LedManager_Display_Error(error % 256, 1000);
-//
-//return error;
-//}
-
-
-/**
-Sends a sysex command over a virtual cable
-virtual_cable: The virtual cable to use (0-7)
-sysex: pointer to a sysex message array
-length: length of the sysex message array
-*/
 uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint32_t length)
 {
 	uint8_t error = 0;
 	
-	if(HAL_USBIsConnected()) 
+	if(HAL_USBIsConnected())
 	{
 		error = MIDI_Device_SendSysex(&KNTRL9_MIDI_Interface, sysex, length);
 		MIDI_Device_Flush(&KNTRL9_MIDI_Interface);
@@ -291,14 +270,43 @@ uint8_t GetByte(uint8_t *b, uint8_t read_mode)
 	}
 }
 
+bool MIDI_DumpInteger(uint32_t integer)
+{
+	// Dump integer over MIDI DIN is not supported yet
+	if(!HAL_USBIsConnected()) return false;
+	
+	uint8_t error;
+	uint16_t size = sizeof(uint32_t);
+	
+	MIDI_EventPacket_t midiPacket = {
+		.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE),
+		.Data1 = 0xF0, //< Start SYSEX
+		.Data2 = 0x70, //< Meaning int Dump
+		.Data3 = (integer >> 7) & 0x7F, //< MSB
+	};
+
+	error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
+
+	if (error != ENDPOINT_RWSTREAM_NoError) return false;
+
+	midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
+		midiPacket.Data1 = integer & 0x7F; //< LSB
+		midiPacket.Data2 = 0xF7; //< End SYSEX
+		midiPacket.Data3 = 0; //< Not used
+	
+	error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
+
+	if (error != ENDPOINT_RWSTREAM_NoError) return false;
+}
+
 /*
 Dumps all settings into a SYSEX message
 
 read_mode
-	One of the available read modes:
-	SETTINGS_READ_MODE_MSB = Read only the most significant bits
-	SETTINGS_READ_MODE_LSB = Read only the least significant bits
-	SETTINGS_READ_MODE_NORMAL = Read all data
+One of the available read modes:
+SETTINGS_READ_MODE_MSB = Read only the most significant bits
+SETTINGS_READ_MODE_LSB = Read only the least significant bits
+SETTINGS_READ_MODE_NORMAL = Read all data
 */
 bool MIDI_DumpSettings(uint8_t read_mode)
 {

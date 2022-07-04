@@ -1,9 +1,9 @@
 /*
- * Mode_Ableton.c
- *
- * Created: 8/1/2020 07:28:23
- *  Author: Koen
- */ 
+* Mode_Ableton.c
+*
+* Created: 8/1/2020 07:28:23
+*  Author: Koen
+*/
 
 #include "Mode_Ableton.h"
 
@@ -11,11 +11,13 @@ void mode_ableton_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val
 {
 	if (ptrKntrl9->live_channel < 0) return;
 	
-	// 14 bits expects a value between 0-1024.
-	//ptrKnob->last_sent_value = MIDI_Send14BitsCC(ptrKntrl9->live_channel, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+	if (ptrKnob->ptrKnobSettings->valMin != 0 || ptrKnob->ptrKnobSettings->valMax != 0)
+	{
+		// Scale the value to be between val2 and val3
+		val = (ptrKnob->ptrKnobSettings->valMin * 8) + ((((ptrKnob->ptrKnobSettings->valMax * 8) - (ptrKnob->ptrKnobSettings->valMin * 8)) / MAX_ADC_VALUE) * val);
+	}
 	
 	ptrKnob->last_sent_value = MIDI_Send14BitsCC(7, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
-	//ptrKnob->last_sent_value = MIDI_SendCC(7, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 }
 
 void mode_ableton_handle_button_release(kntrl9_t *ptrKntrl9, button_t *ptrButton)
@@ -58,10 +60,10 @@ void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint
 {
 	if (ptrKntrl9->live_channel < 0) return;
 	
-	if ((data1 & ptrKntrl9->live_channel) == ptrKntrl9->live_channel 
-		&& data2 >= LED_START_CC_IDENTIFIER 
-		&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS 
-		&& data3 < 128)
+	if ((data1 & ptrKntrl9->live_channel) == ptrKntrl9->live_channel
+	&& data2 >= LED_START_CC_IDENTIFIER
+	&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
+	&& data3 < 128)
 	{
 		LedManager_Set_AbletonColorIndex(0, data2 - LED_START_CC_IDENTIFIER, data3, false);
 	}

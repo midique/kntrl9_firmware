@@ -24,7 +24,6 @@ typedef struct
 	uint16_t last_read_value; /**< The last read (raw) value from the ADC */
 	
 	uint8_t value_history_index;
-	uint16_t value_history[HISTORY_SIZE];
 	uint16_t value_history_sum; /**< The sum of all values in the array */
 	uint8_t value_history_size; /**< The active size of the array. 0 means there are no (current) values in the array (for instance when the device is reset) */
 	uint16_t value_average;

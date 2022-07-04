@@ -49,6 +49,9 @@ uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint32_t length);
 uint16_t MIDI_SendNRPN(uint8_t channel, uint8_t msb, uint8_t lsb, uint16_t val, uint16_t last_sent_value);
 bool MIDI_DumpSettings(uint8_t data_type);
 
+/* Dumps an integer in a sysex message */
+bool MIDI_DumpInteger(uint32_t integer);
+
 void EVENT_USB_Device_Connect(void);
 void EVENT_USB_Device_Disconnect(void);
 void EVENT_USB_Device_ConfigurationChanged(void);

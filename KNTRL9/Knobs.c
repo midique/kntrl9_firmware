@@ -52,9 +52,9 @@ void Knobs_ResetReadings(knob_t *ptrKnob, float newValue)
 	ptrKnob->value_average = newValue;
 }
 
+/* Performs HISTORY_SIZE readings and returns the average. This is not a moving average but the readings have proved to be fast enough to do it like this. */
 float Knobs_GetValueAverage(knob_t *ptrKnob, uint16_t newValue)
 {
-	// Otherwise use smooth operation moving average
 	ptrKnob->value_history_sum = newValue;
 							
 	for (uint8_t i = 1; i < HISTORY_SIZE; i++)
