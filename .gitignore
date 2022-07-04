@@ -13,6 +13,10 @@
 
 *.suo
 *.user
+*.hex
+*.elf
+*.srec
+
 KNTRL9/Debug/
 KNTRL9/Release/
 packages/
