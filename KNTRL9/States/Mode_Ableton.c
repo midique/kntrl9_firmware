@@ -9,43 +9,39 @@
 
 void mode_ableton_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 {
-	if (ptrKntrl9->live_channel < 0) return;
-	
 	if (ptrKnob->ptrKnobSettings->valMin != 0 || ptrKnob->ptrKnobSettings->valMax != 0)
 	{
 		// Scale the value to be between val2 and val3
 		val = (ptrKnob->ptrKnobSettings->valMin * 8) + ((((ptrKnob->ptrKnobSettings->valMax * 8) - (ptrKnob->ptrKnobSettings->valMin * 8)) / MAX_ADC_VALUE) * val);
 	}
 	
-	ptrKnob->last_sent_value = MIDI_Send14BitsCC(7, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
+	ptrKnob->last_sent_value = MIDI_Send14BitsCC(LIVE_CHANNEL, ptrKnob->ptrKnobSettings->val1, val, ptrKnob->last_sent_value);
 }
 
 void mode_ableton_handle_button_release(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
-	if (ptrKntrl9->live_channel < 0) return;
-
-	if(ptrButton->midi_cc_identifier >= 0)
-	{
-		//button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 0, button.last_sent_value);
-		ptrButton->last_sent_value = MIDI_SendCC(7, ptrButton->midi_cc_identifier, 0, ptrButton->last_sent_value);
-	}
+	MIDI_SendCC(LIVE_CHANNEL, ptrButton->midi_cc_identifier, 0, 1023);
+	
+	//if(ptrButton->midi_cc_identifier >= 0)
+	//{
+		////button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 0, button.last_sent_value);
+	//}
 }
 
 void mode_ableton_handle_button_press(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
-	if (ptrKntrl9->live_channel < 0) return;
+	MIDI_SendCC(LIVE_CHANNEL, ptrButton->midi_cc_identifier, 1023, 0);
 
-	if(ptrButton->midi_cc_identifier >= 0)
-	{
-		//SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
-		//button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 127, button.last_sent_value);
-		ptrButton->last_sent_value = MIDI_SendCC(7, ptrButton->midi_cc_identifier, 127, ptrButton->last_sent_value);
-	}
+	//if(ptrButton->midi_cc_identifier >= 0)
+	//{
+		////SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
+		////button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 127, button.last_sent_value);
+	//}
 }
 
 void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 {
-	if (ptrKntrl9->live_channel < 0) return;
+	//if (ptrKntrl9->live_channel < 0) return;
 	
 	// *** GOODBYE
 	// Received an Ableton goodbye message
@@ -58,9 +54,9 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 
 void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	if (ptrKntrl9->live_channel < 0) return;
+	//if (ptrKntrl9->live_channel < 0) return;
 	
-	if ((data1 & ptrKntrl9->live_channel) == ptrKntrl9->live_channel
+	if ((data1 & LIVE_CHANNEL) == LIVE_CHANNEL
 	&& data2 >= LED_START_CC_IDENTIFIER
 	&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
 	&& data3 < 128)
@@ -71,7 +67,7 @@ void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint
 
 void mode_ableton_init(kntrl9_t *ptrKntrl9)
 {
-	ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(ptrKntrl9->live_channel);
+	ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(LIVE_CHANNEL);
 	Button_Apply_Settings(ptrKntrl9->buttons, ptrKntrl9->mode_settings);
 
 }

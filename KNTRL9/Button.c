@@ -42,8 +42,16 @@ void Button_Apply_Settings(button_t *ptrButtons, mode_settings_t mode_settings)
 {
 	for(uint8_t button_index = 0; button_index < NUM_BUTTONS; button_index++)
 	{
-		ptrButtons[button_index].midi_channel = mode_settings.button_settings[button_index].channel;
-		ptrButtons[button_index].midi_cc_identifier = mode_settings.button_settings[button_index].val1;
+		if (button_index == SHIFT_BUTTON_INDEX)
+		{
+			ptrButtons[button_index].midi_channel = 0;
+			ptrButtons[button_index].midi_cc_identifier = -1;
+		}
+		else
+		{
+			ptrButtons[button_index].midi_channel = mode_settings.button_settings[button_index].channel;
+			ptrButtons[button_index].midi_cc_identifier = mode_settings.button_settings[button_index].val1;
+		}
 	}
 }
 

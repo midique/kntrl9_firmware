@@ -12,7 +12,7 @@
 #include <stdbool.h>
 
 /* Change this to update to a new EEPROM version (resetting and thus deleting all EEPROM data) */
-#define PROGD_FLAG 42
+#define PROGD_FLAG 45
 /* The firmware version (update on every release!) */
 #define FIRMWARE_VERSION 1
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
@@ -21,6 +21,8 @@
 #define NUM_TEMPLATES 5
 /* The amount of user selectable modes */
 #define NUM_SELECTABLE_MODES 2
+
+#define LIVE_CHANNEL 7
 
 /* The number of knobs and faders. */
 #define NUM_KNOBS 9*4

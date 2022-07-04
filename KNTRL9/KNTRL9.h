@@ -12,7 +12,7 @@ typedef struct
 	uint8_t current_state : 1; /**< The current state: BUTTON_STATE_RELEASED or BUTTON_STATE_PRESSED. */
 	uint8_t last_state : 1; /**< The previous state: BUTTON_STATE_RELEASED or BUTTON_STATE_PRESSED. */
 	knob_settings_t *ptrSettings; /**< Pointer to the MIDI settings of this button */
-	int8_t midi_cc_identifier : 7; /**< The attached MIDI CC identifier for the MIDI message fired when button is released (or -1 when no MIDI CC event). */
+	int8_t midi_cc_identifier : 8; /**< The attached MIDI CC identifier for the MIDI message fired when button is released (or -1 when no MIDI CC event). */
 	uint8_t midi_channel : 7; /**< The attached MIDI CC channel, fired when button is released. */
 	bool event_flag : 1; /**< Flag to indicate some event happened and action should be taken. */
 	uint8_t type : 2; /**< Type of button: RIGHT_BUTTON_INDEX, LEFT_BUTTON_INDEX, SHIFT_BUTTON_INDEX. */
@@ -48,7 +48,7 @@ typedef struct
 	int8_t template_index; //< The currently active template for manual mode
 	int8_t selected_template_index; //< The selected template for manual mode
 	uint8_t state;
-	int8_t live_channel;
+	//int8_t live_channel;
 	uint16_t timer;
 	bool ableton_active; //< Indicates whether Ableton is active and can be used/selected
 	uint8_t ableton_color_indexes[NUM_LEDS];

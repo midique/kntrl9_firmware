@@ -246,13 +246,11 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 	// Received the Ableton template with the channel
 	if(memcmp(ptrBuffer, LIVE_TEMPLATE_SYSEX, 6) == 0)
 	{
-		ptrKntrl9->live_channel = ptrBuffer[6];
-
 		// Update the channel in the sysex to send back
-		LIVE_TEMPLATE_SYSEX[6] = (uint8_t)ptrKntrl9->live_channel;
+		LIVE_TEMPLATE_SYSEX[6] = (uint8_t)LIVE_CHANNEL;
 
 		// Send template back for script to initialize
-		uint8_t error = MIDI_SendSysex(ptrKntrl9->live_channel, LIVE_TEMPLATE_SYSEX, 8);
+		uint8_t error = MIDI_SendSysex(LIVE_CHANNEL, LIVE_TEMPLATE_SYSEX, 8);
 			
 		if(error != ENDPOINT_RWSTREAM_NoError)
 		{
@@ -490,7 +488,7 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			
 			// TODO: In case something changed in Ableton, get the LED values from there as well?
 			
-			ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(ptrKntrl9->live_channel);
+			ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(LIVE_CHANNEL);
 			Button_Apply_Settings(ptrKntrl9->buttons, kntrl9.mode_settings);
 			
 			timerHandler = NULL;
@@ -601,7 +599,7 @@ int main(void)
 	
 	kntrl9.machine_state = STATE_MANUAL_INIT;
 	kntrl9.selected_state = STATE_MANUAL_INIT;
-	kntrl9.live_channel = -1; /*< Live channel not known yet. */
+	//kntrl9.live_channel = -1; /*< Live channel not known yet. */
 
 	GlobalInterruptEnable();
 	

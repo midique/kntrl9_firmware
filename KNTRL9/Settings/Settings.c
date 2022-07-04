@@ -61,11 +61,11 @@ void Settings_Init(bool reset_to_factory_defaults)
 			{
 				if(button_index == SHIFT_BUTTON_INDEX)
 				{
-					mode_settings.button_settings[button_index].val1 = -1;
-					mode_settings.button_settings[button_index].val2 = -1;
+					mode_settings.button_settings[button_index].val1 = 0;
+					mode_settings.button_settings[button_index].val2 = 0;
 					mode_settings.button_settings[button_index].valMin = 0;
 					mode_settings.button_settings[button_index].valMax = 0;
-					mode_settings.button_settings[button_index].channel = -1;
+					mode_settings.button_settings[button_index].channel = 0;
 				}
 				else
 				{
