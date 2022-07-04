@@ -24,7 +24,7 @@ void mode_manual_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 		int16_t valMin = ptrKnob->ptrKnobSettings->valMin / 127.0 * 1023.0;
 		int16_t valMax = ptrKnob->ptrKnobSettings->valMax / 127.0 * 1023.0;
 		
-		val = (valMin+((valMax-valMin) * (float)val/1024.0));
+		val = (valMin+((valMax-valMin) * (float)val/1023.0));
 	}
 
 	switch(ptrKnob->midi_message_type)
