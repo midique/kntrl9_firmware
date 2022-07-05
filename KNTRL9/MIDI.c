@@ -113,7 +113,7 @@ precise, 2 x 7 bits values */
 uint16_t MIDI_Send14BitsCC(uint8_t channel, uint8_t control_number, uint16_t val, uint16_t last_sent_value)
 {
 	// Value should now be between 0x0000 and 0x3FFF
-	val = (val / (float)1023.0) * MAX_CC_VALUE;
+	val = (val / (float)1023.0) * MAX_14_BIT_CC_VALUE;
 	
 	if (val == last_sent_value) return val;
 	
@@ -132,8 +132,7 @@ uint16_t MIDI_SendCC(uint8_t channel, int8_t control_number, uint16_t val, uint1
 {
 	if (control_number < 0) return 0;
 	
-	val = val / 8;
-	val = val > 127 ? 127 : val;
+	val = (val / (float)1023.0) * MAX_CC_VALUE;
 	
 	if (val == last_sent_value) return val;
 	
@@ -378,6 +377,83 @@ bool MIDI_DumpSettings(uint8_t read_mode)
 	
 	return true;
 }
+////
+/////*
+////Dumps all settings into a SYSEX message
+////
+////read_mode
+////One of the available read modes:
+////SETTINGS_READ_MODE_MSB = Read only the most significant bits
+////SETTINGS_READ_MODE_LSB = Read only the least significant bits
+////SETTINGS_READ_MODE_NORMAL = Read all data
+////*/
+////bool MIDI_DumpEEPRomObject(uint8_t read_mode, uint8_t *data, uint16_t size)
+////{
+	////// Dump settings over MIDI DIN is not supported yet
+	////if(!HAL_USBIsConnected()) return false;
+	////
+	////uint8_t error;
+	////int32_t bytesLeft = size;
+	////
+	////// The first packet will contain data about the size
+	////MIDI_EventPacket_t midiPacket = {
+		////.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE),
+		////.Data1 = 0xF0, // Start SYSEX
+		////.Data2 = 0x71 + read_mode, // Meaning Dump
+		////.Data3 = size & 0x7F,
+	////};
+	////
+	////error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
+	////
+	////// Go through each byte of the settings EEPROM
+	////// Cut into chunks of 3 bytes each
+	////for(uint16_t i = 0; i <= size; i+=3)
+	////{
+		////bytesLeft = size - i;
+		////
+		////// TODO This can be done smarter (however, this is very readable)
+		////if(bytesLeft >= 3)
+		////{
+			////midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE);
+			////midiPacket.Data1 = GetByte((uint8_t *)i, read_mode);
+			////midiPacket.Data2 = GetByte((uint8_t *)(i+1), read_mode);
+			////midiPacket.Data3 = GetByte((uint8_t *)(i+2), read_mode);
+		////}
+		////else if(bytesLeft == 2)
+		////{
+			////midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_3BYTE);
+			////midiPacket.Data1 = GetByte((uint8_t *)i, read_mode);
+			////midiPacket.Data2 = GetByte((uint8_t *)(i+1), read_mode);
+			////midiPacket.Data3 = 0xF7;
+		////}
+		////else if(bytesLeft == 1)
+		////{
+			////midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
+			////midiPacket.Data1 = GetByte((uint8_t *)i, read_mode);
+			////midiPacket.Data2 = 0xF7;
+			////midiPacket.Data3 = 0;
+		////}
+		////else if(bytesLeft == 0)
+		////{
+			////midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_1BYTE);
+			////midiPacket.Data1 = 0xF7;
+			////midiPacket.Data2 = 0;
+			////midiPacket.Data3 = 0;
+		////}
+		////
+		////error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
+	////}
+////
+	////if (!(Endpoint_IsReadWriteAllowed()))
+	////{
+		////Endpoint_ClearIN();
+	////}
+	////
+	////if (error != ENDPOINT_RWSTREAM_NoError) return false;
+	////
+	////return true;
+////}
+
 
 bool MIDI_SendIdentityResponse()
 {

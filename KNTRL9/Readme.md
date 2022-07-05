@@ -1,6 +1,6 @@
 This code is a living document.
 
-*Programming and debugging instructions*
+# Programming and debugging instructions
 
 There are three different programmers that I use:
 - The Atmel ICE using ISP (-catmelice_isp -Pusb). JTAG can also be used for debugging using Microchip Studio.
@@ -8,7 +8,7 @@ There are three different programmers that I use:
 - An arduino with the Arduino as ISP bootloader (-carduino -PCOM? / -cstk500v1 -PCOM?) 
 - The bootloader that comes with the atmega using Flip (-p m32u4 -cflip1 -Pusb)
 
-*ATMega bootloader*
+## ATMega bootloader
 When using the ATMega bootloader, you can program the KNTRL9 over USB directly without the need for a programmer. Before programming, you need to enter the bootloader by 
 sending the following MIDI SYSEX command (using Pocket MIDI for instance):
 
@@ -22,15 +22,15 @@ OutputDirectory: "C:\Users\Koen\iCloudDrive\Documents\Midique\Code\KNTRL9\KNTRL9
  
 avrdude -v -patmega32u4 -carduino -PCOM5 -U flash:w:"$(OutputDirectory)\KNTRL9.hex":i -b19200
 
-*Write executable*
+## Write executable
 avrdude -v -patmega32u4 -carduino -PCOM9 -U flash:w:"$(OutputDirectory)\KNTRL9.hex":i -b19200
 avrdude -v -patmega32u4 -carduino -PCOM9 -U flash:w:"C:\Users\Koen\Documents\Midique\Code\kntrl9_c\KNTRL9\Release\KNTRL9.hex":i -b19200
 avrdude -v -p m32u4 -cflip1 -Pusb -U flash:w:"C:\Users\Koen\Documents\Midique\Code\kntrl9_c\KNTRL9\Release\KNTRL9.hex":i -b19200
 
-*Write EEPROM*
+## Write EEPROM
 avrdude -v -patmega32u4 -carduino -PCOM9 -U eeprom:w:"$(OutputDirectory)\KNTRL9.eep":i -b19200
 
-*Write bootloader using ICE*
+## Write bootloader using ICE
 1. You first have to set the lock bits to allow writing to the boot sector
 avrdude -catmelice -p m32u4 -B 8 -u -e -U lock:w:0xF3:m -v
 
@@ -47,7 +47,7 @@ Finally upload the normal program (over USB!)
 
 Or... all in one go:
 avrdude -v -patmega32u4 -catmelice -Pusb -Uflash:w:"C:\Users\Koen\Documents\Midique\Code\kntrl9_c\KNTRL9\bootloaders\ATMega32U4-usbdevice_dfu-1_0_0.hex":i -b19200 -Ulock:w:0x0F:m 
-*Write bootloader using arduino ISP*
+## Write bootloader using arduino ISP
 When using ISP, the ICE seems not to be working. In this case use the Arduino with ISP loaded.
 
 avrdude -cstk500v1 -PCOM3 -pm32u4 -b19200 -U lfuse:w:0xFF:m 	-U hfuse:w:0x11:m 	-U efuse:w:0xF8:m
@@ -60,7 +60,7 @@ avrdude: safemode: hfuse reads as D0
 avrdude: safemode: efuse reads as CB
 avrdude: safemode: Fuses OK (E:CB, H:D0, L:FF)
 
-*Reading fuses*
+## Reading fuses
 Read fuses using ICE
 avrdude -v -patmega32u4 -catmelice -Pusb -U efuse:r:-:i -U lfuse:r:-:i -U hfuse:r:-:i -U lock:r:-:iRead fuses using Arduino
 avrdude -v -patmega32u4 -carduino -PCOM3 -U efuse:r:-:i -U lfuse:r:-:i -U hfuse:r:-:i -U lock:r:-:i -b19200Output should be:avrdude: safemode: lfuse reads as 5E
@@ -74,10 +74,16 @@ hexmate "C:\Users\Koen\OneDrive\Documents\Midique\Code\kntrl9_c\KNTRL9\bootloade
 
 avrdude -p m32u4 -cflip1 -Pusb
 
-FUSES
+##Fuses
 avrdude -v -patmega32u4 -catmelice -Pusb -U lfuse:w:0xFF:m 	-U hfuse:w:0x11:m 	-U efuse:w:0xF8:m
 As found on 13.3.2022
 -U lfuse:w:0x5E:m 	-U hfuse:w:0x91:m 	-U efuse:w:0xF3:m 
 
 Lock op bootloader
  -U lock:w:0xCF:m 
+
+#Version history
+The version number exists of two bytes with a max capacity of 7 bits each. Left is the major version number and right is the minor. It can be found in Settings.h as FIRMWARE_VERSION_MINOR and FIRMWARE_VERSION_MAJOR.
+
+0.01    Koen Schepens   1-7-2022    Initial version
+0.02    Koen Schepens   5-7-2022    Added version number and corresponding sysex method. Enabled simultaneous use of MIDI DIN and USB.

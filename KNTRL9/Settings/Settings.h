@@ -13,8 +13,8 @@
 
 /* Change this to update to a new EEPROM version (resetting and thus deleting all EEPROM data) */
 #define PROGD_FLAG 45
-/* The firmware version (update on every release!) */
-#define FIRMWARE_VERSION_MINOR 0x01
+/* The firmware version (update on every release!) MAX 7 bits each!! */
+#define FIRMWARE_VERSION_MINOR 0x02
 #define FIRMWARE_VERSION_MAJOR 0x00
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
@@ -24,6 +24,10 @@
 #define NUM_SELECTABLE_MODES 2
 
 #define LIVE_CHANNEL 7
+
+#define MAX_CC_VALUE 0x3F /*< Max 7 bit CC value */
+#define MAX_14_BIT_CC_VALUE 0x3FFF /*< Max 14 bit CC value */
+#define MAX_NRPN_VALUE 0x3FFF /*< Max NRPN value */
 
 /* The number of knobs and faders. */
 #define NUM_KNOBS 9*4

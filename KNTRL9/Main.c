@@ -379,6 +379,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			MIDI_DumpFirmwareVersion(FIRMWARE_VERSION_MAJOR, FIRMWARE_VERSION_MINOR);
 			break;
 		case 0x71:
+			// Dump all settings
 			// Dump most significant bits first
 			MIDI_DumpSettings(SETTINGS_READ_MODE_MSB);
 			// Dump least significant bit
@@ -388,6 +389,18 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			// Goodbye
 			kntrl9.machine_state = STATE_ABLETON_EXIT;
 			break;
+		////case 0x73:
+			////// Dump mode settings
+			////uint8_t template_index = (command & 0x0F) % NUM_TEMPLATES;
+			////
+			////uint16_t size = sizeof(mode_settings_t);
+			////uint8_t *ptrModeSettings = &eevars.settings.mode_settings[template_index];
+////
+			////// Dump most significant bits first
+			////MIDI_DumpEEPRomObject(SETTINGS_READ_MODE_MSB, ptrModeSettings, size);
+			////// Dump least significant bit
+			////MIDI_DumpEEPRomObject(SETTINGS_READ_MODE_LSB, ptrModeSettings, size);
+			////break;
 		default:
 			// Received an identity request from Ableton. This means we should send a response and start Ableton mode
 			if (sysexHandler != NULL)
@@ -487,7 +500,6 @@ void RunNormally(kntrl9_t *ptrKntrl9)
 			}
 			
 			// TODO: In case something changed in Ableton, get the LED values from there as well?
-			
 			ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(LIVE_CHANNEL);
 			Button_Apply_Settings(ptrKntrl9->buttons, kntrl9.mode_settings);
 			
