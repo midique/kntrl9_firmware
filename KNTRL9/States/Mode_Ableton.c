@@ -21,22 +21,11 @@ void mode_ableton_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val
 void mode_ableton_handle_button_release(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
 	MIDI_SendCC(LIVE_CHANNEL, ptrButton->midi_cc_identifier, 0, 1023);
-	
-	//if(ptrButton->midi_cc_identifier >= 0)
-	//{
-		////button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 0, button.last_sent_value);
-	//}
 }
 
 void mode_ableton_handle_button_press(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
 	MIDI_SendCC(LIVE_CHANNEL, ptrButton->midi_cc_identifier, 1023, 0);
-
-	//if(ptrButton->midi_cc_identifier >= 0)
-	//{
-		////SendCC(button.ptrSettings->cc_channel, button.ptrSettings->cc_id, button.ptrSettings->val2);
-		////button.last_sent_value = MIDI_SendCC(ptrKntrl9->live_channel, button.midi_cc_identifier, 127, button.last_sent_value);
-	//}
 }
 
 void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
@@ -54,8 +43,6 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 
 void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	//if (ptrKntrl9->live_channel < 0) return;
-	
 	if ((data1 & LIVE_CHANNEL) == LIVE_CHANNEL
 	&& data2 >= LED_START_CC_IDENTIFIER
 	&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
@@ -69,5 +56,4 @@ void mode_ableton_init(kntrl9_t *ptrKntrl9)
 {
 	ptrKntrl9->mode_settings = Settings_GetAbletonModeSettings(LIVE_CHANNEL);
 	Button_Apply_Settings(ptrKntrl9->buttons, ptrKntrl9->mode_settings);
-
 }

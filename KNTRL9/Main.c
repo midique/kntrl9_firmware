@@ -107,8 +107,8 @@ uint8_t SYSEX_IDENTITY_RESPONSE[16] =
 	SYSEX_PRODUCT_ID, /*< Model number */
 	0x00, /*< Model number */
 	0x00, /*< Model number */
-	FIRMWARE_VERSION, /*< Version number */
-	0x00, /*< Version number (v2: ignored) */
+	FIRMWARE_VERSION_MAJOR, /*< Version number major */
+	FIRMWARE_VERSION_MINOR, /*< Version number minor */
 	0x00, /*< Version number (v3: ignored) */
 	0x00, /*< Version number (v4: ignored) */
 	0xF7
@@ -250,7 +250,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 		LIVE_TEMPLATE_SYSEX[6] = (uint8_t)LIVE_CHANNEL;
 
 		// Send template back for script to initialize
-		uint8_t error = MIDI_SendSysex(LIVE_CHANNEL, LIVE_TEMPLATE_SYSEX, 8);
+		uint8_t error = MIDI_SendSysex(LIVE_TEMPLATE_SYSEX, 8);
 			
 		if(error != ENDPOINT_RWSTREAM_NoError)
 		{
@@ -376,7 +376,7 @@ void Handle_Sysex(kntrl9_t *ptrKntrl9, uint8_t *ptrBuffer, uint32_t sysex_messag
 			break;
 		case 0x70:
 			// Send firmware version
-			MIDI_DumpInteger(FIRMWARE_VERSION);
+			MIDI_DumpFirmwareVersion(FIRMWARE_VERSION_MAJOR, FIRMWARE_VERSION_MINOR);
 			break;
 		case 0x71:
 			// Dump most significant bits first

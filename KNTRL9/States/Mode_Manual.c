@@ -43,18 +43,18 @@ void mode_manual_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 
 void mode_manual_handle_button_release(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
-	//if(ptrButton->midi_cc_identifier >= 0)
-	//{
+	if(ptrButton->midi_cc_identifier >= 0)
+	{
 		MIDI_SendCC(ptrButton->midi_channel, ptrButton->midi_cc_identifier, 0, 1023);
-	//}
+	}
 }
 
 void mode_manual_handle_button_press(kntrl9_t *ptrKntrl9, button_t *ptrButton)
 {
-	//if(ptrButton->midi_cc_identifier >= 0)
-	//{
+	if(ptrButton->midi_cc_identifier >= 0)
+	{
 		MIDI_SendCC(ptrButton->midi_channel, ptrButton->midi_cc_identifier, 1023, 0);
-	//}
+	}
 }
 
 void mode_manual_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)

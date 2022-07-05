@@ -14,7 +14,8 @@
 /* Change this to update to a new EEPROM version (resetting and thus deleting all EEPROM data) */
 #define PROGD_FLAG 45
 /* The firmware version (update on every release!) */
-#define FIRMWARE_VERSION 1
+#define FIRMWARE_VERSION_MINOR 0x01
+#define FIRMWARE_VERSION_MAJOR 0x00
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
 /* The amount of templates (since, at time of writing, every mode holds about 124 bytes, take the amount of memory into account!) */
@@ -78,7 +79,6 @@ typedef struct {
 
 typedef struct {
 	uint16_t progd_flag;
-	uint8_t firmware_version;
 	int8_t last_known_mode_index; //< The saved mode index
 	uint8_t brightness; //< Brightness of the LEDs
 } global_settings_t;

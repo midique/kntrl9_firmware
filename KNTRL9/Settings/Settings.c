@@ -28,7 +28,6 @@ void Settings_Init(bool reset_to_factory_defaults)
 		settings_t _settings = {
 			.global_settings = {
 				.progd_flag = PROGD_FLAG,
-				.firmware_version = FIRMWARE_VERSION,
 				.last_known_mode_index = 0,
 				.brightness = 127
 			}

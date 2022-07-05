@@ -165,7 +165,7 @@ virtual_cable: The virtual cable to use (0-7)
 sysex: pointer to a sysex message array
 length: length of the sysex message array
 */
-uint8_t MIDI_SendSysex(uint8_t virtual_cable, uint8_t *sysex, uint32_t length)
+uint8_t MIDI_SendSysex(uint8_t *sysex, uint32_t length)
 {
 	uint8_t error = 0;
 	
@@ -272,19 +272,18 @@ uint8_t GetByte(uint8_t *b, uint8_t read_mode)
 	}
 }
 
-bool MIDI_DumpInteger(uint32_t integer)
+bool MIDI_DumpFirmwareVersion(uint8_t major, uint8_t minor)
 {
 	// Dump integer over MIDI DIN is not supported yet
 	if(!HAL_USBIsConnected()) return false;
 	
 	uint8_t error;
-	uint16_t size = sizeof(uint32_t);
 	
 	MIDI_EventPacket_t midiPacket = {
 		.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_START_3BYTE),
 		.Data1 = 0xF0, //< Start SYSEX
-		.Data2 = 0x70, //< Meaning int Dump
-		.Data3 = (integer >> 7) & 0x7F, //< MSB
+		.Data2 = 0x70, //< Firmware dump
+		.Data3 = major & 0x7F, //< Major
 	};
 
 	error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
@@ -292,13 +291,15 @@ bool MIDI_DumpInteger(uint32_t integer)
 	if (error != ENDPOINT_RWSTREAM_NoError) return false;
 
 	midiPacket.Event = MIDI_EVENT(0, MIDI_COMMAND_SYSEX_END_2BYTE);
-		midiPacket.Data1 = integer & 0x7F; //< LSB
+		midiPacket.Data1 = minor & 0x7F; //< Minor
 		midiPacket.Data2 = 0xF7; //< End SYSEX
 		midiPacket.Data3 = 0; //< Not used
 	
 	error = MIDI_Device_SendEventPacket(&KNTRL9_MIDI_Interface, &midiPacket);
 
 	if (error != ENDPOINT_RWSTREAM_NoError) return false;
+	
+	return true;
 }
 
 /*
@@ -380,5 +381,5 @@ bool MIDI_DumpSettings(uint8_t read_mode)
 
 bool MIDI_SendIdentityResponse()
 {
-	return MIDI_SendSysex(0, SYSEX_IDENTITY_RESPONSE, sizeof(SYSEX_IDENTITY_RESPONSE) / sizeof(uint8_t)) == ENDPOINT_RWSTREAM_NoError;
+	return MIDI_SendSysex(SYSEX_IDENTITY_RESPONSE, sizeof(SYSEX_IDENTITY_RESPONSE) / sizeof(uint8_t)) == ENDPOINT_RWSTREAM_NoError;
 }
