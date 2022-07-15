@@ -11,23 +11,10 @@
 
 void MIDI_Init()
 {
-	/** LUFA MIDI Class driver interface configuration and state information. This structure is
-	*  passed to all MIDI Class driver functions, so that multiple instances of the same class
-	*  within a device can be differentiated from one another.
-	*/
 }
 
 void _SendNRPN(uint8_t channel, uint8_t MSB, uint8_t LSB, uint8_t valMSB, uint8_t valLSB)
 {
-	// TODO Create buffer and use interrupt (this is just a test to check if sending MIDI over DIN works):
-	//while (!(UCSR1A & (1<<RXC1))); // Wait for TXC1 to come up
-	
-	//TODO
-	////HAL_USART_Transmit(MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE));
-	////HAL_USART_Transmit(MIDI_COMMAND_CONTROL_CHANGE | (channel & 0x0F));
-	////HAL_USART_Transmit(control_number);
-	////HAL_USART_Transmit(val > 127 ? 127 : val);
-	
 	MIDI_EventPacket_t MIDIEvent1 = {
 		MIDI_EVENT(0, MIDI_COMMAND_CONTROL_CHANGE),
 		MIDI_COMMAND_CONTROL_CHANGE | (channel & 0x0F),

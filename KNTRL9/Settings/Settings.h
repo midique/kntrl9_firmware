@@ -25,7 +25,7 @@
 
 #define LIVE_CHANNEL 7
 
-#define MAX_CC_VALUE 0x3F /*< Max 7 bit CC value */
+#define MAX_CC_VALUE 0x7F /*< Max 7 bit CC value */
 #define MAX_14_BIT_CC_VALUE 0x3FFF /*< Max 14 bit CC value */
 #define MAX_NRPN_VALUE 0x3FFF /*< Max NRPN value */
 

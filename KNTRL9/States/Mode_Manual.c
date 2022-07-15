@@ -16,9 +16,9 @@ void mode_manual_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 	// VALMAX   MaxRange     MaxRange
 	// CHANNEL	Channel		 Channel
 
-	// Value can range from 0 to 1024
+	// val can range from 0 to 1023 (The value that comes directly from the ADC)
 
-	if (ptrKnob->ptrKnobSettings->valMin != 0 || ptrKnob->ptrKnobSettings->valMax != 0)
+	if (ptrKnob->ptrKnobSettings->valMin != 0 || !(ptrKnob->ptrKnobSettings->valMax == 0 || ptrKnob->ptrKnobSettings->valMax == 127))
 	{
 		// Scale the value to be between valMin and valMax
 		int16_t valMin = ptrKnob->ptrKnobSettings->valMin / 127.0 * 1023.0;

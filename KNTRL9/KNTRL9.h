@@ -26,8 +26,8 @@ typedef struct
 	uint8_t value_history_index;
 	uint16_t value_history_sum; /**< The sum of all values in the array */
 	uint8_t value_history_size; /**< The active size of the array. 0 means there are no (current) values in the array (for instance when the device is reset) */
-	uint16_t value_average;
-	uint16_t previous_value_average;
+	float value_average;
+	float previous_value_average;
 	
 	knob_settings_t *ptrKnobSettings;
 	
