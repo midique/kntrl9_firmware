@@ -135,15 +135,8 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
 		mode_settings.knob_settings[knob_index].valMin = 0;
 		
-		if (knob_index >= 27)
-		{
-			// Faders get a max value of 0x6d to avoid > 0 dB
-			mode_settings.knob_settings[knob_index].valMax = 110;
-		}
-		else
-		{
-			mode_settings.knob_settings[knob_index].valMax = 127;
-		}
+		// Faders get a max value of 110 to avoid > 0 dB
+		mode_settings.knob_settings[knob_index].valMax = knob_index >= 27 ? 110 : 127;
 		
 		mode_settings.knob_settings[knob_index].channel = cc_channel;
 	}
