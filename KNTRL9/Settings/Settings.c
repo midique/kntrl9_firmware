@@ -150,7 +150,7 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 	led 0 **	led 1		led 2		led 3		led 4		led 5		led 6		led 7		led 8	
 	cc: 0x70	cc: 0x71	cc: 0x72	cc: 0x73	cc: 0x74	cc: 0x75	cc: 0x76	cc: 0x77	cc: 0x78
 	
-	* 0x20 is added to avoid overlap with knobs 0 - 3
+	* 0x20 is added to avoid overlap with knobs 0 - 31 using the formula: knob_index + (0x20 * (knob_index / 0x20))
 	** Determined by LED_START_CC_IDENTIFIER. Not actually saved in the settings
 	*/
 	
