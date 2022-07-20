@@ -122,6 +122,38 @@ mode_settings_t Settings_GetModeSettings(uint8_t mode_index)
 
 mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 {
+	/*
+	The settings are as follows
+	
+	button 0			button 1			button 2 
+	LEFT_BUTTON_INDEX	RIGHT_BUTTON_INDEX	SHIFT_BUTTON_INDEX
+	cc: 0x50 (80)		cc: 0x51 (81)		cc: N/A
+		
+	
+	knob 0		knob 1		knob 2		knob 3		knob 4		knob 5		knob 6		knob 7		knob 8
+	cc1: 0x00	cc1: 0x01	cc1: 0x02	cc1: 0x03	cc1: 0x04	cc1: 0x05	cc1: 0x06	cc1: 0x07	cc1: 0x08
+	cc2: 0x20	cc2: 0x21	cc2: 0x22	cc2: 0x23	cc2: 0x24	cc2: 0x25	cc2: 0x26	cc2: 0x27	cc2: 0x28
+
+	knob 9		knob 10		knob 11		knob 12		knob 13		knob 14		knob 15		knob 16		knob 17
+	cc1: 0x09	cc1: 0x0A	cc1: 0x0B	cc1: 0x0C	cc1: 0x0D	cc1: 0x0E	cc1: 0x0F	cc1: 0x10	cc1: 0x11
+	cc2: 0x29	cc2: 0x2A	cc2: 0x2B	cc2: 0x2C	cc2: 0x2D	cc2: 0x2E	cc2: 0x2F	cc2: 0x30	cc2: 0x31
+
+	knob 18		knob 19		knob 20		knob 21		knob 22		knob 23		knob 24		knob 25		knob 26
+	cc1: 0x12	cc1: 0x13	cc1: 0x14	cc1: 0x15	cc1: 0x16	cc1: 0x17	cc1: 0x18	cc1: 0x19	cc1: 0x1A
+	cc2: 0x29	cc2: 0x2A	cc2: 0x2B	cc2: 0x2C	cc2: 0x2D	cc2: 0x2E	cc2: 0x2F	cc2: 0x30	cc2: 0x31
+	
+	knob 27		knob 28		knob 29		knob 30		knob 31		knob 32	*	knob 33	*	knob 34	*	knob 35 *
+	fader 1		fader 2		fader 3		fader 4		fader 5		fader 6		fader 7		fader 8		fader 9		
+	cc1: 0x1B	cc1: 0x1C	cc1: 0x1D	cc1: 0x1E	cc1: 0x1F	cc1: 0x40	cc1: 0x41	cc1: 0x42	cc1: 0x43
+	cc2: 0x29	cc2: 0x2A	cc2: 0x2B	cc2: 0x2C	cc2: 0x2D	cc2: 0x60	cc2: 0x61	cc2: 0x62	cc2: 0x63
+	
+	led 0 **	led 1		led 2		led 3		led 4		led 5		led 6		led 7		led 8	
+	cc: 0x70	cc: 0x71	cc: 0x72	cc: 0x73	cc: 0x74	cc: 0x75	cc: 0x76	cc: 0x77	cc: 0x78
+	
+	* 0x20 is added to avoid overlap with knobs 0 - 3
+	** Determined by LED_START_CC_IDENTIFIER. Not actually saved in the settings
+	*/
+	
 	mode_settings_t mode_settings;
 	
 	for(uint8_t knob_index = 0; knob_index < NUM_KNOBS; knob_index++)
@@ -129,15 +161,14 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		// Set the knob message type bit to CC
 		Settings_SetKnobType(&mode_settings, knob_index, MIDI_MESSAGE_TYPE_CC_14_BIT);
 		
-		// Protect from overlapping because of 14 bit CC
-		uint8_t midi_identifier = knob_index + ((knob_index / 32) * 5);
+		// Protect from overlapping because of 14 bit CC (from knob 32, 32 will be added)
+		uint8_t midi_identifier = knob_index + (0x20 * (knob_index / 0x20));
 		
 		mode_settings.knob_settings[knob_index].val1 = midi_identifier;
 		mode_settings.knob_settings[knob_index].valMin = 0;
 		
 		// Faders get a max value of 110 to avoid > 0 dB
-		mode_settings.knob_settings[knob_index].valMax = knob_index >= 27 ? 110 : 127;
-		
+		mode_settings.knob_settings[knob_index].valMax = knob_index >= 27 ? ABLETON_MAX_SLIDER_VALUE : ABLETON_MAX_ROTARY_VALUE;
 		mode_settings.knob_settings[knob_index].channel = cc_channel;
 	}
 	
@@ -153,7 +184,7 @@ mode_settings_t Settings_GetAbletonModeSettings(uint8_t cc_channel)
 		}
 		else
 		{
-			mode_settings.button_settings[button_index].val1 = 80 + button_index;
+			mode_settings.button_settings[button_index].val1 = 0x50 + button_index;
 			mode_settings.button_settings[button_index].val2 = 0;
 			mode_settings.button_settings[button_index].valMin = 0;
 			mode_settings.button_settings[button_index].valMax = 127;

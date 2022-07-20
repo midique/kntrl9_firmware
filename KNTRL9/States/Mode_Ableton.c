@@ -43,14 +43,13 @@ void mode_ableton_handle_sysex(kntrl9_t *ptrKntrl9, uint8_t* ptrBuffer)
 
 void mode_ableton_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1, uint8_t data2, uint8_t data3)
 {
-	// This is disabled for now since it is not really used and caused a bug that with some rotary knobs the color value would change.
-	//if ((data1 & LIVE_CHANNEL) == LIVE_CHANNEL
-	//&& data2 >= LED_START_CC_IDENTIFIER
-	//&& data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
-	//&& data3 < 128)
-	//{
-		//LedManager_Set_AbletonColorIndex(0, data2 - LED_START_CC_IDENTIFIER, data3, false);
-	//}
+	 if ((data1 & LIVE_CHANNEL) == LIVE_CHANNEL
+	 && data2 >= LED_START_CC_IDENTIFIER
+	 && data2 <= LED_START_CC_IDENTIFIER + NUM_LEDS
+	 && data3 < 128)
+	 {
+		 LedManager_Set_AbletonColorIndex(0, data2 - LED_START_CC_IDENTIFIER, data3, false);
+	 }
 }
 
 void mode_ableton_init(kntrl9_t *ptrKntrl9)

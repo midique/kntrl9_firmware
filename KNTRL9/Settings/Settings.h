@@ -23,6 +23,7 @@
 /* The amount of user selectable modes */
 #define NUM_SELECTABLE_MODES 2
 
+/* The MIDI CC channel that is reserved for Ableton use only (0-based) */
 #define LIVE_CHANNEL 7
 
 #define MAX_CC_VALUE 0x7F /*< Max 7 bit CC value */
@@ -34,23 +35,14 @@
 /* LED SETTINGS */
 #define NUM_LEDS 9
 /* The index of the first LED */
-#define LED_START_CC_IDENTIFIER 41
+#define LED_START_CC_IDENTIFIER 0x70
 /* The number of push buttons */
 #define NUM_BUTTONS 3
 
 /* MIDI SETTINGS */
-/* The MIDI CC channel that is reserved for Ableton use only (0-based) */
 #define MIDI_VIRTUAL_CABLE 0
-
-#define STATE_MANUAL_INIT 1
-#define STATE_ABLETON_INIT 2
-#define STATE_SELECTION_INIT 3
-#define STATE_SELECTION 4
-
-#define STATE_MANUAL 5
-#define STATE_ABLETON 6
-#define STATE_ABLETON_EXIT 7
-#define STATE_ABLETON_RECONNECT 8
+#define ABLETON_MAX_SLIDER_VALUE 109
+#define ABLETON_MAX_ROTARY_VALUE 127
 
 #define MIDI_MESSAGE_TYPE_DISABLED 0
 #define MIDI_MESSAGE_TYPE_CC 1
@@ -60,6 +52,17 @@
 #define SETTINGS_READ_MODE_NORMAL 0
 #define SETTINGS_READ_MODE_MSB 1
 #define SETTINGS_READ_MODE_LSB 2
+
+/* STATES */
+#define STATE_MANUAL_INIT 1
+#define STATE_ABLETON_INIT 2
+#define STATE_SELECTION_INIT 3
+#define STATE_SELECTION 4
+
+#define STATE_MANUAL 5
+#define STATE_ABLETON 6
+#define STATE_ABLETON_EXIT 7
+#define STATE_ABLETON_RECONNECT 8
 
 /* Knob settings contain the CC options for a knob */
 typedef struct {
