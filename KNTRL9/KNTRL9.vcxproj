@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{1CE3C9A3-DCDA-4AB2-BF09-68A455678BCA}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Button.c" />
+    <ClCompile Include="Descriptors.c" />
+    <ClCompile Include="functions.c" />
+    <ClCompile Include="hal\KNTRL9MK2.c" />
+    <ClCompile Include="Knobs.c" />
+    <ClCompile Include="KNTRL9.c" />
+    <ClCompile Include="LedManager.c" />
+    <ClCompile Include="Main.c" />
+    <ClCompile Include="MIDI.c" />
+    <ClCompile Include="settings\Flash.c" />
+    <ClCompile Include="settings\Settings.c" />
+    <ClCompile Include="settings\Settings_EEPROM.c" />
+    <ClCompile Include="src\Button.c" />
+    <ClCompile Include="src\Descriptors.c" />
+    <ClCompile Include="src\functions.c" />
+    <ClCompile Include="src\hal\KNTRL9MK2.c" />
+    <ClCompile Include="src\includes\light_ws2812\light_ws2812.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser 3.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\AudioClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\CDCClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\HIDClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\AudioClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\CDCClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\HIDClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\MIDIClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\PrinterClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\RNDISClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\StillImageClassHost.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_R.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_W.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_RW.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Pipe_RW.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\ConfigDescriptors.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\DeviceStandardReq.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\Events.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\HostStandardReq.c" />
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\USBTask.c" />
+    <ClCompile Include="src\Knobs.c" />
+    <ClCompile Include="src\KNTRL9.c" />
+    <ClCompile Include="src\LedManager.c" />
+    <ClCompile Include="src\light_ws2812\light_ws2812.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\common\HIDParser 3.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\common\HIDParser.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\AudioClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\CDCClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\HIDClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\AudioClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\CDCClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\HIDClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\MIDIClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\PrinterClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\RNDISClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\StillImageClassHost.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_R.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_W.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_RW.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Pipe_RW.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\ConfigDescriptors.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\DeviceStandardReq.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\Events.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\HostStandardReq.c" />
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\USBTask.c" />
+    <ClCompile Include="src\Main.c" />
+    <ClCompile Include="src\MIDI.c" />
+    <ClCompile Include="src\settings\Flash.c" />
+    <ClCompile Include="src\settings\Settings.c" />
+    <ClCompile Include="src\settings\Settings_EEPROM.c" />
+    <ClCompile Include="src\State.c" />
+    <ClCompile Include="src\states\Modes.c" />
+    <ClCompile Include="src\states\Mode_Ableton.c" />
+    <ClCompile Include="src\states\Mode_AbletonIdentifying.c" />
+    <ClCompile Include="src\states\Mode_Ableton_Init.c" />
+    <ClCompile Include="src\states\Mode_Manual.c" />
+    <ClCompile Include="src\states\Mode_ModeSelection.c" />
+    <ClCompile Include="State.c" />
+    <ClCompile Include="states\Modes.c" />
+    <ClCompile Include="states\Mode_Ableton.c" />
+    <ClCompile Include="states\Mode_AbletonIdentifying.c" />
+    <ClCompile Include="states\Mode_Ableton_Init.c" />
+    <ClCompile Include="states\Mode_Manual.c" />
+    <ClCompile Include="states\Mode_ModeSelection.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Button.h" />
+    <ClInclude Include="Descriptors.h" />
+    <ClInclude Include="functions.h" />
+    <ClInclude Include="hal\HAL.h" />
+    <ClInclude Include="hal\KNTRL9MK2.h" />
+    <ClInclude Include="Knobs.h" />
+    <ClInclude Include="KNTRL9.h" />
+    <ClInclude Include="LedManager.h" />
+    <ClInclude Include="Main.h" />
+    <ClInclude Include="MIDI.h" />
+    <ClInclude Include="settings\Flash.h" />
+    <ClInclude Include="settings\Settings.h" />
+    <ClInclude Include="src\asf.h" />
+    <ClInclude Include="src\Button.h" />
+    <ClInclude Include="src\config\LUFAConfig.h" />
+    <ClInclude Include="src\Descriptors.h" />
+    <ClInclude Include="src\functions.h" />
+    <ClInclude Include="src\hal\HAL.h" />
+    <ClInclude Include="src\hal\KNTRL9MK2.h" />
+    <ClInclude Include="src\includes\asf.h" />
+    <ClInclude Include="src\includes\config\LUFAConfig.h" />
+    <ClInclude Include="src\includes\light_ws2812\light_ws2812.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\Architectures.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\ArchitectureSpecific.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\Attributes.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\BoardTypes.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\Common.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\CompilerSpecific.h" />
+    <ClInclude Include="src\includes\lufa\lufa\common\Endianness.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Board.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Buttons.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Joystick.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\LEDs.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\AndroidAccessoryClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\AudioClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\CDCClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AndroidAccessoryClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AudioClassCommon 2.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AudioClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\CDCClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDReportData.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\MassStorageClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\MIDIClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\PrinterClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\RNDISClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\StillImageClassCommon.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\AudioClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\CDCClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\HIDClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\HIDClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\AudioClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\CDCClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\HIDClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost 3.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MIDIClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\PrinterClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\RNDISClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\StillImageClassHost.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\MassStorageClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\MIDIClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\PrinterClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\RNDISClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\StillImageClass.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\OTG_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\ConfigDescriptors.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Device.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\DeviceStandardReq.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Endpoint.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\EndpointStream.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Events.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Host.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\HostStandardReq.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\OTG.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Pipe.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\PipeStream.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\StdDescriptors.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\StdRequestType.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBController.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBInterrupt.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBMode.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBTask.h" />
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\USB.h" />
+    <ClInclude Include="src\includes\lufa\lufa\platform\Platform.h" />
+    <ClInclude Include="src\includes\lufa\lufa\Version.h" />
+    <ClInclude Include="src\includes\ws2812_config.h" />
+    <ClInclude Include="src\Knobs.h" />
+    <ClInclude Include="src\KNTRL9.h" />
+    <ClInclude Include="src\LedManager.h" />
+    <ClInclude Include="src\light_ws2812\light_ws2812.h" />
+    <ClInclude Include="src\lufa\lufa\common\Architectures.h" />
+    <ClInclude Include="src\lufa\lufa\common\ArchitectureSpecific.h" />
+    <ClInclude Include="src\lufa\lufa\common\Attributes.h" />
+    <ClInclude Include="src\lufa\lufa\common\BoardTypes.h" />
+    <ClInclude Include="src\lufa\lufa\common\Common.h" />
+    <ClInclude Include="src\lufa\lufa\common\CompilerSpecific.h" />
+    <ClInclude Include="src\lufa\lufa\common\Endianness.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\board\Board.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\board\Buttons.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\board\Joystick.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\board\LEDs.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\AndroidAccessoryClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\AudioClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\CDCClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AndroidAccessoryClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AudioClassCommon 2.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AudioClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\CDCClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDParser.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDReportData.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\MassStorageClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\MIDIClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\PrinterClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\RNDISClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\StillImageClassCommon.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\AudioClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\CDCClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\HIDClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\HIDClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\AudioClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\CDCClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\HIDClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost 3.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MIDIClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\PrinterClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\RNDISClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\StillImageClassHost.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\MassStorageClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\MIDIClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\PrinterClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\RNDISClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\StillImageClass.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\OTG_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\ConfigDescriptors.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Device.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\DeviceStandardReq.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Endpoint.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\EndpointStream.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Events.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Host.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\HostStandardReq.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\OTG.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Pipe.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\PipeStream.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\StdDescriptors.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\StdRequestType.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBController.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBInterrupt.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBMode.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBTask.h" />
+    <ClInclude Include="src\lufa\lufa\drivers\usb\USB.h" />
+    <ClInclude Include="src\lufa\lufa\platform\Platform.h" />
+    <ClInclude Include="src\lufa\lufa\Version.h" />
+    <ClInclude Include="src\Main.h" />
+    <ClInclude Include="src\MIDI.h" />
+    <ClInclude Include="src\settings\Flash.h" />
+    <ClInclude Include="src\settings\Settings.h" />
+    <ClInclude Include="src\settings\Settings_Test.h" />
+    <ClInclude Include="src\State.h" />
+    <ClInclude Include="src\states\Modes.h" />
+    <ClInclude Include="src\states\Mode_Ableton.h" />
+    <ClInclude Include="src\states\Mode_Ableton_Init.h" />
+    <ClInclude Include="src\states\Mode_Manual.h" />
+    <ClInclude Include="src\states\Mode_ModeSelection.h" />
+    <ClInclude Include="src\ws2812_config.h" />
+    <ClInclude Include="State.h" />
+    <ClInclude Include="states\Modes.h" />
+    <ClInclude Include="states\Mode_Ableton.h" />
+    <ClInclude Include="states\Mode_Ableton_Init.h" />
+    <ClInclude Include="states\Mode_Manual.h" />
+    <ClInclude Include="states\Mode_ModeSelection.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

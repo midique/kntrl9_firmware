@@ -1,0 +1,954 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Button.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Descriptors.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="functions.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Knobs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="KNTRL9.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="LedManager.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Main.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MIDI.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="State.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hal\KNTRL9MK2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="settings\Flash.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="settings\Settings.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="settings\Settings_EEPROM.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Button.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Descriptors.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\functions.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Knobs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\KNTRL9.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\LedManager.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\MIDI.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\State.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hal\KNTRL9MK2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\light_ws2812\light_ws2812.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser 3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\AudioClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\CDCClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\HIDClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\AudioClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\CDCClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\HIDClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\MIDIClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\PrinterClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\RNDISClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\class\host\StillImageClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\ConfigDescriptors.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\DeviceStandardReq.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\Events.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\HostStandardReq.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\USBTask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_R.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_W.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_RW.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\includes\lufa\lufa\drivers\usb\core\avr8\template\Template_Pipe_RW.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\light_ws2812\light_ws2812.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\common\HIDParser 3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\common\HIDParser.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\AudioClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\CDCClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\HIDClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\AudioClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\CDCClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\HIDClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\MIDIClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\PrinterClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\RNDISClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\class\host\StillImageClassHost.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\ConfigDescriptors.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\DeviceStandardReq.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\Events.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\HostStandardReq.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\USBTask.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_R.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_Control_W.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Endpoint_RW.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lufa\lufa\drivers\usb\core\avr8\template\Template_Pipe_RW.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\settings\Flash.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\settings\Settings.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\settings\Settings_EEPROM.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Modes.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Mode_Ableton.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Mode_AbletonIdentifying.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Mode_Ableton_Init.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Mode_Manual.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\states\Mode_ModeSelection.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Modes.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Mode_Ableton.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Mode_AbletonIdentifying.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Mode_Ableton_Init.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Mode_Manual.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="states\Mode_ModeSelection.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Button.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Descriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="functions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Knobs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="KNTRL9.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LedManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Main.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MIDI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="State.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hal\HAL.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hal\KNTRL9MK2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="settings\Flash.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="settings\Settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\asf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Button.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Descriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\functions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Knobs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\KNTRL9.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\LedManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Main.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MIDI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\State.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ws2812_config.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\config\LUFAConfig.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\hal\HAL.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\hal\KNTRL9MK2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\asf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\ws2812_config.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\config\LUFAConfig.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\light_ws2812\light_ws2812.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\Version.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\Architectures.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\ArchitectureSpecific.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\Attributes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\BoardTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\Common.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\CompilerSpecific.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\common\Endianness.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Board.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Buttons.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\Joystick.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\board\LEDs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\USB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\AndroidAccessoryClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\AudioClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\CDCClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\HIDClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\MassStorageClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\MIDIClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\PrinterClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\RNDISClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\StillImageClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AndroidAccessoryClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AudioClassCommon 2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\AudioClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\CDCClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\HIDReportData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\MassStorageClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\MIDIClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\PrinterClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\RNDISClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\common\StillImageClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\AudioClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\CDCClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\HIDClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\AudioClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\CDCClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\HIDClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost 3.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\MIDIClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\PrinterClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\RNDISClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\class\host\StillImageClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\ConfigDescriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Device.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\DeviceStandardReq.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Endpoint.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\EndpointStream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Events.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Host.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\HostStandardReq.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\OTG.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\Pipe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\PipeStream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\StdDescriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\StdRequestType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBInterrupt.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\USBTask.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\OTG_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\includes\lufa\lufa\platform\Platform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\light_ws2812\light_ws2812.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\Version.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\Architectures.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\ArchitectureSpecific.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\Attributes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\BoardTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\Common.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\CompilerSpecific.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\common\Endianness.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\board\Board.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\board\Buttons.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\board\Joystick.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\board\LEDs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\USB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\AndroidAccessoryClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\AudioClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\CDCClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\HIDClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\MassStorageClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\MIDIClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\PrinterClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\RNDISClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\StillImageClass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AndroidAccessoryClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AudioClassCommon 2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\AudioClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\CDCClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\HIDReportData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\MassStorageClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\MIDIClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\PrinterClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\RNDISClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\common\StillImageClassCommon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\AudioClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\CDCClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\HIDClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\MassStorageClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\MIDIClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\PrinterClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\device\RNDISClassDevice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\AndroidAccessoryClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\AudioClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\CDCClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\HIDClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost 3.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MassStorageClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\MIDIClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\PrinterClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\RNDISClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\class\host\StillImageClassHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\ConfigDescriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Device.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\DeviceStandardReq.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Endpoint.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\EndpointStream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Events.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Host.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\HostStandardReq.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\OTG.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\Pipe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\PipeStream.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\StdDescriptors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\StdRequestType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBInterrupt.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\USBTask.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Device_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\EndpointStream_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Endpoint_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Host_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\OTG_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\PipeStream_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\Pipe_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\USBController_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\drivers\usb\core\avr8\USBInterrupt_AVR8.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lufa\lufa\platform\Platform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\settings\Flash.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\settings\Settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\settings\Settings_Test.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\states\Modes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\states\Mode_Ableton.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\states\Mode_Ableton_Init.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\states\Mode_Manual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\states\Mode_ModeSelection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="states\Modes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="states\Mode_Ableton.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="states\Mode_Ableton_Init.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="states\Mode_Manual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="states\Mode_ModeSelection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,2 @@
+default:
+	@echo "You're probably looking to build in the parent directory."

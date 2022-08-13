@@ -182,7 +182,7 @@ uint16_t HAL_AnalogQuickReadD()
 	// TODO figure out waiting time > asm volatile ("nop");
 	// Wait for conversion to start
 	//_delay_ms(0.5);
-	_delay_ms(0.5);
+	_delay_ms(ADC_DELAY);
 	
 	// Wait for conversion to complete
 	while ((ADCSRA & (1 << ADSC)) == 1);

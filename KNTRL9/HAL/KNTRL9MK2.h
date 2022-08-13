@@ -27,12 +27,17 @@
 #include <stdbool.h>
 
 #define NUM_MULTIPLEXERS 5
-//#define MULTIPLEXER_DELAY 0.4
-#define MULTIPLEXER_DELAY 0.2
 
 #define MAX_ADC_VALUE 1023.0
+
+// The delay after ADC conversion
+#define ADC_DELAY 0.2
+// Time to wait for the multiplexer
+#define MULTIPLEXER_DELAY 0.2
+
+// Old delay values
+//#define MULTIPLEXER_DELAY 0.4
 //#define ADC_DELAY 0.5
-#define ADC_DELAY 0.4
 
 // The addresses of the buttons inputs on PORTD
 #define BUTTON_PORT_L PORTD5 // XCK1/PD5
