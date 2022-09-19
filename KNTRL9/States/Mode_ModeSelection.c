@@ -9,12 +9,12 @@
 
 void mode_modeselection_handle_knob(kntrl9_t *ptrKntrl9, knob_t *ptrKnob, uint16_t val)
 {
-	if (ptrKnob == &(ptrKntrl9->knobs[0]))
-	{
-		//LedManager_Display_Number(val, val, val, val, 10);
-		LedManager_SetBrightness(val / 8.0);
-		// Todo save brightness to EEPROM
-	}
+	//if (ptrKnob == &(ptrKntrl9->knobs[0]))
+	//{
+		////LedManager_Display_Number(val, val, val, val, 10);
+		//LedManager_SetBrightness(val / 8.0);
+		//// Todo save brightness to EEPROM
+	//}
 }
 
 void Mode_ModeSelection_DisplaySelection(kntrl9_t *ptrKntrl9)
@@ -85,7 +85,7 @@ void mode_modeselection_button_release(kntrl9_t *ptrKntrl9, button_t *button)
 {
 	if(button->type == SHIFT_BUTTON_INDEX)
 	{
-		// Update the mode, using the new selected mode index.
+		// Shift is released. Update the mode, using the new selected mode index.
 		ptrKntrl9->machine_state = ptrKntrl9->selected_state;
 		ptrKntrl9->template_index = ptrKntrl9->selected_template_index;
 		
@@ -127,5 +127,7 @@ void mode_modeselection_handle_cc(kntrl9_t *ptrKntrl9, uint8_t ev, uint8_t data1
 
 void mode_modeselection_init(kntrl9_t *ptrKntrl9)
 {
+	Mode_Modeselection_Move_Index(ptrKntrl9, 0);
+	
 	Mode_ModeSelection_DisplaySelection(ptrKntrl9);
 }

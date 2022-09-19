@@ -129,7 +129,7 @@ avrdude -v -patmega32u4 -carduino -PCOM3 -U flash:w:"C:\Users\Koen\Documents\Mid
 
 ### Using usb cable (Flip)
 This requires the bootloader to be installed
-avrdude -v -p m32u4 -cflip1 -Pusb -U flash:w:"C:\Users\Koen\Documents\Midique\Code\kntrl9_c\KNTRL9\Release\KNTRL9.hex":i -b19200 -C"C:\Program Files (x86)\Arduino\hardware\tools\avr\bin\avrdude"
+avrdude -v -p m32u4 -cflip1 -Pusb -U flash:w:"C:\Users\Koen\Documents\Midique\Code\kntrl9_c\KNTRL9\Release\KNTRL9.hex":i -b19200 -C"C:\Program Files (x86)\Arduino\hardware\tools\avr\bin\avrdude.conf"
 
 ## Write EEPROM
 avrdude -v -patmega32u4 -carduino -PCOM9 -U eeprom:w:"$(OutputDirectory)\KNTRL9.eep":i -b19200

@@ -5,6 +5,7 @@
 *  Author: Koen
 */
 
+
 #ifndef SETTINGS_H_
 #define SETTINGS_H_
 
@@ -14,7 +15,7 @@
 /* Change this to update to a new EEPROM version (resetting and thus deleting all EEPROM data) */
 #define PROGD_FLAG 45
 /* The firmware version (update on every release!) MAX 7 bits each!! */
-#define FIRMWARE_VERSION_MINOR 0x04
+#define FIRMWARE_VERSION_MINOR 0x05
 #define FIRMWARE_VERSION_MAJOR 0x00
 /* Or YOLO and set this to true to update the EEPROM on EVERY BOOT! Only use when desperate! */
 #define ALWAYS_UPDATE_EEPROM false
